@@ -1,0 +1,52 @@
+= 検出されない差分
+:stem: latexmath
+
+== 同じ親見出し
+
+[#shared-anchor]
+=== 同じ見出し本文
+
+*同じ表示文字列*
+
+first line +
+second line
+
+* Same list item
+
+.Old source title
+[source,python]
+----
+print("same")
+----
+
+.Old table title
+[cols="1,1"]
+|===
+2+|Combined cell
+|===
+
+Footnote text footnote:[Old footnote body].
+
+Old term:: Same description.
+
+[stem]
+++++
+sqrt(4) = 2
+++++
+
+.Old collapsible title
+[%collapsible]
+====
+Same collapsible body.
+====
+
+[quote, Old Author, Old Source]
+____
+Same quotation body.
+____
+
+Before separator.
+
+'''
+
+After separator.

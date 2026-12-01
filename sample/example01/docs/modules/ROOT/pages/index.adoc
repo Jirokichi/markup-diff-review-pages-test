@@ -1,0 +1,14 @@
+= Example Home
+:page-aliases: home.adoc
+
+This page is a small Antora example for Markup Diff Review.
+
+== Highlights
+
+* Extract Antora article content.
+* Ignore navigation, header, footer, and toolbar noise.
+* Compare generated HTML folders by relative path.
+
+== Status
+
+The sample contains an old site and a new site with intentional differences.

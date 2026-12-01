@@ -1,0 +1,31 @@
+name: Windows source verification
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    env:
+      PYTHONUTF8: "1"
+      UV_LINK_MODE: copy
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12.10"
+      - run: python -m pip install uv
+      - run: uv sync --locked --dev
+      - run: uv run python bin/public_source_checks.py --repository-url '${{ github.server_url }}/${{ github.repository }}'
+      - run: uv run playwright install chromium
+      - run: .\bin\prepare-asciidoctor-runtime.ps1
+      - run: .\bin\lint.ps1
+      - run: uv run pytest --browser chromium
+      - run: .\bin\build-exe.ps1
+      - run: .\bin\check-exe-version.ps1
+      - run: .\bin\check-bundled-runtime.ps1
+      - run: uv build

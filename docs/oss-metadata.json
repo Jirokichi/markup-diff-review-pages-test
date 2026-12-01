@@ -1,0 +1,1390 @@
+{
+  "actions": {
+    "actions/checkout": {
+      "v4": {
+        "official_url": "https://github.com/actions/checkout",
+        "source": "https://github.com/actions/checkout/tree/v4"
+      }
+    },
+    "actions/setup-python": {
+      "v5": {
+        "official_url": "https://github.com/actions/setup-python",
+        "source": "https://github.com/actions/setup-python/tree/v5"
+      }
+    }
+  },
+  "build_backends": {
+    "uv-build": {
+      "official_url": "https://docs.astral.sh/uv/concepts/build-backend/"
+    }
+  },
+  "npm": {
+    "@antora/asciidoc-loader": {
+      "3.1.15": {
+        "official_url": "https://antora.org",
+        "source": "https://registry.npmjs.org/%40antora%2Fasciidoc-loader/3.1.15"
+      }
+    },
+    "@antora/cli": {
+      "3.1.15": {
+        "official_url": "https://antora.org",
+        "source": "https://registry.npmjs.org/%40antora%2Fcli/3.1.15"
+      }
+    },
+    "@antora/content-aggregator": {
+      "3.1.15": {
+        "official_url": "https://antora.org",
+        "source": "https://registry.npmjs.org/%40antora%2Fcontent-aggregator/3.1.15"
+      }
+    },
+    "@antora/content-classifier": {
+      "3.1.15": {
+        "official_url": "https://antora.org",
+        "source": "https://registry.npmjs.org/%40antora%2Fcontent-classifier/3.1.15"
+      }
+    },
+    "@antora/document-converter": {
+      "3.1.15": {
+        "official_url": "https://antora.org",
+        "source": "https://registry.npmjs.org/%40antora%2Fdocument-converter/3.1.15"
+      }
+    },
+    "@antora/expand-path-helper": {
+      "3.0.0": {
+        "official_url": "https://gitlab.com/antora/expand-path-helper#readme",
+        "source": "https://registry.npmjs.org/%40antora%2Fexpand-path-helper/3.0.0"
+      }
+    },
+    "@antora/file-publisher": {
+      "3.1.15": {
+        "official_url": "https://antora.org",
+        "source": "https://registry.npmjs.org/%40antora%2Ffile-publisher/3.1.15"
+      }
+    },
+    "@antora/logger": {
+      "3.1.15": {
+        "official_url": "https://antora.org",
+        "source": "https://registry.npmjs.org/%40antora%2Flogger/3.1.15"
+      }
+    },
+    "@antora/navigation-builder": {
+      "3.1.15": {
+        "official_url": "https://antora.org",
+        "source": "https://registry.npmjs.org/%40antora%2Fnavigation-builder/3.1.15"
+      }
+    },
+    "@antora/page-composer": {
+      "3.1.15": {
+        "official_url": "https://antora.org",
+        "source": "https://registry.npmjs.org/%40antora%2Fpage-composer/3.1.15"
+      }
+    },
+    "@antora/playbook-builder": {
+      "3.1.15": {
+        "official_url": "https://antora.org",
+        "source": "https://registry.npmjs.org/%40antora%2Fplaybook-builder/3.1.15"
+      }
+    },
+    "@antora/redirect-producer": {
+      "3.1.15": {
+        "official_url": "https://antora.org",
+        "source": "https://registry.npmjs.org/%40antora%2Fredirect-producer/3.1.15"
+      }
+    },
+    "@antora/site-generator": {
+      "3.1.15": {
+        "official_url": "https://antora.org",
+        "source": "https://registry.npmjs.org/%40antora%2Fsite-generator/3.1.15"
+      }
+    },
+    "@antora/site-mapper": {
+      "3.1.15": {
+        "official_url": "https://antora.org",
+        "source": "https://registry.npmjs.org/%40antora%2Fsite-mapper/3.1.15"
+      }
+    },
+    "@antora/site-publisher": {
+      "3.1.15": {
+        "official_url": "https://antora.org",
+        "source": "https://registry.npmjs.org/%40antora%2Fsite-publisher/3.1.15"
+      }
+    },
+    "@antora/ui-loader": {
+      "3.1.15": {
+        "official_url": "https://antora.org",
+        "source": "https://registry.npmjs.org/%40antora%2Fui-loader/3.1.15"
+      }
+    },
+    "@antora/user-require-helper": {
+      "3.0.0": {
+        "official_url": "https://gitlab.com/antora/user-require-helper#readme",
+        "source": "https://registry.npmjs.org/%40antora%2Fuser-require-helper/3.0.0"
+      }
+    },
+    "@asciidoctor/core": {
+      "2.2.9": {
+        "official_url": "https://github.com/asciidoctor/asciidoctor.js",
+        "source": "https://registry.npmjs.org/%40asciidoctor%2Fcore/2.2.9"
+      },
+      "4.0.6": {
+        "official_url": "https://github.com/asciidoctor/asciidoctor.js",
+        "source": "https://registry.npmjs.org/%40asciidoctor%2Fcore/4.0.6"
+      }
+    },
+    "@iarna/toml": {
+      "2.2.5": {
+        "official_url": "https://github.com/iarna/iarna-toml#readme",
+        "source": "https://registry.npmjs.org/%40iarna%2Ftoml/2.2.5"
+      }
+    },
+    "@nodelib/fs.scandir": {
+      "2.1.5": {
+        "official_url": "https://github.com/nodelib/nodelib/tree/master/packages/fs/fs.scandir",
+        "source": "https://registry.npmjs.org/%40nodelib%2Ffs.scandir/2.1.5"
+      }
+    },
+    "@nodelib/fs.stat": {
+      "2.0.5": {
+        "official_url": "https://github.com/nodelib/nodelib/tree/master/packages/fs/fs.stat",
+        "source": "https://registry.npmjs.org/%40nodelib%2Ffs.stat/2.0.5"
+      }
+    },
+    "@nodelib/fs.walk": {
+      "1.2.8": {
+        "official_url": "https://github.com/nodelib/nodelib/tree/master/packages/fs/fs.walk",
+        "source": "https://registry.npmjs.org/%40nodelib%2Ffs.walk/1.2.8"
+      }
+    },
+    "abort-controller": {
+      "3.0.0": {
+        "official_url": "https://github.com/mysticatea/abort-controller#readme",
+        "source": "https://registry.npmjs.org/abort-controller/3.0.0"
+      }
+    },
+    "antora": {
+      "3.1.15": {
+        "official_url": "https://antora.org",
+        "source": "https://registry.npmjs.org/antora/3.1.15"
+      }
+    },
+    "argparse": {
+      "2.0.1": {
+        "official_url": "https://github.com/nodeca/argparse#readme",
+        "source": "https://registry.npmjs.org/argparse/2.0.1"
+      }
+    },
+    "asciidoctor": {
+      "4.0.6": {
+        "official_url": "https://github.com/asciidoctor/asciidoctor.js",
+        "source": "https://registry.npmjs.org/asciidoctor/4.0.6"
+      }
+    },
+    "asciidoctor-opal-runtime": {
+      "0.3.4": {
+        "official_url": "https://github.com/asciidoctor/asciidoctor-opal-node-runtime",
+        "source": "https://registry.npmjs.org/asciidoctor-opal-runtime/0.3.4"
+      }
+    },
+    "async-lock": {
+      "1.4.1": {
+        "official_url": "https://github.com/rogierschouten/async-lock",
+        "source": "https://registry.npmjs.org/async-lock/1.4.1"
+      }
+    },
+    "atomic-sleep": {
+      "1.0.0": {
+        "official_url": "https://github.com/davidmarkclements/atomic-sleep#readme",
+        "source": "https://registry.npmjs.org/atomic-sleep/1.0.0"
+      }
+    },
+    "available-typed-arrays": {
+      "1.0.7": {
+        "official_url": "https://github.com/inspect-js/available-typed-arrays#readme",
+        "source": "https://registry.npmjs.org/available-typed-arrays/1.0.7"
+      }
+    },
+    "b4a": {
+      "1.8.1": {
+        "official_url": "https://github.com/holepunchto/b4a#readme",
+        "source": "https://registry.npmjs.org/b4a/1.8.1"
+      }
+    },
+    "bare-events": {
+      "2.9.1": {
+        "official_url": "https://github.com/holepunchto/bare-events#readme",
+        "source": "https://registry.npmjs.org/bare-events/2.9.1"
+      }
+    },
+    "base64-js": {
+      "1.5.1": {
+        "official_url": "https://github.com/beatgammit/base64-js",
+        "source": "https://registry.npmjs.org/base64-js/1.5.1"
+      }
+    },
+    "braces": {
+      "3.0.3": {
+        "official_url": "https://github.com/micromatch/braces",
+        "source": "https://registry.npmjs.org/braces/3.0.3"
+      }
+    },
+    "buffer": {
+      "6.0.3": {
+        "official_url": "https://github.com/feross/buffer",
+        "source": "https://registry.npmjs.org/buffer/6.0.3"
+      }
+    },
+    "buffer-crc32": {
+      "1.0.0": {
+        "official_url": "https://github.com/brianloveswords/buffer-crc32",
+        "source": "https://registry.npmjs.org/buffer-crc32/1.0.0"
+      }
+    },
+    "cache-directory": {
+      "2.0.0": {
+        "official_url": "https://github.com/strugee/node-cache-directory#readme",
+        "source": "https://registry.npmjs.org/cache-directory/2.0.0"
+      }
+    },
+    "call-bind": {
+      "1.0.9": {
+        "official_url": "https://github.com/ljharb/call-bind#readme",
+        "source": "https://registry.npmjs.org/call-bind/1.0.9"
+      }
+    },
+    "call-bind-apply-helpers": {
+      "1.0.2": {
+        "official_url": "https://github.com/ljharb/call-bind-apply-helpers#readme",
+        "source": "https://registry.npmjs.org/call-bind-apply-helpers/1.0.2"
+      }
+    },
+    "call-bound": {
+      "1.0.4": {
+        "official_url": "https://github.com/ljharb/call-bound#readme",
+        "source": "https://registry.npmjs.org/call-bound/1.0.4"
+      }
+    },
+    "clean-git-ref": {
+      "2.0.1": {
+        "official_url": "https://github.com/TheSavior/clean-git-ref#readme",
+        "source": "https://registry.npmjs.org/clean-git-ref/2.0.1"
+      }
+    },
+    "clone": {
+      "2.1.2": {
+        "official_url": "https://github.com/pvorb/node-clone#readme",
+        "source": "https://registry.npmjs.org/clone/2.1.2"
+      }
+    },
+    "colorette": {
+      "2.0.20": {
+        "official_url": "https://github.com/jorgebucaran/colorette#readme",
+        "source": "https://registry.npmjs.org/colorette/2.0.20"
+      }
+    },
+    "commander": {
+      "11.1.0": {
+        "official_url": "https://github.com/tj/commander.js#readme",
+        "source": "https://registry.npmjs.org/commander/11.1.0"
+      }
+    },
+    "convict": {
+      "6.2.5": {
+        "official_url": "https://github.com/mozilla/node-convict",
+        "source": "https://registry.npmjs.org/convict/6.2.5"
+      }
+    },
+    "crc-32": {
+      "1.2.2": {
+        "official_url": "https://sheetjs.com/",
+        "source": "https://registry.npmjs.org/crc-32/1.2.2"
+      }
+    },
+    "dateformat": {
+      "4.6.3": {
+        "official_url": "https://github.com/felixge/node-dateformat",
+        "source": "https://registry.npmjs.org/dateformat/4.6.3"
+      }
+    },
+    "decompress-response": {
+      "6.0.0": {
+        "official_url": "https://github.com/sindresorhus/decompress-response#readme",
+        "source": "https://registry.npmjs.org/decompress-response/6.0.0"
+      }
+    },
+    "define-data-property": {
+      "1.1.4": {
+        "official_url": "https://github.com/ljharb/define-data-property#readme",
+        "source": "https://registry.npmjs.org/define-data-property/1.1.4"
+      }
+    },
+    "diff3": {
+      "0.0.3": {
+        "official_url": "https://github.com/axosoft/diff3#readme",
+        "source": "https://registry.npmjs.org/diff3/0.0.3"
+      }
+    },
+    "dunder-proto": {
+      "1.0.1": {
+        "official_url": "https://github.com/es-shims/dunder-proto#readme",
+        "source": "https://registry.npmjs.org/dunder-proto/1.0.1"
+      }
+    },
+    "end-of-stream": {
+      "1.4.5": {
+        "official_url": "https://github.com/mafintosh/end-of-stream",
+        "source": "https://registry.npmjs.org/end-of-stream/1.4.5"
+      }
+    },
+    "es-define-property": {
+      "1.0.1": {
+        "official_url": "https://github.com/ljharb/es-define-property#readme",
+        "source": "https://registry.npmjs.org/es-define-property/1.0.1"
+      }
+    },
+    "es-errors": {
+      "1.3.0": {
+        "official_url": "https://github.com/ljharb/es-errors#readme",
+        "source": "https://registry.npmjs.org/es-errors/1.3.0"
+      }
+    },
+    "es-object-atoms": {
+      "1.1.2": {
+        "official_url": "https://github.com/ljharb/es-object-atoms#readme",
+        "source": "https://registry.npmjs.org/es-object-atoms/1.1.2"
+      }
+    },
+    "event-target-shim": {
+      "5.0.1": {
+        "official_url": "https://github.com/mysticatea/event-target-shim",
+        "source": "https://registry.npmjs.org/event-target-shim/5.0.1"
+      }
+    },
+    "events": {
+      "3.3.0": {
+        "official_url": "https://github.com/Gozala/events#readme",
+        "source": "https://registry.npmjs.org/events/3.3.0"
+      }
+    },
+    "events-universal": {
+      "1.0.1": {
+        "official_url": "https://github.com/holepunchto/events-universal#readme",
+        "source": "https://registry.npmjs.org/events-universal/1.0.1"
+      }
+    },
+    "fast-copy": {
+      "3.0.2": {
+        "official_url": "https://github.com/planttheidea/fast-copy#readme",
+        "source": "https://registry.npmjs.org/fast-copy/3.0.2"
+      }
+    },
+    "fast-fifo": {
+      "1.3.2": {
+        "official_url": "https://github.com/mafintosh/fast-fifo",
+        "source": "https://registry.npmjs.org/fast-fifo/1.3.2"
+      }
+    },
+    "fast-glob": {
+      "3.3.3": {
+        "official_url": "https://github.com/mrmlnc/fast-glob#readme",
+        "source": "https://registry.npmjs.org/fast-glob/3.3.3"
+      }
+    },
+    "fast-redact": {
+      "3.5.0": {
+        "official_url": "https://github.com/davidmarkclements/fast-redact#readme",
+        "source": "https://registry.npmjs.org/fast-redact/3.5.0"
+      }
+    },
+    "fast-safe-stringify": {
+      "2.1.1": {
+        "official_url": "https://github.com/davidmarkclements/fast-safe-stringify#readme",
+        "source": "https://registry.npmjs.org/fast-safe-stringify/2.1.1"
+      }
+    },
+    "fastq": {
+      "1.20.1": {
+        "official_url": "https://github.com/mcollina/fastq#readme",
+        "source": "https://registry.npmjs.org/fastq/1.20.1"
+      }
+    },
+    "fill-range": {
+      "7.1.1": {
+        "official_url": "https://github.com/jonschlinkert/fill-range",
+        "source": "https://registry.npmjs.org/fill-range/7.1.1"
+      }
+    },
+    "for-each": {
+      "0.3.5": {
+        "official_url": "https://github.com/Raynos/for-each",
+        "source": "https://registry.npmjs.org/for-each/0.3.5"
+      }
+    },
+    "function-bind": {
+      "1.1.2": {
+        "official_url": "https://github.com/Raynos/function-bind",
+        "source": "https://registry.npmjs.org/function-bind/1.1.2"
+      }
+    },
+    "get-intrinsic": {
+      "1.3.0": {
+        "official_url": "https://github.com/ljharb/get-intrinsic#readme",
+        "source": "https://registry.npmjs.org/get-intrinsic/1.3.0"
+      }
+    },
+    "get-proto": {
+      "1.0.1": {
+        "official_url": "https://github.com/ljharb/get-proto#readme",
+        "source": "https://registry.npmjs.org/get-proto/1.0.1"
+      }
+    },
+    "glob-parent": {
+      "5.1.2": {
+        "official_url": "https://github.com/gulpjs/glob-parent#readme",
+        "source": "https://registry.npmjs.org/glob-parent/5.1.2"
+      }
+    },
+    "gopd": {
+      "1.2.0": {
+        "official_url": "https://github.com/ljharb/gopd#readme",
+        "source": "https://registry.npmjs.org/gopd/1.2.0"
+      }
+    },
+    "handlebars": {
+      "4.7.9": {
+        "official_url": "https://handlebarsjs.com/",
+        "source": "https://registry.npmjs.org/handlebars/4.7.9"
+      }
+    },
+    "has-property-descriptors": {
+      "1.0.2": {
+        "official_url": "https://github.com/inspect-js/has-property-descriptors#readme",
+        "source": "https://registry.npmjs.org/has-property-descriptors/1.0.2"
+      }
+    },
+    "has-symbols": {
+      "1.1.0": {
+        "official_url": "https://github.com/ljharb/has-symbols#readme",
+        "source": "https://registry.npmjs.org/has-symbols/1.1.0"
+      }
+    },
+    "has-tostringtag": {
+      "1.0.2": {
+        "official_url": "https://github.com/inspect-js/has-tostringtag#readme",
+        "source": "https://registry.npmjs.org/has-tostringtag/1.0.2"
+      }
+    },
+    "hasown": {
+      "2.0.4": {
+        "official_url": "https://github.com/inspect-js/hasOwn#readme",
+        "source": "https://registry.npmjs.org/hasown/2.0.4"
+      }
+    },
+    "help-me": {
+      "5.0.0": {
+        "official_url": "https://github.com/mcollina/help-me",
+        "source": "https://registry.npmjs.org/help-me/5.0.0"
+      }
+    },
+    "hpagent": {
+      "1.2.0": {
+        "official_url": "https://github.com/delvedor/hpagent#readme",
+        "source": "https://registry.npmjs.org/hpagent/1.2.0"
+      }
+    },
+    "ieee754": {
+      "1.2.1": {
+        "official_url": "https://github.com/feross/ieee754#readme",
+        "source": "https://registry.npmjs.org/ieee754/1.2.1"
+      }
+    },
+    "ignore": {
+      "5.3.2": {
+        "official_url": "https://github.com/kaelzhang/node-ignore#readme",
+        "source": "https://registry.npmjs.org/ignore/5.3.2"
+      }
+    },
+    "inherits": {
+      "2.0.4": {
+        "official_url": "https://github.com/isaacs/inherits#readme",
+        "source": "https://registry.npmjs.org/inherits/2.0.4"
+      }
+    },
+    "is-callable": {
+      "1.2.7": {
+        "official_url": "https://github.com/inspect-js/is-callable#readme",
+        "source": "https://registry.npmjs.org/is-callable/1.2.7"
+      }
+    },
+    "is-extglob": {
+      "2.1.1": {
+        "official_url": "https://github.com/jonschlinkert/is-extglob",
+        "source": "https://registry.npmjs.org/is-extglob/2.1.1"
+      }
+    },
+    "is-glob": {
+      "4.0.3": {
+        "official_url": "https://github.com/micromatch/is-glob",
+        "source": "https://registry.npmjs.org/is-glob/4.0.3"
+      }
+    },
+    "is-number": {
+      "7.0.0": {
+        "official_url": "https://github.com/jonschlinkert/is-number",
+        "source": "https://registry.npmjs.org/is-number/7.0.0"
+      }
+    },
+    "is-typed-array": {
+      "1.1.15": {
+        "official_url": "https://github.com/inspect-js/is-typed-array#readme",
+        "source": "https://registry.npmjs.org/is-typed-array/1.1.15"
+      }
+    },
+    "isarray": {
+      "2.0.5": {
+        "official_url": "https://github.com/juliangruber/isarray",
+        "source": "https://registry.npmjs.org/isarray/2.0.5"
+      }
+    },
+    "isomorphic-git": {
+      "1.25.10": {
+        "official_url": "https://isomorphic-git.org/",
+        "source": "https://registry.npmjs.org/isomorphic-git/1.25.10"
+      }
+    },
+    "joycon": {
+      "3.1.1": {
+        "official_url": "https://github.com/egoist/joycon#readme",
+        "source": "https://registry.npmjs.org/joycon/3.1.1"
+      }
+    },
+    "js-yaml": {
+      "4.3.1": {
+        "official_url": "https://github.com/nodeca/js-yaml#readme",
+        "source": "https://registry.npmjs.org/js-yaml/4.3.1"
+      }
+    },
+    "json5": {
+      "2.2.3": {
+        "official_url": "http://json5.org/",
+        "source": "https://registry.npmjs.org/json5/2.2.3"
+      }
+    },
+    "lodash.clonedeep": {
+      "4.5.0": {
+        "official_url": "https://lodash.com/",
+        "source": "https://registry.npmjs.org/lodash.clonedeep/4.5.0"
+      }
+    },
+    "math-intrinsics": {
+      "1.1.0": {
+        "official_url": "https://github.com/es-shims/math-intrinsics#readme",
+        "source": "https://registry.npmjs.org/math-intrinsics/1.1.0"
+      }
+    },
+    "merge2": {
+      "1.4.1": {
+        "official_url": "https://github.com/teambition/merge2",
+        "source": "https://registry.npmjs.org/merge2/1.4.1"
+      }
+    },
+    "micromatch": {
+      "4.0.8": {
+        "official_url": "https://github.com/micromatch/micromatch",
+        "source": "https://registry.npmjs.org/micromatch/4.0.8"
+      }
+    },
+    "mime-db": {
+      "1.52.0": {
+        "official_url": "https://github.com/jshttp/mime-db#readme",
+        "source": "https://registry.npmjs.org/mime-db/1.52.0"
+      }
+    },
+    "mime-types": {
+      "2.1.35": {
+        "official_url": "https://github.com/jshttp/mime-types#readme",
+        "source": "https://registry.npmjs.org/mime-types/2.1.35"
+      }
+    },
+    "mimic-response": {
+      "3.1.0": {
+        "official_url": "https://github.com/sindresorhus/mimic-response#readme",
+        "source": "https://registry.npmjs.org/mimic-response/3.1.0"
+      }
+    },
+    "minimist": {
+      "1.2.8": {
+        "official_url": "https://github.com/minimistjs/minimist",
+        "source": "https://registry.npmjs.org/minimist/1.2.8"
+      }
+    },
+    "minimisted": {
+      "2.0.1": {
+        "official_url": "https://github.com/kt3k/minimisted#readme",
+        "source": "https://registry.npmjs.org/minimisted/2.0.1"
+      }
+    },
+    "multi-progress": {
+      "4.0.0": {
+        "official_url": "https://github.com/pitaj/multi-progress",
+        "source": "https://registry.npmjs.org/multi-progress/4.0.0"
+      }
+    },
+    "neo-async": {
+      "2.6.2": {
+        "official_url": "https://github.com/suguru03/neo-async",
+        "source": "https://registry.npmjs.org/neo-async/2.6.2"
+      }
+    },
+    "on-exit-leak-free": {
+      "2.1.2": {
+        "official_url": "https://github.com/mcollina/on-exit-or-gc#readme",
+        "source": "https://registry.npmjs.org/on-exit-leak-free/2.1.2"
+      }
+    },
+    "once": {
+      "1.4.0": {
+        "official_url": "https://github.com/isaacs/once#readme",
+        "source": "https://registry.npmjs.org/once/1.4.0"
+      }
+    },
+    "pako": {
+      "1.0.11": {
+        "official_url": "https://github.com/nodeca/pako",
+        "source": "https://registry.npmjs.org/pako/1.0.11"
+      }
+    },
+    "pend": {
+      "1.2.0": {
+        "official_url": "https://github.com/andrewrk/node-pend",
+        "source": "https://registry.npmjs.org/pend/1.2.0"
+      }
+    },
+    "picomatch": {
+      "2.3.2": {
+        "official_url": "https://github.com/micromatch/picomatch",
+        "source": "https://registry.npmjs.org/picomatch/2.3.2"
+      },
+      "4.0.5": {
+        "official_url": "https://github.com/micromatch/picomatch",
+        "source": "https://registry.npmjs.org/picomatch/4.0.5"
+      }
+    },
+    "pify": {
+      "4.0.1": {
+        "official_url": "https://github.com/sindresorhus/pify#readme",
+        "source": "https://registry.npmjs.org/pify/4.0.1"
+      }
+    },
+    "pino": {
+      "9.2.0": {
+        "official_url": "https://getpino.io",
+        "source": "https://registry.npmjs.org/pino/9.2.0"
+      }
+    },
+    "pino-abstract-transport": {
+      "1.2.0": {
+        "official_url": "https://github.com/pinojs/pino-abstract-transport#readme",
+        "source": "https://registry.npmjs.org/pino-abstract-transport/1.2.0"
+      }
+    },
+    "pino-pretty": {
+      "11.2.2": {
+        "official_url": "https://github.com/pinojs/pino-pretty#readme",
+        "source": "https://registry.npmjs.org/pino-pretty/11.2.2"
+      }
+    },
+    "pino-std-serializers": {
+      "7.1.0": {
+        "official_url": "https://github.com/pinojs/pino-std-serializers#readme",
+        "source": "https://registry.npmjs.org/pino-std-serializers/7.1.0"
+      }
+    },
+    "possible-typed-array-names": {
+      "1.1.0": {
+        "official_url": "https://github.com/ljharb/possible-typed-array-names#readme",
+        "source": "https://registry.npmjs.org/possible-typed-array-names/1.1.0"
+      }
+    },
+    "process": {
+      "0.11.10": {
+        "official_url": "https://github.com/shtylman/node-process#readme",
+        "source": "https://registry.npmjs.org/process/0.11.10"
+      }
+    },
+    "process-warning": {
+      "3.0.0": {
+        "official_url": "https://github.com/fastify/fastify-warning#readme",
+        "source": "https://registry.npmjs.org/process-warning/3.0.0"
+      }
+    },
+    "progress": {
+      "2.0.3": {
+        "official_url": "https://github.com/visionmedia/node-progress#readme",
+        "source": "https://registry.npmjs.org/progress/2.0.3"
+      }
+    },
+    "pump": {
+      "3.0.4": {
+        "official_url": "https://github.com/mafintosh/pump#readme",
+        "source": "https://registry.npmjs.org/pump/3.0.4"
+      }
+    },
+    "queue-microtask": {
+      "1.2.3": {
+        "official_url": "https://github.com/feross/queue-microtask",
+        "source": "https://registry.npmjs.org/queue-microtask/1.2.3"
+      }
+    },
+    "quick-format-unescaped": {
+      "4.0.4": {
+        "official_url": "https://github.com/davidmarkclements/quick-format#readme",
+        "source": "https://registry.npmjs.org/quick-format-unescaped/4.0.4"
+      }
+    },
+    "readable-stream": {
+      "3.6.2": {
+        "official_url": "https://github.com/nodejs/readable-stream#readme",
+        "source": "https://registry.npmjs.org/readable-stream/3.6.2"
+      },
+      "4.7.0": {
+        "official_url": "https://github.com/nodejs/readable-stream",
+        "source": "https://registry.npmjs.org/readable-stream/4.7.0"
+      }
+    },
+    "real-require": {
+      "0.2.0": {
+        "official_url": "https://github.com/pinojs/real-require",
+        "source": "https://registry.npmjs.org/real-require/0.2.0"
+      }
+    },
+    "remove-trailing-separator": {
+      "1.1.0": {
+        "official_url": "https://github.com/darsain/remove-trailing-separator#readme",
+        "source": "https://registry.npmjs.org/remove-trailing-separator/1.1.0"
+      }
+    },
+    "replace-ext": {
+      "2.0.0": {
+        "official_url": "https://github.com/gulpjs/replace-ext#readme",
+        "source": "https://registry.npmjs.org/replace-ext/2.0.0"
+      }
+    },
+    "require-from-string": {
+      "2.0.2": {
+        "official_url": "https://github.com/floatdrop/require-from-string#readme",
+        "source": "https://registry.npmjs.org/require-from-string/2.0.2"
+      }
+    },
+    "reusify": {
+      "1.1.0": {
+        "official_url": "https://github.com/mcollina/reusify#readme",
+        "source": "https://registry.npmjs.org/reusify/1.1.0"
+      }
+    },
+    "run-parallel": {
+      "1.2.0": {
+        "official_url": "https://github.com/feross/run-parallel",
+        "source": "https://registry.npmjs.org/run-parallel/1.2.0"
+      }
+    },
+    "safe-buffer": {
+      "5.2.1": {
+        "official_url": "https://github.com/feross/safe-buffer",
+        "source": "https://registry.npmjs.org/safe-buffer/5.2.1"
+      }
+    },
+    "safe-stable-stringify": {
+      "2.5.0": {
+        "official_url": "https://github.com/BridgeAR/safe-stable-stringify#readme",
+        "source": "https://registry.npmjs.org/safe-stable-stringify/2.5.0"
+      }
+    },
+    "secure-json-parse": {
+      "2.7.0": {
+        "official_url": "https://github.com/fastify/secure-json-parse#readme",
+        "source": "https://registry.npmjs.org/secure-json-parse/2.7.0"
+      }
+    },
+    "set-function-length": {
+      "1.2.2": {
+        "official_url": "https://github.com/ljharb/set-function-length#readme",
+        "source": "https://registry.npmjs.org/set-function-length/1.2.2"
+      }
+    },
+    "sha.js": {
+      "2.4.12": {
+        "official_url": "https://github.com/crypto-browserify/sha.js",
+        "source": "https://registry.npmjs.org/sha.js/2.4.12"
+      }
+    },
+    "should-proxy": {
+      "1.0.4": {
+        "official_url": "https://github.com/pdxjohnny/should-proxy#readme",
+        "source": "https://registry.npmjs.org/should-proxy/1.0.4"
+      }
+    },
+    "simple-concat": {
+      "1.0.1": {
+        "official_url": "https://github.com/feross/simple-concat",
+        "source": "https://registry.npmjs.org/simple-concat/1.0.1"
+      }
+    },
+    "simple-get": {
+      "4.0.1": {
+        "official_url": "https://github.com/feross/simple-get",
+        "source": "https://registry.npmjs.org/simple-get/4.0.1"
+      }
+    },
+    "sonic-boom": {
+      "4.0.1": {
+        "official_url": "https://github.com/pinojs/sonic-boom#readme",
+        "source": "https://registry.npmjs.org/sonic-boom/4.0.1"
+      }
+    },
+    "source-map": {
+      "0.6.1": {
+        "official_url": "https://github.com/mozilla/source-map",
+        "source": "https://registry.npmjs.org/source-map/0.6.1"
+      }
+    },
+    "split2": {
+      "4.2.0": {
+        "official_url": "https://github.com/mcollina/split2#readme",
+        "source": "https://registry.npmjs.org/split2/4.2.0"
+      }
+    },
+    "streamx": {
+      "2.28.0": {
+        "official_url": "https://github.com/mafintosh/streamx",
+        "source": "https://registry.npmjs.org/streamx/2.28.0"
+      }
+    },
+    "string_decoder": {
+      "1.3.0": {
+        "official_url": "https://github.com/nodejs/string_decoder",
+        "source": "https://registry.npmjs.org/string_decoder/1.3.0"
+      }
+    },
+    "strip-json-comments": {
+      "3.1.1": {
+        "official_url": "https://github.com/sindresorhus/strip-json-comments#readme",
+        "source": "https://registry.npmjs.org/strip-json-comments/3.1.1"
+      }
+    },
+    "teex": {
+      "1.0.1": {
+        "official_url": "https://github.com/mafintosh/teex",
+        "source": "https://registry.npmjs.org/teex/1.0.1"
+      }
+    },
+    "text-decoder": {
+      "1.2.7": {
+        "official_url": "https://github.com/holepunchto/text-decoder#readme",
+        "source": "https://registry.npmjs.org/text-decoder/1.2.7"
+      }
+    },
+    "thread-stream": {
+      "3.2.0": {
+        "official_url": "https://github.com/mcollina/thread-stream#readme",
+        "source": "https://registry.npmjs.org/thread-stream/3.2.0"
+      }
+    },
+    "to-buffer": {
+      "1.2.2": {
+        "official_url": "https://github.com/browserify/to-buffer",
+        "source": "https://registry.npmjs.org/to-buffer/1.2.2"
+      }
+    },
+    "to-regex-range": {
+      "5.0.1": {
+        "official_url": "https://github.com/micromatch/to-regex-range",
+        "source": "https://registry.npmjs.org/to-regex-range/5.0.1"
+      }
+    },
+    "typed-array-buffer": {
+      "1.0.3": {
+        "official_url": "https://github.com/inspect-js/typed-array-buffer#readme",
+        "source": "https://registry.npmjs.org/typed-array-buffer/1.0.3"
+      }
+    },
+    "uglify-js": {
+      "3.19.3": {
+        "official_url": "https://github.com/mishoo/UglifyJS#readme",
+        "source": "https://registry.npmjs.org/uglify-js/3.19.3"
+      }
+    },
+    "unxhr": {
+      "1.2.0": {
+        "official_url": "https://github.com/mogztter/unxhr#readme",
+        "source": "https://registry.npmjs.org/unxhr/1.2.0"
+      }
+    },
+    "util-deprecate": {
+      "1.0.2": {
+        "official_url": "https://github.com/TooTallNate/util-deprecate",
+        "source": "https://registry.npmjs.org/util-deprecate/1.0.2"
+      }
+    },
+    "vinyl": {
+      "3.0.1": {
+        "official_url": "https://github.com/gulpjs/vinyl#readme",
+        "source": "https://registry.npmjs.org/vinyl/3.0.1"
+      }
+    },
+    "which-typed-array": {
+      "1.1.22": {
+        "official_url": "https://github.com/inspect-js/which-typed-array#readme",
+        "source": "https://registry.npmjs.org/which-typed-array/1.1.22"
+      }
+    },
+    "wordwrap": {
+      "1.0.0": {
+        "official_url": "https://github.com/substack/node-wordwrap#readme",
+        "source": "https://registry.npmjs.org/wordwrap/1.0.0"
+      }
+    },
+    "wrappy": {
+      "1.0.2": {
+        "official_url": "https://github.com/npm/wrappy",
+        "source": "https://registry.npmjs.org/wrappy/1.0.2"
+      }
+    },
+    "xdg-basedir": {
+      "3.0.0": {
+        "official_url": "https://github.com/sindresorhus/xdg-basedir#readme",
+        "source": "https://registry.npmjs.org/xdg-basedir/3.0.0"
+      }
+    },
+    "yargs-parser": {
+      "20.2.9": {
+        "official_url": "https://github.com/yargs/yargs-parser#readme",
+        "source": "https://registry.npmjs.org/yargs-parser/20.2.9"
+      }
+    },
+    "yauzl": {
+      "3.3.2": {
+        "official_url": "https://github.com/thejoshwolfe/yauzl",
+        "source": "https://registry.npmjs.org/yauzl/3.3.2"
+      }
+    },
+    "yazl": {
+      "3.3.1": {
+        "official_url": "https://github.com/thejoshwolfe/yazl",
+        "source": "https://registry.npmjs.org/yazl/3.3.1"
+      }
+    }
+  },
+  "npm_selection_reasons": {
+    "antora": "過去の選定経緯は未記録。2026-10-12の利用根拠: 比較用Antoraサンプルと既存AsciiDoc文書サイトを生成する。",
+    "asciidoctor": "固定したJavaScript依存と専用ラッパーをWindows/macOS成果物へ同梱し、利用者側のRuby、Node.js、Asciidoctor導入を不要にできる。"
+  },
+  "python": {
+    "altgraph": {
+      "0.17.5": {
+        "official_url": "https://altgraph.readthedocs.io",
+        "source": "https://pypi.org/pypi/altgraph/0.17.5/json"
+      }
+    },
+    "annotated-doc": {
+      "0.0.4": {
+        "official_url": "https://github.com/fastapi/annotated-doc",
+        "source": "https://pypi.org/pypi/annotated-doc/0.0.4/json"
+      }
+    },
+    "annotated-types": {
+      "0.7.0": {
+        "official_url": "https://github.com/annotated-types/annotated-types",
+        "source": "https://pypi.org/pypi/annotated-types/0.7.0/json"
+      }
+    },
+    "anyio": {
+      "4.14.1": {
+        "official_url": "https://anyio.readthedocs.io/en/latest/",
+        "source": "https://pypi.org/pypi/anyio/4.14.1/json"
+      }
+    },
+    "beautifulsoup4": {
+      "4.15.0": {
+        "official_url": "https://www.crummy.com/software/BeautifulSoup/bs4/",
+        "source": "https://pypi.org/pypi/beautifulsoup4/4.15.0/json"
+      }
+    },
+    "black": {
+      "26.5.1": {
+        "official_url": "https://black.readthedocs.io/",
+        "source": "https://pypi.org/pypi/black/26.5.1/json"
+      }
+    },
+    "certifi": {
+      "2026.6.17": {
+        "official_url": "https://github.com/certifi/python-certifi",
+        "source": "https://pypi.org/pypi/certifi/2026.6.17/json"
+      }
+    },
+    "charset-normalizer": {
+      "3.4.9": {
+        "official_url": "https://charset-normalizer.readthedocs.io/",
+        "source": "https://pypi.org/pypi/charset-normalizer/3.4.9/json"
+      }
+    },
+    "click": {
+      "8.4.2": {
+        "official_url": "https://click.palletsprojects.com/",
+        "source": "https://pypi.org/pypi/click/8.4.2/json"
+      }
+    },
+    "colorama": {
+      "0.4.6": {
+        "official_url": "https://github.com/tartley/colorama",
+        "source": "https://pypi.org/pypi/colorama/0.4.6/json"
+      }
+    },
+    "coverage": {
+      "7.15.0": {
+        "official_url": "https://github.com/coveragepy/coveragepy",
+        "source": "https://pypi.org/pypi/coverage/7.15.0/json"
+      }
+    },
+    "fastapi": {
+      "0.139.0": {
+        "official_url": "https://github.com/fastapi/fastapi",
+        "source": "https://pypi.org/pypi/fastapi/0.139.0/json"
+      }
+    },
+    "greenlet": {
+      "3.5.6": {
+        "official_url": "https://greenlet.readthedocs.io",
+        "source": "https://pypi.org/pypi/greenlet/3.5.6/json"
+      }
+    },
+    "h11": {
+      "0.16.0": {
+        "official_url": "https://github.com/python-hyper/h11",
+        "source": "https://pypi.org/pypi/h11/0.16.0/json"
+      }
+    },
+    "idna": {
+      "3.18": {
+        "official_url": "https://github.com/kjd/idna",
+        "source": "https://pypi.org/pypi/idna/3.18/json"
+      }
+    },
+    "iniconfig": {
+      "2.3.0": {
+        "official_url": "https://github.com/pytest-dev/iniconfig",
+        "source": "https://pypi.org/pypi/iniconfig/2.3.0/json"
+      }
+    },
+    "jinja2": {
+      "3.1.6": {
+        "official_url": "https://jinja.palletsprojects.com/",
+        "source": "https://pypi.org/pypi/jinja2/3.1.6/json"
+      }
+    },
+    "lxml": {
+      "6.1.1": {
+        "official_url": "https://lxml.de/",
+        "source": "https://pypi.org/pypi/lxml/6.1.1/json"
+      }
+    },
+    "macholib": {
+      "1.16.4": {
+        "official_url": "http://github.com/ronaldoussoren/macholib",
+        "source": "https://pypi.org/pypi/macholib/1.16.4/json"
+      }
+    },
+    "markdown-it-py": {
+      "4.2.0": {
+        "official_url": "https://github.com/executablebooks/markdown-it-py",
+        "source": "https://pypi.org/pypi/markdown-it-py/4.2.0/json"
+      }
+    },
+    "markupsafe": {
+      "3.0.3": {
+        "official_url": "https://markupsafe.palletsprojects.com/",
+        "source": "https://pypi.org/pypi/markupsafe/3.0.3/json"
+      }
+    },
+    "mdit-py-plugins": {
+      "0.6.1": {
+        "official_url": "https://github.com/executablebooks/mdit-py-plugins",
+        "source": "https://pypi.org/pypi/mdit-py-plugins/0.6.1/json"
+      }
+    },
+    "mdurl": {
+      "0.1.2": {
+        "official_url": "https://github.com/executablebooks/mdurl",
+        "source": "https://pypi.org/pypi/mdurl/0.1.2/json"
+      }
+    },
+    "mypy-extensions": {
+      "1.1.0": {
+        "official_url": "https://github.com/python/mypy_extensions",
+        "source": "https://pypi.org/pypi/mypy-extensions/1.1.0/json"
+      }
+    },
+    "nodeenv": {
+      "1.10.0": {
+        "official_url": "https://github.com/ekalinin/nodeenv",
+        "source": "https://pypi.org/pypi/nodeenv/1.10.0/json"
+      }
+    },
+    "packaging": {
+      "26.2": {
+        "official_url": "https://packaging.pypa.io/",
+        "source": "https://pypi.org/pypi/packaging/26.2/json"
+      }
+    },
+    "pathspec": {
+      "1.1.1": {
+        "official_url": "https://python-path-specification.readthedocs.io/en/latest/index.html",
+        "source": "https://pypi.org/pypi/pathspec/1.1.1/json"
+      }
+    },
+    "pefile": {
+      "2024.8.26": {
+        "official_url": "https://github.com/erocarrera/pefile",
+        "source": "https://pypi.org/pypi/pefile/2024.8.26/json"
+      }
+    },
+    "platformdirs": {
+      "4.10.0": {
+        "official_url": "https://github.com/tox-dev/platformdirs",
+        "source": "https://pypi.org/pypi/platformdirs/4.10.0/json"
+      }
+    },
+    "playwright": {
+      "1.61.0": {
+        "official_url": "https://github.com/Microsoft/playwright-python",
+        "source": "https://pypi.org/pypi/playwright/1.61.0/json"
+      }
+    },
+    "pluggy": {
+      "1.6.0": {
+        "official_url": "https://pypi.org/project/pluggy/1.6.0/",
+        "source": "https://pypi.org/pypi/pluggy/1.6.0/json"
+      }
+    },
+    "pydantic": {
+      "2.13.4": {
+        "official_url": "https://github.com/pydantic/pydantic",
+        "source": "https://pypi.org/pypi/pydantic/2.13.4/json"
+      }
+    },
+    "pydantic-core": {
+      "2.46.4": {
+        "official_url": "https://github.com/pydantic",
+        "source": "https://pypi.org/pypi/pydantic-core/2.46.4/json"
+      }
+    },
+    "pyee": {
+      "13.0.1": {
+        "official_url": "https://pyee.readthedocs.io",
+        "source": "https://pypi.org/pypi/pyee/13.0.1/json"
+      }
+    },
+    "pygments": {
+      "2.20.0": {
+        "official_url": "https://pygments.org",
+        "source": "https://pypi.org/pypi/pygments/2.20.0/json"
+      }
+    },
+    "pyinstaller": {
+      "6.21.0": {
+        "official_url": "https://pyinstaller.org",
+        "source": "https://pypi.org/pypi/pyinstaller/6.21.0/json"
+      }
+    },
+    "pyinstaller-hooks-contrib": {
+      "2026.6": {
+        "official_url": "https://github.com/pyinstaller/pyinstaller-hooks-contrib",
+        "source": "https://pypi.org/pypi/pyinstaller-hooks-contrib/2026.6/json"
+      }
+    },
+    "pyright": {
+      "1.1.411": {
+        "official_url": "https://github.com/RobertCraigie/pyright-python",
+        "source": "https://pypi.org/pypi/pyright/1.1.411/json"
+      }
+    },
+    "pytest": {
+      "9.1.1": {
+        "official_url": "https://docs.pytest.org/en/latest/",
+        "source": "https://pypi.org/pypi/pytest/9.1.1/json"
+      }
+    },
+    "pytest-base-url": {
+      "2.1.0": {
+        "official_url": "https://github.com/pytest-dev/pytest-base-url",
+        "source": "https://pypi.org/pypi/pytest-base-url/2.1.0/json"
+      }
+    },
+    "pytest-cov": {
+      "7.1.0": {
+        "official_url": "https://pytest-cov.readthedocs.io/",
+        "source": "https://pypi.org/pypi/pytest-cov/7.1.0/json"
+      }
+    },
+    "pytest-playwright": {
+      "0.8.0": {
+        "official_url": "https://github.com/microsoft/playwright-pytest",
+        "source": "https://pypi.org/pypi/pytest-playwright/0.8.0/json"
+      }
+    },
+    "python-slugify": {
+      "8.0.4": {
+        "official_url": "https://github.com/un33k/python-slugify",
+        "source": "https://pypi.org/pypi/python-slugify/8.0.4/json"
+      }
+    },
+    "pytokens": {
+      "0.4.1": {
+        "official_url": "https://github.com/tusharsadhwani/pytokens",
+        "source": "https://pypi.org/pypi/pytokens/0.4.1/json"
+      }
+    },
+    "pywin32-ctypes": {
+      "0.2.3": {
+        "official_url": "https://github.com/enthought/pywin32-ctypes",
+        "source": "https://pypi.org/pypi/pywin32-ctypes/0.2.3/json"
+      }
+    },
+    "requests": {
+      "2.34.2": {
+        "official_url": "https://requests.readthedocs.io",
+        "source": "https://pypi.org/pypi/requests/2.34.2/json"
+      }
+    },
+    "rich": {
+      "15.0.0": {
+        "official_url": "https://github.com/Textualize/rich",
+        "source": "https://pypi.org/pypi/rich/15.0.0/json"
+      }
+    },
+    "ruff": {
+      "0.15.20": {
+        "official_url": "https://docs.astral.sh/ruff",
+        "source": "https://pypi.org/pypi/ruff/0.15.20/json"
+      }
+    },
+    "setuptools": {
+      "83.0.0": {
+        "official_url": "https://setuptools.pypa.io/",
+        "source": "https://pypi.org/pypi/setuptools/83.0.0/json"
+      }
+    },
+    "shellingham": {
+      "1.5.4": {
+        "official_url": "https://github.com/sarugaku/shellingham",
+        "source": "https://pypi.org/pypi/shellingham/1.5.4/json"
+      }
+    },
+    "soupsieve": {
+      "2.8.4": {
+        "official_url": "https://github.com/facelessuser/soupsieve",
+        "source": "https://pypi.org/pypi/soupsieve/2.8.4/json"
+      }
+    },
+    "starlette": {
+      "1.3.1": {
+        "official_url": "https://github.com/Kludex/starlette",
+        "source": "https://pypi.org/pypi/starlette/1.3.1/json"
+      }
+    },
+    "text-unidecode": {
+      "1.3": {
+        "official_url": "https://github.com/kmike/text-unidecode/",
+        "source": "https://pypi.org/pypi/text-unidecode/1.3/json"
+      }
+    },
+    "typer": {
+      "0.26.8": {
+        "official_url": "https://github.com/fastapi/typer",
+        "source": "https://pypi.org/pypi/typer/0.26.8/json"
+      }
+    },
+    "typing-extensions": {
+      "4.16.0": {
+        "official_url": "https://github.com/python/typing_extensions",
+        "source": "https://pypi.org/pypi/typing-extensions/4.16.0/json"
+      }
+    },
+    "typing-inspection": {
+      "0.4.2": {
+        "official_url": "https://github.com/pydantic/typing-inspection",
+        "source": "https://pypi.org/pypi/typing-inspection/0.4.2/json"
+      }
+    },
+    "urllib3": {
+      "2.7.0": {
+        "official_url": "https://urllib3.readthedocs.io",
+        "source": "https://pypi.org/pypi/urllib3/2.7.0/json"
+      }
+    },
+    "uvicorn": {
+      "0.50.2": {
+        "official_url": "https://uvicorn.dev/",
+        "source": "https://pypi.org/pypi/uvicorn/0.50.2/json"
+      }
+    }
+  },
+  "selection_reasons": {
+    "beautifulsoup4": "Antora HTMLから本文を抽出しやすい。",
+    "black": "過去の選定経緯は未記録。2026-10-12の利用根拠: 両OSのlintで共通のコード整形を検査する。",
+    "fastapi": "ローカルWeb UIとAPIを簡単に作れる。",
+    "jinja2": "FastAPIと統合しやすく、自動エスケープ付きでサーバーサイドHTMLを安全に生成できる。",
+    "lxml": "Antora HTMLから本文を抽出しやすい。",
+    "markdown-it-py": "Pythonプロセス内で共通のHTML比較へ接続でき、利用者側の追加ランタイムを必要としない。",
+    "mdit-py-plugins": "Pythonプロセス内で共通のHTML比較へ接続でき、利用者側の追加ランタイムを必要としない。",
+    "pydantic": "過去の選定経緯は未記録。2026-10-25の確認で、保守担当者に独立した直接指定を維持する既知の互換性方針がないことを確認した。直接importもないため直接指定を削除し、FastAPIの互換性条件とuv.lockに従う間接依存として管理する。通知は保持する。",
+    "pyinstaller": "Windows配布で実績がある。",
+    "pyright": "過去の選定経緯は未記録。2026-10-12の利用根拠: src・tests・binの型検査を既存lintへ統合する。",
+    "pytest": "過去の選定経緯は未記録。2026-10-12の利用根拠: unit・e2eのfixture、scenario/screen markerとテスト計画の対応を共通化する。",
+    "pytest-cov": "過去の選定経緯は未記録。2026-10-12の利用根拠: テスト実行でアプリの分岐coverageとHTML/XMLレポートを収集する。",
+    "pytest-playwright": "pytestのシナリオ管理とcoverage収集に統合しながら、実ブラウザでWeb UIの表示、遷移、JavaScript動作を確認できる。",
+    "ruff": "過去の選定経緯は未記録。2026-10-12の利用根拠: 両OSのlintで未使用importなどを静的解析する。",
+    "typer": "コマンドライン引数を扱いやすい。",
+    "uvicorn": "過去の選定経緯は未記録。2026-10-12の利用根拠: FastAPIのASGIアプリをローカルで起動し、Windowsではトレイの終了制御と統合する。"
+  },
+  "tools": {
+    "Antora Default UI": {
+      "official_url": "https://gitlab.com/antora/antora-ui-default"
+    },
+    "Chromium": {
+      "official_url": "https://www.chromium.org/"
+    },
+    "Git": {
+      "official_url": "https://git-scm.com/"
+    },
+    "Graphviz": {
+      "official_url": "https://graphviz.org/"
+    },
+    "Java": {
+      "note": "JDK実装は未指定。導入した実装の公式サイトを確認する。",
+      "official_url": null
+    },
+    "Node.js": {
+      "official_url": "https://nodejs.org/en/blog/release/v24.22.1",
+      "source": "https://nodejs.org/dist/v24.22.1/SHASUMS256.txt",
+      "verified_version": "24.22.1"
+    },
+    "PlantUML": {
+      "official_url": "https://plantuml.com/"
+    },
+    "Python": {
+      "official_url": "https://www.python.org/"
+    },
+    "SQLite": {
+      "official_url": "https://www.sqlite.org/"
+    },
+    "Structurizr CLI": {
+      "official_url": "https://docs.structurizr.com/cli"
+    },
+    "npm": {
+      "official_url": "https://www.npmjs.com/"
+    },
+    "uv": {
+      "official_url": "https://docs.astral.sh/uv/"
+    }
+  }
+}

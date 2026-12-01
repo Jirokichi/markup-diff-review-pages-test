@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% if export_mode %}
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' data:; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; frame-src {{ "'self'" if export_allows_frames | default(false) else "'none'" }}; media-src 'none'; font-src 'none'; base-uri 'none'; form-action 'none'">
+  {% endif %}
+  <title>{% block title %}Markup Diff Review{% endblock %}</title>
+  {# MSIXと同じアイコンを通常画面とオフラインZIPの共通headへ設定する。 #}
+  {% if export_mode %}
+  <link rel="icon" type="image/png" href="{{ asset_prefix }}/favicon.png">
+  <link rel="stylesheet" href="{{ asset_prefix }}/app.css">
+  {% else %}
+  <link rel="icon" type="image/png" href="{{ url_for('static', path='/favicon.png') }}">
+  <link rel="stylesheet" href="{{ url_for('static', path='/app.css') }}?v={{ static_asset_versions['app.css'] }}">
+  {% endif %}
+</head>
+<body class="{% if export_mode %}review-package-page {% endif %}{% block body_class %}{% endblock %}">
+  <header class="app-header">
+    <div>
+      <p class="eyebrow">
+        Markup Diff Review
+        <span class="app-version">v{{ app_version }}</span>
+      </p>
+      <h1>{% block heading %}Markup Diff Review{% endblock %}</h1>
+    </div>
+    {# OSSの共通入口を右上へまとめ、ZIPのヘッダー構造は維持する。 #}
+    {% if not export_mode %}<div class="app-header-controls">{% endif %}
+    {% block header_actions %}{% endblock %}
+    {% if not export_mode %}
+      {# 構築済み結果のURLを明示的に渡し、OSS画面との往復で比較を再実行しない。 #}
+      <a class="oss-license-link" href="{{ url_for('oss_licenses') }}{% if oss_return_url %}?return_to={{ oss_return_url | urlencode }}{% endif %}" aria-label="OSSライセンス">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="5" y="3" width="14" height="18" rx="2" />
+          <path d="M9 8h6M9 12h6M9 16h4" />
+        </svg>
+        <span class="oss-license-tooltip" aria-hidden="true">OSSライセンス</span>
+      </a>
+    </div>
+    {% endif %}
+  </header>
+  <main class="app-main">
+    {% block content %}{% endblock %}
+  </main>
+  {% if export_mode %}
+  <script src="{{ asset_prefix }}/review-package.js"></script>
+  {% else %}
+  <script src="{{ url_for('static', path='/app.js') }}?v={{ static_asset_versions['app.js'] }}"></script>
+  {% endif %}
+  {% block extra_scripts %}{% endblock %}
+</body>
+</html>

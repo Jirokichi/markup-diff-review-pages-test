@@ -1,0 +1,17 @@
+= 連続する表の変更
+
+.First table
+|===
+|Name |Value
+
+|Alpha
+|Same
+|===
+
+.Second table
+|===
+|Name |Value
+
+|Beta
+|New value
+|===

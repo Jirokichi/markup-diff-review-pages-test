@@ -1,0 +1,11 @@
+= コードブロックの変更
+
+[source,python]
+----
+def message():
+    return "new"
+
+common_marker()
+new_hook()
+print("This is a deliberately long line used to verify that the code diff keeps whitespace and scrolls horizontally: " + message())
+----

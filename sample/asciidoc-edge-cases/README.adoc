@@ -1,0 +1,5 @@
+= AsciiDoc制約サンプル
+
+old/newの合成文書からAntoraサイトを生成し、差分の検証へ使用する。リポジトリをcommitした後、リポジトリルートから``./bin/run-sample-asciidoc-edge-cases.sh``で生成・比較する。テスト用の生成済みfixtureは``tests/fixtures/asciidoc-edge-cases/``に含む。
+
+サイト生成のnpm依存はpackage-lock.jsonで固定し、``npm ci``で用意する。サンプルは利用者の文書・コメントを含まない。

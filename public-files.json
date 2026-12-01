@@ -1,0 +1,1677 @@
+{
+  "files": {
+    ".github/workflows/macos-builds.yml": {
+      "mode": 420,
+      "sha256": "0a7c11a03225fea90178cb9c273d8744c3c4241cd4caff14384d408dfd09de1a"
+    },
+    ".github/workflows/windows-tests.yml": {
+      "mode": 420,
+      "sha256": "ba058297836b0b717eb3420f6d3d3b3bfe2885f228b2fbd728f9c7eab0e7c5a9"
+    },
+    ".gitignore": {
+      "mode": 420,
+      "sha256": "4d8bbcaa752bef45d5d606f92037a7f39a742c5806101d9bb54f8b3d639bdb1a"
+    },
+    "LICENSE": {
+      "mode": 420,
+      "sha256": "9f9d6e15aa180738c00618ce56bfcfb3c83f2d912540be5f3a0edd6efe517ad9"
+    },
+    "README.adoc": {
+      "mode": 420,
+      "sha256": "8c10a445e055dd3062fbe9130f8000888e86eb01942f2b71373a5024f2c37f22"
+    },
+    "antora/antora-playbook.yml": {
+      "mode": 420,
+      "sha256": "5b84234be82c856ea79b55aacb4a4f7fdf1aa9f8868e35f792a4f2f97dbc340f"
+    },
+    "bin/audit_windows_bundle.py": {
+      "mode": 420,
+      "sha256": "b478b596d8e8b8e4ff5864b8a53b82069c313613c628032b1e52fe373fb585a1"
+    },
+    "bin/build-exe.ps1": {
+      "mode": 420,
+      "sha256": "d1df28bff5a12635cf42909b698463700d58d03d840c1c6e9acd98d2498ba169"
+    },
+    "bin/build-exe.sh": {
+      "mode": 493,
+      "sha256": "77241bf47a27e3ae289eee3d1294a25216901246a2ae5f0da9ab19a8648f5455"
+    },
+    "bin/build-msix.ps1": {
+      "mode": 420,
+      "sha256": "013c5c2c15ae89a86a61041585f2a7ab4f6574852b8e8dfee005b1a078dade7a"
+    },
+    "bin/check-bundled-runtime.ps1": {
+      "mode": 420,
+      "sha256": "368eb02cf1f114ef1c5b494746a34692dcae5a44e189c644369fb8ca848154be"
+    },
+    "bin/check-bundled-runtime.sh": {
+      "mode": 493,
+      "sha256": "7176e66fad55aa293ccf4eda49fe33163936a87cd8f129fbb94b572f97c63f4f"
+    },
+    "bin/check-exe-version.ps1": {
+      "mode": 420,
+      "sha256": "b3c49aa80ac1f84d57505d3e0a7fabde96fa987d18d7adb43a4dea09f1e8cac3"
+    },
+    "bin/check-msix-install.ps1": {
+      "mode": 420,
+      "sha256": "add283006dd58f2733cfcdba8c943724cde27aa32ed67f27f47c8732d387d820"
+    },
+    "bin/distribution_materials.py": {
+      "mode": 420,
+      "sha256": "e6ce2ddd775748ca28bfe8766970725b2324d09fe43c5793b6db1b3f7e16057c"
+    },
+    "bin/install-msix-certificate.bat": {
+      "mode": 420,
+      "sha256": "e1a0ff48270ab6d586be9ac204938a7c1892fd2138c63150739869c2bcc972ec"
+    },
+    "bin/install-msix-certificate.ps1": {
+      "mode": 420,
+      "sha256": "6d68b4937b785c032952d5c8eb77d3c05ceab0679ec5434731e0e7a324675e71"
+    },
+    "bin/lint.ps1": {
+      "mode": 420,
+      "sha256": "498f60094aa0ec176aae295be1f412a5c9ac70720d15bcff3d41d6909b6b9960"
+    },
+    "bin/lint.sh": {
+      "mode": 493,
+      "sha256": "43878b5a28c157ff771ebe2c87e52b0c9002ce4e459ff57b93772c7bcba43b7b"
+    },
+    "bin/prepare-asciidoctor-runtime.ps1": {
+      "mode": 420,
+      "sha256": "5443791884c779d9f035a02dfc3bf0918046a06daf969bfaed3c42f88bbe382d"
+    },
+    "bin/prepare-asciidoctor-runtime.sh": {
+      "mode": 493,
+      "sha256": "67e65c280dfabe76d27313ea55a46cfe1da2aa3e8a94187793210879cdcc91d0"
+    },
+    "bin/public_source_checks.py": {
+      "mode": 420,
+      "sha256": "44c62c75f90336374a808ba26beba88bb439ed609bdb10043c767bdd290494f2"
+    },
+    "bin/relink_windows.py": {
+      "mode": 420,
+      "sha256": "2136ae9204d4b26c6546a2a6bc13df54369906888d2b0fcc0dbc649adf68c1e3"
+    },
+    "bin/run-sample-asciidoc-edge-cases.sh": {
+      "mode": 493,
+      "sha256": "4cebae95012c45ab1f8068c368f46f875a1ec24b057b4a7544c5a25c89742f52"
+    },
+    "bin/run-sample-example01.sh": {
+      "mode": 493,
+      "sha256": "b8f058d3a27dfa49cb6cbb9c79cfaa61521e5ced8c2bcd2f7974d70003d41ea6"
+    },
+    "bin/run-sample-many-diffs.sh": {
+      "mode": 493,
+      "sha256": "48faa4ca9aec8a05441f19bad6c3f7f2920b8ffdd16101165dd4e030f3c1798b"
+    },
+    "bin/update-asciidoc-edge-case-fixtures.py": {
+      "mode": 420,
+      "sha256": "4a5c8a9ef55022aa63a09606e2487f47b62cae7f8412200222475a057d228d83"
+    },
+    "bin/update_oss_inventory.py": {
+      "mode": 420,
+      "sha256": "7542aab4d55007a299885edbbf1d03129a9a9ebf6cc629703e3e4ea8bf8b632f"
+    },
+    "bin/update_rust_notices.py": {
+      "mode": 420,
+      "sha256": "8086de404c624829d46544f09d4ba3de2bcb08317cb41a27c17c8bf8775f7a96"
+    },
+    "docs/audits/pydantic-core-windows-20261031.json": {
+      "mode": 420,
+      "sha256": "b034630d7d974d34d8e4f72695e9ceb6606f58476e513ad62c9e97f48b742939"
+    },
+    "docs/dependencies.adoc": {
+      "mode": 420,
+      "sha256": "396b752903e594055305afd924175255a6ed8c8e5cc23a6e1ec10fc0a24f6791"
+    },
+    "docs/design/markup-diff-review-test-plan.adoc": {
+      "mode": 420,
+      "sha256": "5ef986587d88ac6713e7616cd894f86fe7f016d81df40a08b546c6b16f7f3674"
+    },
+    "docs/distribution/pydantic-core-Cargo.lock": {
+      "mode": 420,
+      "sha256": "c3c27fc600d7dafd149229c6501271dbc5f6b4f7b1bfa116b32e77217c2b5038"
+    },
+    "docs/distribution/pydantic-core-rust-policy.json": {
+      "mode": 420,
+      "sha256": "f806bc824fd5ec4ca2ceaa4b3b2295e45c9c0f2bfe17a5c352631667c120ab29"
+    },
+    "docs/distribution/rebuild-windows.md": {
+      "mode": 420,
+      "sha256": "805c24253db41e300a9cc5b4713365afad3ddd2390d6d4089924582671bd16e3"
+    },
+    "docs/distribution/recipient-guide.md": {
+      "mode": 420,
+      "sha256": "6154fd766d562c9cb29152342fde01e4478ea53c2a9ee9753cabbbfbb59394bf"
+    },
+    "docs/distribution/recipient-terms.md": {
+      "mode": 420,
+      "sha256": "b56365c33cc85bc21e0e5817849b34f727ef56e30a8d02340a18df5bd8e4d889"
+    },
+    "docs/distribution/windows-x64.json": {
+      "mode": 420,
+      "sha256": "76b5cfa4e2d4dd75a982254ad28109ec19c627edc0272d9001d9663d2da0bf30"
+    },
+    "docs/history.adoc": {
+      "mode": 420,
+      "sha256": "c0633aa4b3468fc4d840085623dc974605e106d4862d7441e92a0a9cece3cf15"
+    },
+    "docs/oss-inventory.adoc": {
+      "mode": 420,
+      "sha256": "35ad0aea934f4d4b92701c4a3ff1d5bf2bfb724fb0b3bc6b2b8a297185ad291c"
+    },
+    "docs/oss-metadata.json": {
+      "mode": 420,
+      "sha256": "f78c2753bac8dfdbfabc1baf141edacf803d2087afc9443d650868a0442c1b5e"
+    },
+    "docs/specs.adoc": {
+      "mode": 420,
+      "sha256": "1ad2803695abc93920c73cc98549f36e2a2fb786a1c1c22e745799471c25891c"
+    },
+    "msix/AppxManifest.template.xml": {
+      "mode": 420,
+      "sha256": "1a157aa5af413f03a1d8d3b04e762afddf1ca97cd7d35616ad3fea2c53c44f05"
+    },
+    "msix/Assets/Square150x150Logo.png": {
+      "mode": 420,
+      "sha256": "885ce00abfec280c8fb2f8a5559b1c998715654ae317ba66a8709618c6948cf6"
+    },
+    "msix/Assets/Square44x44Logo.png": {
+      "mode": 420,
+      "sha256": "9983068aac8bcfa481499148d25a649611f234cef8776fe33fecf7469858da17"
+    },
+    "msix/Assets/StoreLogo.png": {
+      "mode": 420,
+      "sha256": "40eb297bea67990c289d6fc991d397d9dac717d127df110603ba8d4cbb657cb5"
+    },
+    "msix/Assets/app-icon.svg": {
+      "mode": 420,
+      "sha256": "baa438b52f55412c7171bd3f0e8418770125f0636a166c1b7cd16bf204151a43"
+    },
+    "pyproject.toml": {
+      "mode": 420,
+      "sha256": "1cf8248391e6beaa4494c1f22269530367c9011b57d7e0ebd247d96e5b73f547"
+    },
+    "sample/asciidoc-edge-cases/.gitignore": {
+      "mode": 420,
+      "sha256": "834d979cc7709461fb4bec2f9a9627fe9501e52bdc073ad62e5d1f8df3cbb466"
+    },
+    "sample/asciidoc-edge-cases/README.adoc": {
+      "mode": 420,
+      "sha256": "189107b8dbf075b79650259fc3de7cff4032627e649e973f37dfaa335b59875d"
+    },
+    "sample/asciidoc-edge-cases/antora-playbook-new.yml": {
+      "mode": 420,
+      "sha256": "66b9420ff18acd4e28269295bd044e612d442edc8c37e460dd8790ef483afec1"
+    },
+    "sample/asciidoc-edge-cases/antora-playbook-old.yml": {
+      "mode": 420,
+      "sha256": "1b6dc2a9478bc056eadf234e502f8ef9dead2e67e52559285c2a329ea6b81177"
+    },
+    "sample/asciidoc-edge-cases/build.sh": {
+      "mode": 493,
+      "sha256": "f4a63ae3e0ea6bceb9eaec91e52b88c83fc03d0b7da3a45c64201ef3d2166d08"
+    },
+    "sample/asciidoc-edge-cases/new/antora.yml": {
+      "mode": 420,
+      "sha256": "22c122b9c46d5a037220b39656239d6d5cc38fef812982f8b2101899adcd8753"
+    },
+    "sample/asciidoc-edge-cases/new/modules/ROOT/assets/images/marker.svg": {
+      "mode": 420,
+      "sha256": "7fc34254676560df93e022d70e5abc4eefaa882c1347996202e8dd485fdec3d0"
+    },
+    "sample/asciidoc-edge-cases/new/modules/ROOT/nav.adoc": {
+      "mode": 420,
+      "sha256": "5eca92a2414f45f3436809d807773c41ca777aea9604ff9e0d5eb4e63588f6d0"
+    },
+    "sample/asciidoc-edge-cases/new/modules/ROOT/pages/adjacent-tables.adoc": {
+      "mode": 420,
+      "sha256": "a9350f4a7dec3b6ed8e19df855ed428bce86868bc82bf6e77dce51757477e3d5"
+    },
+    "sample/asciidoc-edge-cases/new/modules/ROOT/pages/code-block.adoc": {
+      "mode": 420,
+      "sha256": "f68cf497c0b5393cbca997ec184e4fd9b400d0eaabcbeb70c276f35c328fcd07"
+    },
+    "sample/asciidoc-edge-cases/new/modules/ROOT/pages/custom-html.adoc": {
+      "mode": 420,
+      "sha256": "fef092fe316158da5fe6a47be0d4673cd396005bd7e41040c4198c00eff9e02d"
+    },
+    "sample/asciidoc-edge-cases/new/modules/ROOT/pages/heading-anchor-id.adoc": {
+      "mode": 420,
+      "sha256": "57cef8898faabae3c9b6c7ef0cf1b37e520b8f90873a1aaee124f36923ee02f4"
+    },
+    "sample/asciidoc-edge-cases/new/modules/ROOT/pages/index.adoc": {
+      "mode": 420,
+      "sha256": "ac050b919609a6b0921ce20e595842a05adba5e5cc1a4024309fa74019b03c67"
+    },
+    "sample/asciidoc-edge-cases/new/modules/ROOT/pages/inline-image-position.adoc": {
+      "mode": 420,
+      "sha256": "895dbe1a51a7a971982afe611b4295e3dd27780cc501d3a013a34f58fb2a3624"
+    },
+    "sample/asciidoc-edge-cases/new/modules/ROOT/pages/japanese-inline-diff.adoc": {
+      "mode": 420,
+      "sha256": "89dd9a98df380e0cc4b5c3a4aadb9fa38faba80fc5d855b5e9917d17524b3962"
+    },
+    "sample/asciidoc-edge-cases/new/modules/ROOT/pages/nested-list.adoc": {
+      "mode": 420,
+      "sha256": "3fc629e1f3d5829a155a863e7278b1ebea46fd0ef65947a5bdb3a700bb86af48"
+    },
+    "sample/asciidoc-edge-cases/new/modules/ROOT/pages/silent-diffs.adoc": {
+      "mode": 420,
+      "sha256": "b8427290ffc8c68c3756f75fe777c286e7b3dd05e01bd8b506cbfac65e320778"
+    },
+    "sample/asciidoc-edge-cases/old/antora.yml": {
+      "mode": 420,
+      "sha256": "22c122b9c46d5a037220b39656239d6d5cc38fef812982f8b2101899adcd8753"
+    },
+    "sample/asciidoc-edge-cases/old/modules/ROOT/assets/images/marker.svg": {
+      "mode": 420,
+      "sha256": "7fc34254676560df93e022d70e5abc4eefaa882c1347996202e8dd485fdec3d0"
+    },
+    "sample/asciidoc-edge-cases/old/modules/ROOT/nav.adoc": {
+      "mode": 420,
+      "sha256": "5eca92a2414f45f3436809d807773c41ca777aea9604ff9e0d5eb4e63588f6d0"
+    },
+    "sample/asciidoc-edge-cases/old/modules/ROOT/pages/adjacent-tables.adoc": {
+      "mode": 420,
+      "sha256": "4b71ccb25ad212add67b4f0251858bc44a219c515b2e450e95ef26ddf0491d8f"
+    },
+    "sample/asciidoc-edge-cases/old/modules/ROOT/pages/code-block.adoc": {
+      "mode": 420,
+      "sha256": "900595ac10d6d6514431e88536ae6b682aa0e2339bcf5066f7fece21f948b2fd"
+    },
+    "sample/asciidoc-edge-cases/old/modules/ROOT/pages/custom-html.adoc": {
+      "mode": 420,
+      "sha256": "c1fa0dda9083955f018069d71ba7f0d20446c5aecdca42c892c5e6f541cd6dcb"
+    },
+    "sample/asciidoc-edge-cases/old/modules/ROOT/pages/heading-anchor-id.adoc": {
+      "mode": 420,
+      "sha256": "38cef7cf9b63fc9dbf8ea94ef099dca48ac8ea4f31db7cdcb45afe47ad5d5cf0"
+    },
+    "sample/asciidoc-edge-cases/old/modules/ROOT/pages/index.adoc": {
+      "mode": 420,
+      "sha256": "ac050b919609a6b0921ce20e595842a05adba5e5cc1a4024309fa74019b03c67"
+    },
+    "sample/asciidoc-edge-cases/old/modules/ROOT/pages/inline-image-position.adoc": {
+      "mode": 420,
+      "sha256": "ec1a59161fd1e9892f88b29b7b57a2556a7956d6f4e8d28b678aad92d4c957ce"
+    },
+    "sample/asciidoc-edge-cases/old/modules/ROOT/pages/japanese-inline-diff.adoc": {
+      "mode": 420,
+      "sha256": "6b7ab9453183cd4a9eeb4de17eddc15b29362f55d986d3fa26ede861ed45ad7a"
+    },
+    "sample/asciidoc-edge-cases/old/modules/ROOT/pages/nested-list.adoc": {
+      "mode": 420,
+      "sha256": "e7d0de367e074e94c11f1e1a78a5f3d4e2417d227f4becd0ea32794c709a02f8"
+    },
+    "sample/asciidoc-edge-cases/old/modules/ROOT/pages/silent-diffs.adoc": {
+      "mode": 420,
+      "sha256": "683653a72537c58e6bef49fa068e5887fbb5b0b6afaf5c42d3000566f1b190da"
+    },
+    "sample/asciidoc-edge-cases/package-lock.json": {
+      "mode": 420,
+      "sha256": "b5e82bf4f04fcc1b68d5b612e454c6fbe599c6c1165ffe2ddf77ef7255352872"
+    },
+    "sample/asciidoc-edge-cases/package.json": {
+      "mode": 420,
+      "sha256": "17ecf65c0a183cf6a4aa464fb01bccee187f1b6122545b4c39e10a549ccef917"
+    },
+    "sample/example01/README.md": {
+      "mode": 420,
+      "sha256": "384883bd76ffaf0cfcc80784b4cbe59ecef41fcd0149051f24c0fc93f6dc0c12"
+    },
+    "sample/example01/antora-playbook.yml": {
+      "mode": 420,
+      "sha256": "16df899a1d27d3579f34fe6ef03efdadf2c3a652d80e4cc6489cf8e7bd64c564"
+    },
+    "sample/example01/docs/antora.yml": {
+      "mode": 420,
+      "sha256": "4f79e277ab4dd16ab2225e5f7085327aafcce2ad3807c4fa88d45ca6d08a8325"
+    },
+    "sample/example01/docs/modules/ROOT/nav.adoc": {
+      "mode": 420,
+      "sha256": "b5cb4068616bb03443d4e0e0ed3d9e489d51102b9becc32efa1f581ad172890d"
+    },
+    "sample/example01/docs/modules/ROOT/pages/index.adoc": {
+      "mode": 420,
+      "sha256": "3ad452480bf83936b58dc0769b578b2fad4f4007951dd2c7e78c3eaf8c21fd99"
+    },
+    "sample/example01/docs/modules/ROOT/pages/setup.adoc": {
+      "mode": 420,
+      "sha256": "b23b3f04870ba38cb6e6c3f96d037b68fe385e3237df180636035a34b74c5176"
+    },
+    "sample/example01/new-site/example/1.0/added.html": {
+      "mode": 420,
+      "sha256": "e56c6b13ccc8a8cd5b7a2ed53070f663e635d27f803e61586c2e49b630d26a82"
+    },
+    "sample/example01/new-site/example/1.0/index.html": {
+      "mode": 420,
+      "sha256": "1bb10dcb8f268d06612baba3d3b7fc2759b378c7fce8e0ca1f0adfbb7c3df053"
+    },
+    "sample/example01/new-site/example/1.0/setup.html": {
+      "mode": 420,
+      "sha256": "b7e7d15769710d472dacf23a9a776a20d9d42174cea3d99f74a2e9d035e942ca"
+    },
+    "sample/example01/old-site/example/1.0/index.html": {
+      "mode": 420,
+      "sha256": "7b79fbd279e3e9fdc26491ad94bd68db388c5690a21b3e7fa7b65d873729b62a"
+    },
+    "sample/example01/old-site/example/1.0/removed.html": {
+      "mode": 420,
+      "sha256": "e8d03363d6124698de4f9cf4ff0cc5eff889737905efa4570244f7b7e7d8425d"
+    },
+    "sample/example01/old-site/example/1.0/setup.html": {
+      "mode": 420,
+      "sha256": "cad2387cbbd7ed7189950905c0ca03b8b908c49704cdde933c6f29e44704de7e"
+    },
+    "sample/many-diffs/README.md": {
+      "mode": 420,
+      "sha256": "90747ed5327b4ccebe18da5a4c0e861ef88159d6d3d2f5a65c5a3949fef3e4d7"
+    },
+    "sample/many-diffs/new-site/example/2.0/_images/overview-architecture.svg": {
+      "mode": 420,
+      "sha256": "789a73eaad90ae8f38a644483bad5e4654238bf0b32bfec77fce2be40c1375c2"
+    },
+    "sample/many-diffs/new-site/example/2.0/_images/status-diagram.svg": {
+      "mode": 420,
+      "sha256": "426b279ab4bb94c1194498d769f02ffe95521eae51f42d4c7e50866666794a79"
+    },
+    "sample/many-diffs/new-site/example/2.0/api.html": {
+      "mode": 420,
+      "sha256": "fbce57086da1d0721f3a060c552f08dd434f7bb68bee191a14f81a0f4ad1e5f3"
+    },
+    "sample/many-diffs/new-site/example/2.0/dashboard.html": {
+      "mode": 420,
+      "sha256": "5ac68284affbccf634023547466c86471b99f3bb0ec8ff7ee97cda67c99d192d"
+    },
+    "sample/many-diffs/new-site/example/2.0/glossary.html": {
+      "mode": 420,
+      "sha256": "a3b1959a15bb524f9a4863c78d6b241e3a5ed0ef9b4cc7ffcb79c5bd508ba249"
+    },
+    "sample/many-diffs/new-site/example/2.0/image-removed.html": {
+      "mode": 420,
+      "sha256": "8863fa524891147e5d6873db59a68cdc1e0ae3ffca89c9fff4593f7022cadd00"
+    },
+    "sample/many-diffs/new-site/example/2.0/image-updated.html": {
+      "mode": 420,
+      "sha256": "194f7e5cfc54f6e7babddde13e6395cd2e53ecde77273b935e5d644169dbe921"
+    },
+    "sample/many-diffs/new-site/example/2.0/migration.html": {
+      "mode": 420,
+      "sha256": "9451c0961248f77ae8d255011082e956d7eba7608e99bbfe5bb5bd641ea83db2"
+    },
+    "sample/many-diffs/new-site/example/2.0/operations.html": {
+      "mode": 420,
+      "sha256": "428a49c9235fcc39b9daee38b4e3bfdcb42dcbcf56d2e33019fc131b1dac00be"
+    },
+    "sample/many-diffs/new-site/example/2.0/overview.html": {
+      "mode": 420,
+      "sha256": "167acdbde5f03bc0947dcd3c38cf04d41c91957a5141ce0ca862b9f3cf9523ea"
+    },
+    "sample/many-diffs/new-site/example/2.0/permissions.html": {
+      "mode": 420,
+      "sha256": "c2b752787e70194e257cd8b16566489ba3e45e7fb4e3be4e9ccdb81ec8ce1e89"
+    },
+    "sample/many-diffs/new-site/example/2.0/release-notes.html": {
+      "mode": 420,
+      "sha256": "b59d4c9989f39c13efab5e6f9478628caee07e2539f41af2d7cceca4ae11e9b5"
+    },
+    "sample/many-diffs/new-site/example/2.0/setup.html": {
+      "mode": 420,
+      "sha256": "1c6650782185c1a3cce2916600a64ef02f8f7be8d0e460855570916a1e2d7a29"
+    },
+    "sample/many-diffs/new-site/example/2.0/troubleshooting.html": {
+      "mode": 420,
+      "sha256": "6b498aa72ba11a18cca5737e0c98e95ed7479c5a93025ee790f70106b6f7ea1d"
+    },
+    "sample/many-diffs/old-site/example/2.0/_images/deprecated-architecture.svg": {
+      "mode": 420,
+      "sha256": "0c37efdc2871e42f9ce379532a72ae463c522c43cf0fd9d91e7a2ab2e92ab21d"
+    },
+    "sample/many-diffs/old-site/example/2.0/_images/overview-architecture.svg": {
+      "mode": 420,
+      "sha256": "789a73eaad90ae8f38a644483bad5e4654238bf0b32bfec77fce2be40c1375c2"
+    },
+    "sample/many-diffs/old-site/example/2.0/_images/status-diagram.svg": {
+      "mode": 420,
+      "sha256": "9b7eb9166a06cdcb80e23ec21a2613f53c1843659c455c8c515895d4adce3404"
+    },
+    "sample/many-diffs/old-site/example/2.0/api.html": {
+      "mode": 420,
+      "sha256": "33b2c2e1be9353358d107ef6f57b539294cf77e07ef6ec9012d7dd5c9c45d223"
+    },
+    "sample/many-diffs/old-site/example/2.0/glossary.html": {
+      "mode": 420,
+      "sha256": "c2e5db9a40073033511a5ddd5bde616459f6850e3d8cae08b8e79fab5d32b95e"
+    },
+    "sample/many-diffs/old-site/example/2.0/image-removed.html": {
+      "mode": 420,
+      "sha256": "33a5750ddd6172ebde60794e8c9968a339d342aeb96020eac827f1fc278e59c5"
+    },
+    "sample/many-diffs/old-site/example/2.0/image-updated.html": {
+      "mode": 420,
+      "sha256": "a2d9e880b60b4cab9df493a71d7b1380747af9c2ecdd63df7e2a844bf7247c1a"
+    },
+    "sample/many-diffs/old-site/example/2.0/legacy-install.html": {
+      "mode": 420,
+      "sha256": "5adea1331286f462a17c814b9c2da0f4e4ebea71155fdc2f775bf8058c5cd5b5"
+    },
+    "sample/many-diffs/old-site/example/2.0/old-cli.html": {
+      "mode": 420,
+      "sha256": "d519d4a6cc93c9978bd27bbc0d4ed64a05e5647a4fd337b00c809dce661b3a98"
+    },
+    "sample/many-diffs/old-site/example/2.0/operations.html": {
+      "mode": 420,
+      "sha256": "24a95fa3e57a83e7a1bc91568bb28c7d3e98cd1538ea8a58dd697f4e208a1d4b"
+    },
+    "sample/many-diffs/old-site/example/2.0/overview.html": {
+      "mode": 420,
+      "sha256": "a901bd4046cbb5bbd590eef0843f8a75abfa53ade971fca0fddb5b10a314dc7d"
+    },
+    "sample/many-diffs/old-site/example/2.0/permissions.html": {
+      "mode": 420,
+      "sha256": "14e9fd5ff254e87d36b66a661fee37e25f632ae7dfae4e7ce09aa7957650e071"
+    },
+    "sample/many-diffs/old-site/example/2.0/release-notes.html": {
+      "mode": 420,
+      "sha256": "df864f98a5cc6245be62eacd926d046e7c848c4a2380859204b054a81091dc68"
+    },
+    "sample/many-diffs/old-site/example/2.0/setup.html": {
+      "mode": 420,
+      "sha256": "ac4892ae165824820e1645dcd78e0c94a406b83aa5f03cc8cd5d740f83ba829b"
+    },
+    "sample/many-diffs/old-site/example/2.0/troubleshooting.html": {
+      "mode": 420,
+      "sha256": "3bab2e172b30352c47c4c3b7bda75b4bbfe23f40c9d59e7f68a3aab962f06d33"
+    },
+    "src/markup_diff_review/__init__.py": {
+      "mode": 420,
+      "sha256": "bebabff863c376ce635a566dd4a219e4d37b7442f52dc06bae2bbd09c4b5542a"
+    },
+    "src/markup_diff_review/asciidoctor_runtime.py": {
+      "mode": 420,
+      "sha256": "be8e81a4b16badf6894b68e01f0b1ef2845b6080011ffe38d94d0150262b6482"
+    },
+    "src/markup_diff_review/build_exe.py": {
+      "mode": 420,
+      "sha256": "5f619fa4a345483ee69d510e9e5e1890e6e488a16d9247296324ca836435626f"
+    },
+    "src/markup_diff_review/cli.py": {
+      "mode": 420,
+      "sha256": "272b190dc97773a49e52ad79d9afad06a49861287a7363f312b6bac698fb5d0a"
+    },
+    "src/markup_diff_review/comparison_job.py": {
+      "mode": 420,
+      "sha256": "92e7d25ece2b89a75ec136ccbcb1a99be95c409c2e13b3b6313e9d26e2a13cf9"
+    },
+    "src/markup_diff_review/comparison_session.py": {
+      "mode": 420,
+      "sha256": "0ddf575204fb0eaef4ac5a9663c1ccd837153c1987711c896373c9115d54da48"
+    },
+    "src/markup_diff_review/differ.py": {
+      "mode": 420,
+      "sha256": "f5e794282c28b9ab5f3771405321a1305383afeaa3425abaf0a369e3fa0bb1a5"
+    },
+    "src/markup_diff_review/document_conversion.py": {
+      "mode": 420,
+      "sha256": "6481ac3ac59ec9bc31172c6513dc1bf647fc80d6cd1cd02b48c35e1864ad6e1c"
+    },
+    "src/markup_diff_review/extractor.py": {
+      "mode": 420,
+      "sha256": "d951bdaa5e4c6c3260a9f08fa5c3ffdfa22c61b9b335f1adae62d8d6cd44a66a"
+    },
+    "src/markup_diff_review/fingerprint.py": {
+      "mode": 420,
+      "sha256": "9ec99f9748038b5e223c62a174d4c361c3823b27d5dd634ef386db122e9a8d67"
+    },
+    "src/markup_diff_review/git_asciidoc.py": {
+      "mode": 420,
+      "sha256": "ed12429197c3ee511b6e8fe95fce1ed8cff418a822067b956d27741c380f9b50"
+    },
+    "src/markup_diff_review/git_capability.py": {
+      "mode": 420,
+      "sha256": "2bbbc06b5dc97fc5725e193499659a1a6290ab72ea42e51e550ed20e204ae413"
+    },
+    "src/markup_diff_review/git_comparison.py": {
+      "mode": 420,
+      "sha256": "dd8692e50dfad4e2ed9c76c076444472593b4c6df0e54c01551e166590c346f4"
+    },
+    "src/markup_diff_review/git_revision_comparison.py": {
+      "mode": 420,
+      "sha256": "e70f86556de3f3fedfd0200f22d55284f8aa8b4388d9b21e9e1d2137a82c20b8"
+    },
+    "src/markup_diff_review/heading_numbers.py": {
+      "mode": 420,
+      "sha256": "a196fb76074c3bca6d9fe76a52fc56a70f76c9b7cbcdcc4dbbbcb0e40368cdbf"
+    },
+    "src/markup_diff_review/licenses/annotated-doc/00-LICENSE": {
+      "mode": 420,
+      "sha256": "fff170779a6acbf65abdb405c087f1cee1786691e4a96a4034517e4a504a0cdf"
+    },
+    "src/markup_diff_review/licenses/annotated-types/00-LICENSE": {
+      "mode": 420,
+      "sha256": "fe1049884b1a0d9342901e88e07f32925d24b3121d9972b6a6805fb9824b095d"
+    },
+    "src/markup_diff_review/licenses/anyio/00-LICENSE": {
+      "mode": 420,
+      "sha256": "5361ac9dc58f2ef5fd2e9b09c68297c17f04950909bbc8023bdb82eacf22c2b0"
+    },
+    "src/markup_diff_review/licenses/beautifulsoup4/00-AUTHORS": {
+      "mode": 420,
+      "sha256": "b989238918e1fdac1e46717cb405b63e92497a272413af0d989c1df6c8abcb6f"
+    },
+    "src/markup_diff_review/licenses/beautifulsoup4/01-LICENSE": {
+      "mode": 420,
+      "sha256": "55b4d8d4b1e5bc86d10efac91b74c87bcb77526b0f5b9edaf8b9cd2adc7397b2"
+    },
+    "src/markup_diff_review/licenses/click/00-LICENSE.txt": {
+      "mode": 420,
+      "sha256": "9a8ad106a394e853bfe21f42f4e72d592819a22805d991b5f3275029292b658d"
+    },
+    "src/markup_diff_review/licenses/colorama/00-LICENSE.txt": {
+      "mode": 420,
+      "sha256": "cac35c02686e5d04a5a7140bfb3b36e73aed496656e891102e428886d7930318"
+    },
+    "src/markup_diff_review/licenses/fastapi/00-LICENSE": {
+      "mode": 420,
+      "sha256": "4ec89ffc81485b97fec584b2d4a961032eeffe834453894fd9c1274906cc744e"
+    },
+    "src/markup_diff_review/licenses/h11/00-LICENSE.txt": {
+      "mode": 420,
+      "sha256": "37db5bb85926db28a427a25867f10b1232003aea1be69ccb851138adb8e6f361"
+    },
+    "src/markup_diff_review/licenses/idna/00-LICENSE.md": {
+      "mode": 420,
+      "sha256": "1a9a4f0e3d479a27240ddd59a9137a66ab4a0f9dfdc8ca6188cc0bfd85187f04"
+    },
+    "src/markup_diff_review/licenses/jinja2/00-LICENSE.txt": {
+      "mode": 420,
+      "sha256": "3b49dcee4105eb37bac10faf1be260408fe85d252b8e9df2e0979fc1e094437b"
+    },
+    "src/markup_diff_review/licenses/lxml/00-LICENSE.txt": {
+      "mode": 420,
+      "sha256": "8fc2b568133516e46845d2147917adeee1648e70ae9ab5ed6c5417afef4ce855"
+    },
+    "src/markup_diff_review/licenses/lxml/01-LICENSES.txt": {
+      "mode": 420,
+      "sha256": "ddf783560b658ccfcb5127496687353e76f02c02973b7ff8fa6374be4d1c5a1b"
+    },
+    "src/markup_diff_review/licenses/lxml/02-elementtree.txt": {
+      "mode": 420,
+      "sha256": "0497ae8138811ef4466ede653bab7a59feb3d3c14f9ed50fc33a00aeb5bec32e"
+    },
+    "src/markup_diff_review/licenses/manifest.json": {
+      "mode": 420,
+      "sha256": "8907609c739be24600945d9907b30fbdb7777bdb90bbbbe4f6da5a95cfc9467c"
+    },
+    "src/markup_diff_review/licenses/markdown-it-py/00-LICENSE": {
+      "mode": 420,
+      "sha256": "4a2260d6e2cd0f5a151a1e86dbfe7d3ed552b1e2beabf9941c1ba5c49cbce484"
+    },
+    "src/markup_diff_review/licenses/markdown-it-py/01-LICENSE.markdown-it": {
+      "mode": 420,
+      "sha256": "792c48c5a849a15fdf9e37e8bcf9e6d1dd13b32b46c642a748a0a46a9919d473"
+    },
+    "src/markup_diff_review/licenses/markupsafe/00-LICENSE.txt": {
+      "mode": 420,
+      "sha256": "489a8e1108509ed98a37bb983e11e0f7e1d31f0bd8f99a79c8448e7ff37d07ea"
+    },
+    "src/markup_diff_review/licenses/mdit-py-plugins/00-LICENSE": {
+      "mode": 420,
+      "sha256": "4a2260d6e2cd0f5a151a1e86dbfe7d3ed552b1e2beabf9941c1ba5c49cbce484"
+    },
+    "src/markup_diff_review/licenses/mdit-py-plugins/01-LICENSE": {
+      "mode": 420,
+      "sha256": "699355a44cb248631a4cde542029b593b7e6663823b0518338e85fd65360bac3"
+    },
+    "src/markup_diff_review/licenses/mdit-py-plugins/02-LICENSE": {
+      "mode": 420,
+      "sha256": "c91339910d300f163edcaddbfb3909f1cffae19a496b7fe3935a9a4073dc305a"
+    },
+    "src/markup_diff_review/licenses/mdit-py-plugins/03-LICENSE": {
+      "mode": 420,
+      "sha256": "81d61236a5f25294b2dad0c866d4ad6a40b865148b28df9a71f49ba771a6c54b"
+    },
+    "src/markup_diff_review/licenses/mdit-py-plugins/04-LICENSE": {
+      "mode": 420,
+      "sha256": "81d61236a5f25294b2dad0c866d4ad6a40b865148b28df9a71f49ba771a6c54b"
+    },
+    "src/markup_diff_review/licenses/mdit-py-plugins/05-LICENSE": {
+      "mode": 420,
+      "sha256": "9e1bc1fafae020b5c33cc9cb745c707a5addf109cd814f0dac2d41424b83554a"
+    },
+    "src/markup_diff_review/licenses/mdit-py-plugins/06-LICENSE": {
+      "mode": 420,
+      "sha256": "012a56cf9e23a2917336178cca417ab4c88fc64ad7086d621d6a8b956593629f"
+    },
+    "src/markup_diff_review/licenses/mdurl/00-LICENSE": {
+      "mode": 420,
+      "sha256": "7c605df6e28667a9603118e98274f64a49ce3eed0d26fccce9534a345e0ef955"
+    },
+    "src/markup_diff_review/licenses/pydantic-core/00-LICENSE": {
+      "mode": 420,
+      "sha256": "2afdd30d54b4d62b6f488a6bcc1546e84ec5061f13f4209c03d012348783795a"
+    },
+    "src/markup_diff_review/licenses/pydantic/00-LICENSE": {
+      "mode": 420,
+      "sha256": "a9e186f3ca16b5eef84318e7a701721351a00cb7b8ae3a4394b67b49e3529ef3"
+    },
+    "src/markup_diff_review/licenses/pygments/00-AUTHORS": {
+      "mode": 420,
+      "sha256": "fb1cf144885267f848b8349fdb3f119a4200c908efc9fbe60899f2bfa194a2c0"
+    },
+    "src/markup_diff_review/licenses/pygments/01-LICENSE": {
+      "mode": 420,
+      "sha256": "a9d66f1d526df02e29dce73436d34e56e8632f46c275bbdffc70569e882f9f17"
+    },
+    "src/markup_diff_review/licenses/rich/00-LICENSE": {
+      "mode": 420,
+      "sha256": "deed7c17a4318158190a3ea239cc879a5a50271cebb98ae7025f48fbe58dca15"
+    },
+    "src/markup_diff_review/licenses/runtime/asciidoctor/LICENSE": {
+      "mode": 420,
+      "sha256": "8c061dbc8aa49b6ee038a08483f58ab810ed912adedb61adb57401737c448fe7"
+    },
+    "src/markup_diff_review/licenses/runtime/cpython/Doc-license.rst": {
+      "mode": 420,
+      "sha256": "341832873fd316a37927e79385093fbbfd40a467428480835fe435a80cadf4e5"
+    },
+    "src/markup_diff_review/licenses/runtime/cpython/LICENSE.txt": {
+      "mode": 420,
+      "sha256": "a4771d2216653fca4e3472566a762ba8ce5358f6f6599455fe7cfaceb60d14b3"
+    },
+    "src/markup_diff_review/licenses/runtime/cpython/expat-COPYING": {
+      "mode": 420,
+      "sha256": "122f2c27000472a201d337b9b31f7eb2b52d091b02857061a8880371612d9534"
+    },
+    "src/markup_diff_review/licenses/runtime/cpython/hacl-0-NOTICE.txt": {
+      "mode": 420,
+      "sha256": "998ce04fb8ad9dedb0bc1b44938f8c3dcf1089780fa105ce1c8c30fb5554d78c"
+    },
+    "src/markup_diff_review/licenses/runtime/cpython/hacl-1-NOTICE.txt": {
+      "mode": 420,
+      "sha256": "54079ca9757dbaa2a54053fbd9be60f77c5e06695fa997191fc141cd20d41d59"
+    },
+    "src/markup_diff_review/licenses/runtime/cpython/hacl-2-NOTICE.txt": {
+      "mode": 420,
+      "sha256": "6b7cb4bd5441f287eeb8b745073c11bc5d2974252bec3b6d8c101ff67f918a26"
+    },
+    "src/markup_diff_review/licenses/runtime/lxml-native/libiconv/00-COPYING.LIB": {
+      "mode": 420,
+      "sha256": "dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551"
+    },
+    "src/markup_diff_review/licenses/runtime/lxml-native/libiconv/01-iconv.c": {
+      "mode": 420,
+      "sha256": "9fffb3f5516afb569ab252d24a8759d8bc4748f82708611b3ae9321e3054d47d"
+    },
+    "src/markup_diff_review/licenses/runtime/lxml-native/libiconv/02-localcharset.c": {
+      "mode": 420,
+      "sha256": "8688d109c42fea2a15d0c92c3cfbeb35888a6d94ba6ce9bb459f6071b6178e29"
+    },
+    "src/markup_diff_review/licenses/runtime/lxml-native/libiconv/03-relocatable.c": {
+      "mode": 420,
+      "sha256": "fccff72dd31144cee83402a5d93adabaea5fb95694d426e3d6db27d20c3b3f84"
+    },
+    "src/markup_diff_review/licenses/runtime/lxml-native/libxml2/00-Copyright": {
+      "mode": 420,
+      "sha256": "c5c63674f8a83c4d2e385d96d1c670a03cb871ba2927755467017317878574bd"
+    },
+    "src/markup_diff_review/licenses/runtime/lxml-native/libxml2/01-hash.c": {
+      "mode": 420,
+      "sha256": "1516032a0f681a9dca23c3a439a98877fa1a5475ba3827c3175814182798bcf2"
+    },
+    "src/markup_diff_review/licenses/runtime/lxml-native/libxml2/02-list.c": {
+      "mode": 420,
+      "sha256": "f7e1dd16905738b50f2c88c14bb778b1730c2023c2910485106d1cc8078fa1c7"
+    },
+    "src/markup_diff_review/licenses/runtime/lxml-native/libxml2/03-dict.c": {
+      "mode": 420,
+      "sha256": "5e67dfcf4fbeb9e1a224e1001ad7cd4cab6cadb7383cc173ccd09315f89b0d9a"
+    },
+    "src/markup_diff_review/licenses/runtime/lxml-native/libxml2/04-timsort.h": {
+      "mode": 420,
+      "sha256": "eaf7167820ff0acde1f106a47ed96371994a45023b03c946fb61eab3f8374e86"
+    },
+    "src/markup_diff_review/licenses/runtime/lxml-native/libxslt/00-Copyright": {
+      "mode": 420,
+      "sha256": "7e48e290b6bfccc2ec1b297023a1d77f2fd87417f71fbb9f50aabef40a851819"
+    },
+    "src/markup_diff_review/licenses/runtime/lxml-native/zlib/00-LICENSE": {
+      "mode": 420,
+      "sha256": "e32ff4e00d9d94930537635291da39e7e612703334bf6fde8c7f1686fe8a45a2"
+    },
+    "src/markup_diff_review/licenses/runtime/node/LICENSE": {
+      "mode": 420,
+      "sha256": "5888dbb9a1d2b18f2c3e6c5f6af1b39de658372b402a0577b002777f14c62ace"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/ahash/00-LICENSE-APACHE": {
+      "mode": 420,
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/ahash/01-LICENSE-MIT": {
+      "mode": 420,
+      "sha256": "0444c6991eead6822f7b9102e654448d51624431119546492e8b231db42c48bb"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/aho-corasick/00-COPYING": {
+      "mode": 420,
+      "sha256": "01c266bced4a434da0051174d6bee16a4c82cf634e2679b6155d40d75012390f"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/aho-corasick/01-LICENSE-MIT": {
+      "mode": 420,
+      "sha256": "0f96a83840e146e43c0ec96a22ec1f392e0680e6c1226e6f3ba87e0740af850f"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/allocator-api2/00-LICENSE-APACHE": {
+      "mode": 420,
+      "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/allocator-api2/01-LICENSE-MIT": {
+      "mode": 420,
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/base64/00-LICENSE-APACHE": {
+      "mode": 420,
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/base64/01-LICENSE-MIT": {
+      "mode": 420,
+      "sha256": "0dd882e53de11566d50f8e8e2d5a651bcf3fabee4987d70f306233cf39094ba7"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/bitvec/00-LICENSE.txt": {
+      "mode": 420,
+      "sha256": "411781fd38700f2357a14126d0ab048164ab881f1dcb335c1bb932e232c9a2f5"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/cfg-if/00-LICENSE-APACHE": {
+      "mode": 420,
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/cfg-if/01-LICENSE-MIT": {
+      "mode": 420,
+      "sha256": "378f5840b258e2779c39418f3f2d7b2ba96f1c7917dd6be0713f88305dbda397"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/equivalent/00-LICENSE-APACHE": {
+      "mode": 420,
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/equivalent/01-LICENSE-MIT": {
+      "mode": 420,
+      "sha256": "7365cc8878a1d7ce155a58c4ca09c3d7a6be413efa5334a80ea842912b669349"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/foldhash/00-LICENSE": {
+      "mode": 420,
+      "sha256": "b1181a40b2a7b25cf66fd01481713bc1005df082c53ef73e851e55071b102744"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/form_urlencoded/00-LICENSE-APACHE": {
+      "mode": 420,
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/form_urlencoded/01-LICENSE-MIT": {
+      "mode": 420,
+      "sha256": "20c7855c364d57ea4c97889a5e8d98470a9952dade37bd9248b9a54431670e5e"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/funty/00-LICENSE.txt": {
+      "mode": 420,
+      "sha256": "f790cc576999f5998c766d3d26d7d64dc368e805a98461484f65e8d961ec6d9f"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/getrandom/00-LICENSE-APACHE": {
+      "mode": 420,
+      "sha256": "aaff376532ea30a0cd5330b9502ad4a4c8bf769c539c87ffe78819d188a18ebf"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/getrandom/01-LICENSE-MIT": {
+      "mode": 420,
+      "sha256": "29e9fe5074bd27e0e5d5d110394fbbcd841baee2651a3c4b4560a632702cede4"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/hashbrown/00-LICENSE-APACHE": {
+      "mode": 420,
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/hashbrown/01-LICENSE-MIT": {
+      "mode": 420,
+      "sha256": "ff8f68cb076caf8cefe7a6430d4ac086ce6af2ca8ce2c4e5a2004d4552ef52a2"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/hex/00-LICENSE-APACHE": {
+      "mode": 420,
+      "sha256": "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/hex/01-LICENSE-MIT": {
+      "mode": 420,
+      "sha256": "f7bdb3426d045cd50efd4953026e3eb5a83d0199f458a075602611b9344da5b9"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/icu_collections/00-LICENSE": {
+      "mode": 420,
+      "sha256": "f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/icu_locid/00-LICENSE": {
+      "mode": 420,
+      "sha256": "f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/icu_locid_transform/00-LICENSE": {
+      "mode": 420,
+      "sha256": "f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/icu_locid_transform_data/00-LICENSE": {
+      "mode": 420,
+      "sha256": "f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/icu_normalizer/00-LICENSE": {
+      "mode": 420,
+      "sha256": "f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/icu_normalizer_data/00-LICENSE": {
+      "mode": 420,
+      "sha256": "f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/icu_properties/00-LICENSE": {
+      "mode": 420,
+      "sha256": "f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/icu_properties_data/00-LICENSE": {
+      "mode": 420,
+      "sha256": "f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/icu_provider/00-LICENSE": {
+      "mode": 420,
+      "sha256": "f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/idna/00-LICENSE-APACHE": {
+      "mode": 420,
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/idna/01-LICENSE-MIT": {
+      "mode": 420,
+      "sha256": "b38f11f6096706e6de553dabe2a7ed142d59b6fa8c97e290c67496154745cdd5"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/idna_adapter/00-LICENSE-APACHE": {
+      "mode": 420,
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/idna_adapter/01-LICENSE-MIT": {
+      "mode": 420,
+      "sha256": "8b43ce8accd61e9d370b5ca9e9c4f953279b5c239926c62315b40e24df51b726"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/itoa/00-LICENSE-APACHE": {
+      "mode": 420,
+      "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/itoa/01-LICENSE-MIT": {
+      "mode": 420,
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/jiter/00-LICENSE": {
+      "mode": 420,
+      "sha256": "7c7134b9f7b978c03fca875517cf398db91f19bbb8109b6685e742aa3f57468e"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/lexical-parse-float/00-LICENSE-APACHE": {
+      "mode": 420,
+      "sha256": "8173d5c29b4f956d532781d2b86e4e30f83e6b7878dce18c919451d6ba707c90"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/lexical-parse-float/01-LICENSE-MIT": {
+      "mode": 420,
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/lexical-parse-float/02-LICENSE.md": {
+      "mode": 420,
+      "sha256": "99aab70a96f3ecab683d8a319d9070af2213ae4c1601fb053fbe85e1361e32fe"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/lexical-parse-integer/00-LICENSE-APACHE": {
+      "mode": 420,
+      "sha256": "8173d5c29b4f956d532781d2b86e4e30f83e6b7878dce18c919451d6ba707c90"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/lexical-parse-integer/01-LICENSE-MIT": {
+      "mode": 420,
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/lexical-parse-integer/02-LICENSE.md": {
+      "mode": 420,
+      "sha256": "99aab70a96f3ecab683d8a319d9070af2213ae4c1601fb053fbe85e1361e32fe"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/lexical-util/00-LICENSE-APACHE": {
+      "mode": 420,
+      "sha256": "8173d5c29b4f956d532781d2b86e4e30f83e6b7878dce18c919451d6ba707c90"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/lexical-util/01-LICENSE-MIT": {
+      "mode": 420,
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/libc/00-LICENSE-APACHE": {
+      "mode": 420,
+      "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/libc/01-LICENSE-MIT": {
+      "mode": 420,
+      "sha256": "123a331b5dbf04c30097fa43b8f858bc85df671fe776de498d01f3d6b7c1f69e"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/litemap/00-LICENSE": {
+      "mode": 420,
+      "sha256": "f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/lru/00-LICENSE": {
+      "mode": 420,
+      "sha256": "061dc50af2cd9340703daf61978af3200cf681b12ea67a323c33ba109a23a45e"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/memchr/00-COPYING": {
+      "mode": 420,
+      "sha256": "01c266bced4a434da0051174d6bee16a4c82cf634e2679b6155d40d75012390f"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/memchr/01-LICENSE-MIT": {
+      "mode": 420,
+      "sha256": "0f96a83840e146e43c0ec96a22ec1f392e0680e6c1226e6f3ba87e0740af850f"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/num-bigint/00-LICENSE-APACHE": {
+      "mode": 420,
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/num-bigint/01-LICENSE-MIT": {
+      "mode": 420,
+      "sha256": "6485b8ed310d3f0340bf1ad1f47645069ce4069dcc6bb46c7d5c6faf41de1fdb"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/num-integer/00-LICENSE-APACHE": {
+      "mode": 420,
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/num-integer/01-LICENSE-MIT": {
+      "mode": 420,
+      "sha256": "6485b8ed310d3f0340bf1ad1f47645069ce4069dcc6bb46c7d5c6faf41de1fdb"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/num-traits/00-LICENSE-APACHE": {
+      "mode": 420,
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/num-traits/01-LICENSE-MIT": {
+      "mode": 420,
+      "sha256": "6485b8ed310d3f0340bf1ad1f47645069ce4069dcc6bb46c7d5c6faf41de1fdb"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/once_cell/00-LICENSE-APACHE": {
+      "mode": 420,
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/once_cell/01-LICENSE-MIT": {
+      "mode": 420,
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/percent-encoding/00-LICENSE-APACHE": {
+      "mode": 420,
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/percent-encoding/01-LICENSE-MIT": {
+      "mode": 420,
+      "sha256": "b38f11f6096706e6de553dabe2a7ed142d59b6fa8c97e290c67496154745cdd5"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/pyo3-ffi/00-LICENSE-APACHE": {
+      "mode": 420,
+      "sha256": "32c76dbe0e73d79100d5ece77c158399f2e2541bc5c78548a4ba45c1cb53c5c9"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/pyo3-ffi/01-LICENSE-MIT": {
+      "mode": 420,
+      "sha256": "afcbe3b2e6b37172b5a9ca869ee4c0b8cdc09316e5d4384864154482c33e5af6"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/pyo3/00-LICENSE-APACHE": {
+      "mode": 420,
+      "sha256": "32c76dbe0e73d79100d5ece77c158399f2e2541bc5c78548a4ba45c1cb53c5c9"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/pyo3/01-LICENSE-MIT": {
+      "mode": 420,
+      "sha256": "afcbe3b2e6b37172b5a9ca869ee4c0b8cdc09316e5d4384864154482c33e5af6"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/radium/00-LICENSE.txt": {
+      "mode": 420,
+      "sha256": "13f4cc9fbc8d4a447b28aa84019c10ad4abf4b5f6919db061bf6690ccc23bc02"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/regex-automata/00-LICENSE-APACHE": {
+      "mode": 420,
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/regex-automata/01-LICENSE-MIT": {
+      "mode": 420,
+      "sha256": "6485b8ed310d3f0340bf1ad1f47645069ce4069dcc6bb46c7d5c6faf41de1fdb"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/regex-syntax/00-LICENSE-APACHE": {
+      "mode": 420,
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/regex-syntax/01-LICENSE-MIT": {
+      "mode": 420,
+      "sha256": "6485b8ed310d3f0340bf1ad1f47645069ce4069dcc6bb46c7d5c6faf41de1fdb"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/regex/00-LICENSE-APACHE": {
+      "mode": 420,
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/regex/01-LICENSE-MIT": {
+      "mode": 420,
+      "sha256": "6485b8ed310d3f0340bf1ad1f47645069ce4069dcc6bb46c7d5c6faf41de1fdb"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/rust-std/00-COPYRIGHT": {
+      "mode": 420,
+      "sha256": "172020dbfd5b53a226dfde77616190a48dcff519b0bc0e6deb91a8450782c4af"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/rust-std/01-LICENSE-APACHE": {
+      "mode": 420,
+      "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/rust-std/02-LICENSE-MIT": {
+      "mode": 420,
+      "sha256": "b71bd43a069ca0641a9ecfe585ca7b3c53b5cc1608f8b68321168698e28b5ea1"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/rust-std/03-COPYRIGHT-library.html.txt": {
+      "mode": 420,
+      "sha256": "c0a0b66f233b198917ad3c193dad13fd65075a1b0b60bd8374c7b41f01f923a2"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/serde/00-LICENSE-APACHE": {
+      "mode": 420,
+      "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/serde/01-LICENSE-MIT": {
+      "mode": 420,
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/serde_core/00-LICENSE-APACHE": {
+      "mode": 420,
+      "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/serde_core/01-LICENSE-MIT": {
+      "mode": 420,
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/serde_json/00-LICENSE-APACHE": {
+      "mode": 420,
+      "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/serde_json/01-LICENSE-MIT": {
+      "mode": 420,
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/smallvec/00-LICENSE-APACHE": {
+      "mode": 420,
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/smallvec/01-LICENSE-MIT": {
+      "mode": 420,
+      "sha256": "0b28172679e0009b655da42797c03fd163a3379d5cfa67ba1f1655e974a2a1a9"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/speedate/00-LICENSE": {
+      "mode": 420,
+      "sha256": "2afdd30d54b4d62b6f488a6bcc1546e84ec5061f13f4209c03d012348783795a"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/stable_deref_trait/00-LICENSE-APACHE": {
+      "mode": 420,
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/stable_deref_trait/01-LICENSE-MIT": {
+      "mode": 420,
+      "sha256": "5e05b024f653a5ce199e77cbbbd42fb5553562ec714b819421ed0c3e552a75d7"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/static_assertions/00-LICENSE-APACHE": {
+      "mode": 420,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/static_assertions/01-LICENSE-MIT": {
+      "mode": 420,
+      "sha256": "ea084a2373ebc1f0902c09266e7bf25a05ab3814c1805bb017ffa7308f90c061"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/strum/00-LICENSE": {
+      "mode": 420,
+      "sha256": "8bce3b45e49ecd1461f223b46de133d8f62cd39f745cfdaf81bee554b908bd42"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/tap/00-LICENSE.txt": {
+      "mode": 420,
+      "sha256": "8b4e95f5cf0dc40269c99f7b787203ffe04ded245ca2427422c196efa2b2f42a"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/tinystr/00-LICENSE": {
+      "mode": 420,
+      "sha256": "f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/url/00-LICENSE-APACHE": {
+      "mode": 420,
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/url/01-LICENSE-MIT": {
+      "mode": 420,
+      "sha256": "b38f11f6096706e6de553dabe2a7ed142d59b6fa8c97e290c67496154745cdd5"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/utf16_iter/00-COPYRIGHT": {
+      "mode": 420,
+      "sha256": "b84efe109a420fa3ca98be33f4227327af7ffa426195812c270feb1268bc2426"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/utf16_iter/01-LICENSE-APACHE": {
+      "mode": 420,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/utf16_iter/02-LICENSE-MIT": {
+      "mode": 420,
+      "sha256": "3fa4ca83dcc9237839b1bdeb2e6d16bdfb5ec0c5ce42b24694d8bbf0dcbef72c"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/utf8_iter/00-COPYRIGHT": {
+      "mode": 420,
+      "sha256": "c30152c94a6d75e021adbc52b3a52470366a46edb917e17deae3259251af244c"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/utf8_iter/01-LICENSE-APACHE": {
+      "mode": 420,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/utf8_iter/02-LICENSE-MIT": {
+      "mode": 420,
+      "sha256": "3fa4ca83dcc9237839b1bdeb2e6d16bdfb5ec0c5ce42b24694d8bbf0dcbef72c"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/uuid/00-LICENSE-APACHE": {
+      "mode": 420,
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/uuid/01-LICENSE-MIT": {
+      "mode": 420,
+      "sha256": "436bc5a105d8e57dcd8778730f3754f7bf39c14d2f530e4cde4bd2d17a83ec3d"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/write16/00-COPYRIGHT": {
+      "mode": 420,
+      "sha256": "3210be7332b5bdf48eb24a945258b9f38616a2cceb0dfc06e3c3c7e9740475a0"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/write16/01-LICENSE-APACHE": {
+      "mode": 420,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/write16/02-LICENSE-MIT": {
+      "mode": 420,
+      "sha256": "3fa4ca83dcc9237839b1bdeb2e6d16bdfb5ec0c5ce42b24694d8bbf0dcbef72c"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/writeable/00-LICENSE": {
+      "mode": 420,
+      "sha256": "f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/wyz/00-LICENSE.txt": {
+      "mode": 420,
+      "sha256": "411781fd38700f2357a14126d0ab048164ab881f1dcb335c1bb932e232c9a2f5"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/yoke/00-LICENSE": {
+      "mode": 420,
+      "sha256": "f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/zerocopy/00-LICENSE-APACHE": {
+      "mode": 420,
+      "sha256": "9d185ac6703c4b0453974c0d85e9eee43e6941009296bb1f5eb0b54e2329e9f3"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/zerocopy/01-LICENSE-BSD": {
+      "mode": 420,
+      "sha256": "83c1763356e822adde0a2cae748d938a73fdc263849ccff6b27776dff213bd32"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/zerocopy/02-LICENSE-MIT": {
+      "mode": 420,
+      "sha256": "1a2f5c12ddc934d58956aa5dbdd3255fe55fd957633ab7d0d39e4f0daa73f7df"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/zerofrom/00-LICENSE": {
+      "mode": 420,
+      "sha256": "f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/zerovec/00-LICENSE": {
+      "mode": 420,
+      "sha256": "f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2"
+    },
+    "src/markup_diff_review/licenses/runtime/rust-pydantic-core/zmij/00-LICENSE-MIT": {
+      "mode": 420,
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+    },
+    "src/markup_diff_review/licenses/shellingham/00-LICENSE": {
+      "mode": 420,
+      "sha256": "f388fd38cad13112c1dc0f669bbe80e7f84541edbafb72f3030d2ca7642c3c9d"
+    },
+    "src/markup_diff_review/licenses/soupsieve/00-LICENSE.md": {
+      "mode": 420,
+      "sha256": "76a0acdb98c3a63681e20b6f096699ef8cad5fb35d56eef8387e0fa71d797a9a"
+    },
+    "src/markup_diff_review/licenses/starlette/00-LICENSE.md": {
+      "mode": 420,
+      "sha256": "dcb95677a02240243187e964f941847d19b17821cf99e5afae684fab328c19bf"
+    },
+    "src/markup_diff_review/licenses/typer/00-LICENSE": {
+      "mode": 420,
+      "sha256": "58992cebcf8dfb6e40c4e2112ed12126c243666dca3912a3d78b7ecac4859d49"
+    },
+    "src/markup_diff_review/licenses/typer/01-LICENSE.txt": {
+      "mode": 420,
+      "sha256": "9a8ad106a394e853bfe21f42f4e72d592819a22805d991b5f3275029292b658d"
+    },
+    "src/markup_diff_review/licenses/typing-extensions/00-LICENSE": {
+      "mode": 420,
+      "sha256": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf"
+    },
+    "src/markup_diff_review/licenses/typing-inspection/00-LICENSE": {
+      "mode": 420,
+      "sha256": "804b59b25f2c31bd278f9202a19ae49a3945aa2664387e2d0a128c7cacc61ec3"
+    },
+    "src/markup_diff_review/licenses/uvicorn/00-LICENSE.md": {
+      "mode": 420,
+      "sha256": "efe1acf3e62fb99c288b0ec73e5a773b7268ef4320fe757ea994214e4b63c371"
+    },
+    "src/markup_diff_review/logging_config.py": {
+      "mode": 420,
+      "sha256": "5f4d952b8bcbcf6ba931f3df6aea71bd2439d91f6e4c7cb898d29299f8760c1c"
+    },
+    "src/markup_diff_review/markdown_renderer.py": {
+      "mode": 420,
+      "sha256": "7aa047012893fc28a1447a5e0f838302d69d05d4b67675b5547fc205c3cd97dd"
+    },
+    "src/markup_diff_review/models.py": {
+      "mode": 420,
+      "sha256": "e26c703586f59e744943a6c53417f870f967431de9eaff6372bfc423bc342e2e"
+    },
+    "src/markup_diff_review/msix.py": {
+      "mode": 420,
+      "sha256": "b20bb1964a13cb651881681ee2d2dc8d843cdb86ba9ad8c6d181f50a4e5f2b64"
+    },
+    "src/markup_diff_review/oss_licenses.py": {
+      "mode": 420,
+      "sha256": "369cfab2b57ff179d07996aa25aa8a70c0c3ac0737e4c5773acd97d9e77f31f8"
+    },
+    "src/markup_diff_review/repository.py": {
+      "mode": 420,
+      "sha256": "17fec0515cb2cca6e22506fd366b3415f0b226215491f6fbe31ca0c554d60b1c"
+    },
+    "src/markup_diff_review/review_package.py": {
+      "mode": 420,
+      "sha256": "f8c96831ae8715e318e9c8a5bfbbd43bb7bd23723f6de3d5a4e2c7a005d74e3f"
+    },
+    "src/markup_diff_review/review_package_original.py": {
+      "mode": 420,
+      "sha256": "f572af5ecdd7184dd528b96dcf6b19ec2c4d6021998619899f878433c29184f3"
+    },
+    "src/markup_diff_review/runtime/asciidoctor/THIRD_PARTY_NOTICES.adoc": {
+      "mode": 420,
+      "sha256": "450950806ceca5a5a3792da1bc8dd41b83aa7aa2f2d8e13a05788951460faa33"
+    },
+    "src/markup_diff_review/runtime/asciidoctor/package-lock.json": {
+      "mode": 420,
+      "sha256": "62b9658f0e1bec8628fb5d3a847219b98230ac873dff79d1bb427520d421b03e"
+    },
+    "src/markup_diff_review/runtime/asciidoctor/package.json": {
+      "mode": 420,
+      "sha256": "e087045154f73f94b5313c6539fa03a339e31a3ac5b6fdf61eab27fd5d32c609"
+    },
+    "src/markup_diff_review/runtime/asciidoctor/renderer.mjs": {
+      "mode": 420,
+      "sha256": "b6bb3c1684b666d67b7c39d6ceca5b4b601796fc621c9369b86507d3fdb82999"
+    },
+    "src/markup_diff_review/scanner.py": {
+      "mode": 420,
+      "sha256": "80096ea352e149e2a3a5a47ac810fcd95cd782f39fcf8a75a31cb8a5201106cc"
+    },
+    "src/markup_diff_review/server.py": {
+      "mode": 420,
+      "sha256": "527c8596018480ded091a76f26ad7f9f9917378dd65b04e2dd59e02e86c42ad5"
+    },
+    "src/markup_diff_review/settings_repository.py": {
+      "mode": 420,
+      "sha256": "624eae495e3235a36e1d9366674a12f8a6d8fc125d4155e090a04f69d84e8b74"
+    },
+    "src/markup_diff_review/single_instance.py": {
+      "mode": 420,
+      "sha256": "1190dfd51f33438ef366cb71d88e746222672fde98200ed6702a9aee254376b5"
+    },
+    "src/markup_diff_review/static/app.css": {
+      "mode": 420,
+      "sha256": "852971e9cb3f6994e2a339e440e7dfbb6955a24c252c1e1c9d1722fe201d9d64"
+    },
+    "src/markup_diff_review/static/app.js": {
+      "mode": 420,
+      "sha256": "b23730583b6ecca56b208f794ca57c5840a944464e99d319fde96f9ab78d6422"
+    },
+    "src/markup_diff_review/static/favicon.png": {
+      "mode": 420,
+      "sha256": "885ce00abfec280c8fb2f8a5559b1c998715654ae317ba66a8709618c6948cf6"
+    },
+    "src/markup_diff_review/static/original-overlay.css": {
+      "mode": 420,
+      "sha256": "607ca6b3c074ecea93af42c267292ad1203afaea2131778a5a867bb42d82f61e"
+    },
+    "src/markup_diff_review/static/review-package.js": {
+      "mode": 420,
+      "sha256": "6e9c5a2648ad9d4146d4e0fd2b337e9f156712db94173a2ee179fdc6adba867a"
+    },
+    "src/markup_diff_review/static/settings.js": {
+      "mode": 420,
+      "sha256": "547ef1cd5c9e49f7e3b85ef9813fbef423634ac4ba8b2403b24f91c7621011b4"
+    },
+    "src/markup_diff_review/static/tray.ico": {
+      "mode": 420,
+      "sha256": "03a13b3db1281d469224d4903bb2999131adc48a5fc6727d57ed58fa396e07e4"
+    },
+    "src/markup_diff_review/storage_paths.py": {
+      "mode": 420,
+      "sha256": "e6bc0e555a074808086695f056020f3bf6b52b950161a2b33fceae6431220076"
+    },
+    "src/markup_diff_review/subprocess_config.py": {
+      "mode": 420,
+      "sha256": "7e80566c7b83bd7069c1167ca7f7369b43c5306d2d8746a623a4e8ca0f7d9d44"
+    },
+    "src/markup_diff_review/templates/base.html": {
+      "mode": 420,
+      "sha256": "423d8df8731759db91bd39f75f3f7743a177350fdcfc945e328484cff812def6"
+    },
+    "src/markup_diff_review/templates/comment_controls.html": {
+      "mode": 420,
+      "sha256": "703b9969562c72c39bacf24fd01d840853bb0dfe0e3c1d55f182c17ca46a4772"
+    },
+    "src/markup_diff_review/templates/comparison_progress.html": {
+      "mode": 420,
+      "sha256": "8142e396aaa63d34e52d49f5cf0ec3e25053bdb76a08e596caacc5cdcdf71282"
+    },
+    "src/markup_diff_review/templates/diff_detection_settings.html": {
+      "mode": 420,
+      "sha256": "61204bf57a968432a2264cb6d0934ae738d7565528b6131d77a0d4282bb90041"
+    },
+    "src/markup_diff_review/templates/diff_location.html": {
+      "mode": 420,
+      "sha256": "6bcaf274ed190e6803ab79488692c4e4159ff8002fe9bd04382dab7111ecfe42"
+    },
+    "src/markup_diff_review/templates/index.html": {
+      "mode": 420,
+      "sha256": "94b93b4949e94e42dc2ccbb1277d90f1f9ff509783f61801e4537cd6fdcec888"
+    },
+    "src/markup_diff_review/templates/original_compare.html": {
+      "mode": 420,
+      "sha256": "8039c7388be49c988879bb4c7667b329140e610c3de1d3182a0002cdc9e55e44"
+    },
+    "src/markup_diff_review/templates/oss_licenses.html": {
+      "mode": 420,
+      "sha256": "603782b1bba295e10fd665cae974a518fed890d0d22ae4b4890c11513ace0766"
+    },
+    "src/markup_diff_review/templates/page.html": {
+      "mode": 420,
+      "sha256": "8d7ee7c07ab2c05b4796699c4822c61c128e5cfea7c2fa4145e18781a9da4ddc"
+    },
+    "src/markup_diff_review/templates/review_package_index.html": {
+      "mode": 420,
+      "sha256": "1010e60f039c85c61f10d147548943d28a18b5b4f46cac0861e7125d59b585c1"
+    },
+    "src/markup_diff_review/templates/settings.html": {
+      "mode": 420,
+      "sha256": "8aff0d57fc3454200193deb16bf3d51180612428874054ae02404c570fd472a5"
+    },
+    "src/markup_diff_review/win32_tray.py": {
+      "mode": 420,
+      "sha256": "259ffbb4b2c2f58896e915a4ead68139d63be03817848a0c9af0a39915194a81"
+    },
+    "src/markup_diff_review/windows_tray.py": {
+      "mode": 420,
+      "sha256": "9c753de2910244a1da12e60291d0b852cbf57d65e13b869c8edba9ecb6172dd3"
+    },
+    "tests/conftest.py": {
+      "mode": 420,
+      "sha256": "31b6f11ef6d0dfa5bdc66c83a5d0656c69167628786f73b2ea5bef03d95c4b1b"
+    },
+    "tests/e2e/WindowsTrayDriver.cs": {
+      "mode": 420,
+      "sha256": "957a84c71c9c2dea9413927cf3ace3006b2dbcb8478c73c386ab9232a00cfec8"
+    },
+    "tests/e2e/check-windows-tray.ps1": {
+      "mode": 420,
+      "sha256": "2a2fb6d76edbeb87b63091c949eb4a8212257e49cbba0086958c48871c7a7f71"
+    },
+    "tests/e2e/conftest.py": {
+      "mode": 420,
+      "sha256": "256ca40c6165584cba4339868b2bacc7b20a8cac7b4a26e4ec27ddfd165cae6b"
+    },
+    "tests/e2e/test_heading_number_ui.py": {
+      "mode": 420,
+      "sha256": "69092f4dfd38951a3aea5e4da3cee481e5882d3d3686756db50caf6d62111a88"
+    },
+    "tests/e2e/test_markdown_review.py": {
+      "mode": 420,
+      "sha256": "1c2a7f320b8453822189692e3acdf79b964b39d0c3488bfc6e4dd881b1eac4e0"
+    },
+    "tests/e2e/test_original_regions.py": {
+      "mode": 420,
+      "sha256": "200297c0e59ea76bb65634b8c55b8b13db873dc7f1e8964c8faad890a9047678"
+    },
+    "tests/e2e/test_oss_license_ui.py": {
+      "mode": 420,
+      "sha256": "7c09fd69a652f99535e97840230c943dc8fc389c7035e2d113b77f85b014a638"
+    },
+    "tests/e2e/test_settings_page.py": {
+      "mode": 420,
+      "sha256": "63d0fb7f459086b686cab6b1d30f78a165c3d5b658d82c73810ce28c0309f2f0"
+    },
+    "tests/e2e/test_web_ui.py": {
+      "mode": 420,
+      "sha256": "661d61507e51a15d92c96fce866a57bf3c34ae8308d8a591a707727b0f72a69b"
+    },
+    "tests/e2e/test_windows_tray_native.py": {
+      "mode": 420,
+      "sha256": "7268e98ad2d5698c153436e431561c8e402f872e5341dc5ac246da0960353781"
+    },
+    "tests/fixtures/asciidoc-edge-cases/new-site/diff-limitations/1.0/_images/marker.svg": {
+      "mode": 420,
+      "sha256": "7fc34254676560df93e022d70e5abc4eefaa882c1347996202e8dd485fdec3d0"
+    },
+    "tests/fixtures/asciidoc-edge-cases/new-site/diff-limitations/1.0/adjacent-tables.html": {
+      "mode": 420,
+      "sha256": "2de09038e39c4ed6a03d4f197b85cb073bf389228d1dc363afc2c3bb77f4c623"
+    },
+    "tests/fixtures/asciidoc-edge-cases/new-site/diff-limitations/1.0/code-block.html": {
+      "mode": 420,
+      "sha256": "54da390161f531433ba1a05d41d2de457ffcbf6246c2d35e1e37c64df773599a"
+    },
+    "tests/fixtures/asciidoc-edge-cases/new-site/diff-limitations/1.0/custom-html.html": {
+      "mode": 420,
+      "sha256": "3ea1c2b7c682ddb7cd672fdbac682ee428ffa963d94a86692fb49afdc16842b3"
+    },
+    "tests/fixtures/asciidoc-edge-cases/new-site/diff-limitations/1.0/heading-anchor-id.html": {
+      "mode": 420,
+      "sha256": "186cc8599ce99cd6ba60fb83fda72c9311650c88e2d8a3e771090092788e74f8"
+    },
+    "tests/fixtures/asciidoc-edge-cases/new-site/diff-limitations/1.0/index.html": {
+      "mode": 420,
+      "sha256": "05b5697ef14aa25c83b97eed4ff90d8c0bede5d81d80249c1f6bb1ab68d511b3"
+    },
+    "tests/fixtures/asciidoc-edge-cases/new-site/diff-limitations/1.0/inline-image-position.html": {
+      "mode": 420,
+      "sha256": "755829e73b2d56bce888b80bc7ff067a3e7587487ce8969db52a83a8a5755682"
+    },
+    "tests/fixtures/asciidoc-edge-cases/new-site/diff-limitations/1.0/japanese-inline-diff.html": {
+      "mode": 420,
+      "sha256": "38cfd58bebde9b22c228a348882cbe98143e5067857ff506eff74412917b5b89"
+    },
+    "tests/fixtures/asciidoc-edge-cases/new-site/diff-limitations/1.0/nested-list.html": {
+      "mode": 420,
+      "sha256": "f6873fe7a17931c95e7898a4fcff56ba06d28bc9de6559eb2d49570099fafd36"
+    },
+    "tests/fixtures/asciidoc-edge-cases/new-site/diff-limitations/1.0/silent-diffs.html": {
+      "mode": 420,
+      "sha256": "c60aae4d206656e55c58c490f7befbc1328a42c75c009d67de676455948418dc"
+    },
+    "tests/fixtures/asciidoc-edge-cases/new-site/index.html": {
+      "mode": 420,
+      "sha256": "e84bc887d66a17fc46c37e8b6ab4ecdcf9c0ee5bdec7404bc104603ed1675c3d"
+    },
+    "tests/fixtures/asciidoc-edge-cases/old-site/diff-limitations/1.0/_images/marker.svg": {
+      "mode": 420,
+      "sha256": "7fc34254676560df93e022d70e5abc4eefaa882c1347996202e8dd485fdec3d0"
+    },
+    "tests/fixtures/asciidoc-edge-cases/old-site/diff-limitations/1.0/adjacent-tables.html": {
+      "mode": 420,
+      "sha256": "bc346084de94367a3aacb1797652da41613159839902bcd9e5e8ed8153d00aeb"
+    },
+    "tests/fixtures/asciidoc-edge-cases/old-site/diff-limitations/1.0/code-block.html": {
+      "mode": 420,
+      "sha256": "cba78c0344fdc2749a3b0906cfe03703a563bab4a79c784d7a55405890d079c6"
+    },
+    "tests/fixtures/asciidoc-edge-cases/old-site/diff-limitations/1.0/custom-html.html": {
+      "mode": 420,
+      "sha256": "7ce265ec9afdc25af5edeb99c79ee32c819d683a9715fc26fa1351571518fd48"
+    },
+    "tests/fixtures/asciidoc-edge-cases/old-site/diff-limitations/1.0/heading-anchor-id.html": {
+      "mode": 420,
+      "sha256": "8ebb0d1567d91a79ac5edaa58566585207739b43311a9631d4ede8b33503da9e"
+    },
+    "tests/fixtures/asciidoc-edge-cases/old-site/diff-limitations/1.0/index.html": {
+      "mode": 420,
+      "sha256": "05b5697ef14aa25c83b97eed4ff90d8c0bede5d81d80249c1f6bb1ab68d511b3"
+    },
+    "tests/fixtures/asciidoc-edge-cases/old-site/diff-limitations/1.0/inline-image-position.html": {
+      "mode": 420,
+      "sha256": "c5a846e02519378b57c9f3f7be48a2a9b6cefd00d91b8225059495a0ad6375f2"
+    },
+    "tests/fixtures/asciidoc-edge-cases/old-site/diff-limitations/1.0/japanese-inline-diff.html": {
+      "mode": 420,
+      "sha256": "f918f814a6ea49088ecd5c8f4667dff20b8667603a9b91d88785bce2fc765205"
+    },
+    "tests/fixtures/asciidoc-edge-cases/old-site/diff-limitations/1.0/nested-list.html": {
+      "mode": 420,
+      "sha256": "e3dee783215c86770ac8ef1516719f93a13e50f5d18c789297577b60c715901c"
+    },
+    "tests/fixtures/asciidoc-edge-cases/old-site/diff-limitations/1.0/silent-diffs.html": {
+      "mode": 420,
+      "sha256": "38e905d58a6039e596a6c90e3d4a3a1600f78982302b15fddcda769e64f1d230"
+    },
+    "tests/fixtures/asciidoc-edge-cases/old-site/index.html": {
+      "mode": 420,
+      "sha256": "e84bc887d66a17fc46c37e8b6ab4ecdcf9c0ee5bdec7404bc104603ed1675c3d"
+    },
+    "tests/fixtures/asciidoc-edge-cases/source-manifest.json": {
+      "mode": 420,
+      "sha256": "714805f444e0368a8db8404df042e9b02091c6a999400f77550a5d22d0b5e52f"
+    },
+    "tests/fixtures/native-baseline.json": {
+      "mode": 420,
+      "sha256": "bf6ba7149f50494d7b85841b3ad23cbfd6556703860f165e84fa63e66d2aead3"
+    },
+    "tests/unit/test_application_settings.py": {
+      "mode": 420,
+      "sha256": "7e790a4f8a2a9efc1d447651d73d017eab483351fc683c51129247c6590e5321"
+    },
+    "tests/unit/test_asciidoctor_runtime.py": {
+      "mode": 420,
+      "sha256": "5d192814ce511418b8e7cc4ac275840ca9f7e6180431b4a1f7ef62176857dd6b"
+    },
+    "tests/unit/test_build_exe.py": {
+      "mode": 420,
+      "sha256": "6ca6e53aa3ee5451ebc16207588276c34513bc0c45087811e1fed12fae018c47"
+    },
+    "tests/unit/test_cli.py": {
+      "mode": 420,
+      "sha256": "5cec0d01c608000b384da54addaebf1e75ad41e79d307c8fecf90223f215cc51"
+    },
+    "tests/unit/test_comparison_job.py": {
+      "mode": 420,
+      "sha256": "f3fe3eed012e05caea62be2ec5b8e1b31b0d68cad50395f2445e96cf62ef47b3"
+    },
+    "tests/unit/test_comparison_session.py": {
+      "mode": 420,
+      "sha256": "ec56658b66bbf9fb625fca889c0fd93e9b25a4f1e370d216accc3c71e3342b0e"
+    },
+    "tests/unit/test_differ.py": {
+      "mode": 420,
+      "sha256": "3ad8d88097b0785992bec52c37cac76fdcb05f4f8ddd5884748d308e23a33ff2"
+    },
+    "tests/unit/test_distribution_materials.py": {
+      "mode": 420,
+      "sha256": "e7f23d295887ed5307073172bc8c023017ecc9cb31210e6b47488d72f2072440"
+    },
+    "tests/unit/test_e2e_fixture.py": {
+      "mode": 420,
+      "sha256": "f7f49f6a3896ce136198ed4d9f76e26c97c21df570324e0db3ea4886e8946b4d"
+    },
+    "tests/unit/test_extractor.py": {
+      "mode": 420,
+      "sha256": "af7e20017bb8aca592fb2dbca9db5ed55db337fb32bc79fdc71b0038cfed6259"
+    },
+    "tests/unit/test_fingerprint.py": {
+      "mode": 420,
+      "sha256": "61c8096a8d5d2221d303a0381f6af7f2d625625899b857b59e252c649a75e565"
+    },
+    "tests/unit/test_git_asciidoc.py": {
+      "mode": 420,
+      "sha256": "ce5f817184ae99523f0ae112dbc76ad34884672885b8edd938af56e5e4279b1c"
+    },
+    "tests/unit/test_git_capability.py": {
+      "mode": 420,
+      "sha256": "72998ae6c9852de8e8f1cb721f165380998b527ac1942c4afbec77b66e81f7a7"
+    },
+    "tests/unit/test_git_revision_comparison.py": {
+      "mode": 420,
+      "sha256": "5da8d4f8394b7f3bacf1c7aae1cb48cc4a8e81dcfc2eefead5b88339c76de9a2"
+    },
+    "tests/unit/test_heading_numbers.py": {
+      "mode": 420,
+      "sha256": "80a164ed895f46b969102715c1b620dd0fe6b9095bba87186fc82a21f943e8d1"
+    },
+    "tests/unit/test_logging_config.py": {
+      "mode": 420,
+      "sha256": "e969c3189fcd63d63712831cf33dbf411a091aebee109f65c4a7d1c28b3ec2e5"
+    },
+    "tests/unit/test_markdown.py": {
+      "mode": 420,
+      "sha256": "72ebef8b281c3f0dbe0994ddf2766810e13e2cd6706b9941a08e875936c0f891"
+    },
+    "tests/unit/test_msix.py": {
+      "mode": 420,
+      "sha256": "b3ea27d00ea9a9f16c04b17f8f8a0c9485f2c6b2d010095014f5001725b7a3a2"
+    },
+    "tests/unit/test_oss_inventory.py": {
+      "mode": 420,
+      "sha256": "8cd61f377604b45b4f15e3875309da4d4c669cce55c864459666355a6a56687b"
+    },
+    "tests/unit/test_oss_licenses.py": {
+      "mode": 420,
+      "sha256": "dbe90e2eb3d39c05283022fe5c9a1bcb1916375f3763408c20cc031b634d825e"
+    },
+    "tests/unit/test_plan_traceability.py": {
+      "mode": 420,
+      "sha256": "061018c0a4edaa36e4b88036f86fb56c1d5a15c63f70e2c822561cb65258f44f"
+    },
+    "tests/unit/test_repository.py": {
+      "mode": 420,
+      "sha256": "e4ae8f414b35e12b5352d71639a7267d77d5f4eba09e2eb786fb30ccc603056f"
+    },
+    "tests/unit/test_review_package.py": {
+      "mode": 420,
+      "sha256": "74886dc5255fca52a77e0be0216b76e1957de145acec0d3c4b4baeb6d0200b49"
+    },
+    "tests/unit/test_review_package_original.py": {
+      "mode": 420,
+      "sha256": "76aaba9c09c3a5c75ab6dbec720512e25874266962b40f4da450460261d6a27e"
+    },
+    "tests/unit/test_rust_notices.py": {
+      "mode": 420,
+      "sha256": "101fe693a5f5a67a4a2e86b90681d032213ce06fd8daecc52f2fdfbac9475fb4"
+    },
+    "tests/unit/test_samples.py": {
+      "mode": 420,
+      "sha256": "fe2cfd1c39a1d3a775efce3c8830c60d9475d1b1a6d26612c4b9dfd400d06714"
+    },
+    "tests/unit/test_scanner.py": {
+      "mode": 420,
+      "sha256": "8b1f08c4af49a2b1beff0da73fc581e0739d68e1d559bf2002a77d4e50529282"
+    },
+    "tests/unit/test_server.py": {
+      "mode": 420,
+      "sha256": "e518515e03c7a60b23c2026d777e1055f6f2520204edc069bc57f69256fe89d5"
+    },
+    "tests/unit/test_settings_repository.py": {
+      "mode": 420,
+      "sha256": "dbd8e8ebb6aa0e5916be1cc8f537d81fa495df9957d24a73dc0e3e309949f2d2"
+    },
+    "tests/unit/test_single_instance.py": {
+      "mode": 420,
+      "sha256": "eda327ee3ab344b06a6bee6d915d51c102e920ac5b604f3b96a7b4ed0d49a6a5"
+    },
+    "tests/unit/test_storage_paths.py": {
+      "mode": 420,
+      "sha256": "c055ba12a2218b4a30b0f507c9188485828e3a9f2baf2c03747bb01c7c27b915"
+    },
+    "tests/unit/test_win32_tray.py": {
+      "mode": 420,
+      "sha256": "f3893c7a54fdf9ad69894a0c7c4d69f3e19cccbb67fcea248099406dd62761b9"
+    },
+    "tests/unit/test_windows_oss_audit.py": {
+      "mode": 420,
+      "sha256": "8ad80e64048889a053bfa87bd2336cda9cb1bea9e152a2ec81f5415497581094"
+    },
+    "tests/unit/test_windows_tray.py": {
+      "mode": 420,
+      "sha256": "e5d06c66a7fc39ce3d95a5b04ab570c54dd824ae53847f4c8400245b96c1fb6d"
+    },
+    "uv.lock": {
+      "mode": 420,
+      "sha256": "119952d60df36ca393cd52fae3b2511cefaa0265db20246132734f61858ae494"
+    }
+  },
+  "schema": 1
+}

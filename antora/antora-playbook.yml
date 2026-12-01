@@ -1,0 +1,14 @@
+site:
+  title: Markup Diff Review
+  start_page: markup-diff-review::README.adoc
+content:
+  sources:
+    - url: ./..
+      branches: HEAD
+      start_path: antora
+ui:
+  bundle:
+    url: https://gitlab.com/antora/antora-ui-default/-/jobs/artifacts/HEAD/raw/build/ui-bundle.zip?job=bundle-stable
+    snapshot: true
+output:
+  dir: ./../build/antora-site

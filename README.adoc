@@ -1,0 +1,67 @@
+= Markup Diff Review
+:toc: left
+:sectnums:
+
+文書の変更前後を比較し、本文差分とレビューコメントをローカルWeb UIで確認するツールである。ソースリポジトリ名は``markup-diff-review-pub``、起動コマンドは``markup-diff-review``である。作者・著作権者は``jirokichi``であり、本体独自部分にMIT Licenseを適用する。許諾本文は``LICENSE``、第三者部品の通知は``src/markup_diff_review/licenses/``を参照する。
+
+== 状態と問い合わせ
+
+v1.0.0の配布準備中である。初回の対象はWindows x64 exeと対応資料ZIPとし、最終構成・配布条件を確認してから同じReleaseで提供する。公開時の問い合わせ窓口はこのリポジトリのGitHub Issuesとする。ローカル準備中は公開窓口未設置である。更新・問い合わせ・配布判断は``jirokichi``が担当し、配布済み各版のexe・対応資料ZIP・対応記録は原則削除・上書きせず保持する。
+
+== 起動
+
+Python 3.12以上とuvを用意し、リポジトリルートで実行する。
+
+[source,bash]
+----
+uv sync --locked --dev
+uv run markup-diff-review
+----
+
+ブラウザで``http://localhost:8765``を開く。文書・コメントDB・利用者のローカルパスを外部サービスへ送信せず、同一端末・同一OSユーザーにつき1つだけ起動する。ソース実行はCtrl+C、Windows exeはタスクトレイの「終了」で停止する。
+
+== 比較とレビュー
+
+* 生成済みサイト: 変更前・変更後のHTML出力フォルダーを指定する。
+* Git管理の文書: ``.adoc``、``.md``、``.markdown``の未コミット変更をHEADと比較する。
+* Gitの2リビジョン: branch・tag・commit間で直接変更された文書を比較する。
+
+Gitを使う方式はGit 2.30.0以上とローカルに存在する対象commitを前提とする。Gitがなくても生成済みHTMLは比較できる。AsciiDocの比較は文書変換ランタイムも準備する。
+
+[source,bash]
+----
+# macOS
+./bin/prepare-asciidoctor-runtime.sh
+# Windows PowerShell
+.\bin\prepare-asciidoctor-runtime.ps1
+----
+
+画面で比較対象とコメントDBを指定して比較し、一覧から差分を開いてコメントする。全体設定で対象形式と差分検出設定を選択できる。「閲覧専用ZIPを出力」で出力したZIPは、展開して``index.html``を開くとアプリなしで閲覧できる。閲覧専用ZIPはコメントの編集と外部通信を提供しない。
+
+AsciiDoc単体変換はAntoraのUI・resource ID参照を再現しない。2リビジョン比較ではinclude先や画像だけの変更による参照元文書の自動検出を行わない。変換エラーを変更なしと扱わない。仕様の概要は link:docs/specs.adoc[比較対象と制約] を参照する。
+
+[[bundled-content]]
+== 同梱内容
+
+配布用実行ファイルはPython・Node.js・Asciidoctor.jsと必要なアプリ依存を含み、利用者によるそれらの導入を必要としない。Gitは別途用意する。画面右上の「OSSライセンス」から、ローカルに含めた名称・版・原文通知を確認できる。
+
+対応ソース、追加patch、通知、再ビルド・再リンク手順は対応資料ZIPへ含める。案内は link:docs/distribution/recipient-guide.md[配布資料の案内] と link:docs/distribution/recipient-terms.md[利用条件]、再構築は link:docs/distribution/rebuild-windows.md[Windows再ビルド手順] を参照する。候補台帳の整合性検査だけで正式配布承認済みとは扱わない。
+
+== 検証とビルド
+
+[source,bash]
+----
+uv run playwright install chromium
+./bin/lint.sh
+# Windowsでは .\bin\lint.ps1
+uv run pytest
+uv build
+./bin/build-exe.sh
+# Windowsでは .\bin\build-exe.ps1
+----
+
+機能テストの対応は link:docs/design/markup-diff-review-test-plan.adoc[テスト計画]、利用OSSと生成元は link:docs/oss-inventory.adoc[OSS一覧]、利用根拠は link:docs/dependencies.adoc[依存の利用根拠] を参照する。ネイティブなWindowsトレイ操作はWindows上の実成果物を指定して検証する。
+
+公開用のソース集合・hash・Git metadataは``uv run python bin/public_source_checks.py``で確認する。GitHubのcheckoutでは``--repository-url https://github.com/<owner>/<repository>``へ実際の公開先を指定する。公開用Gitには実際の公開アカウントから取得したnoreplyメールを設定する。
+
+手動CIはWindows/macOSで依存同期・lint・pytest・ビルドを行う。認証が必要な内部管理サービスを前提としない。配布用成果物の提供は、対象commit・対応資料と条件を確認したうえで行う。

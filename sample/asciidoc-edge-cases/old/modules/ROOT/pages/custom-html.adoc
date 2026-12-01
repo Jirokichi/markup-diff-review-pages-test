@@ -1,0 +1,8 @@
+= 独自HTMLの変更
+
+++++
+<section class="custom-widget">
+  <div class="custom-message">Old custom message</div>
+  <button type="button">Old button label</button>
+</section>
+++++

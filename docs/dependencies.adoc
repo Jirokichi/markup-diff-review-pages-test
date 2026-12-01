@@ -1,0 +1,68 @@
+= 依存の利用根拠
+
+既存の記録に基づく利用根拠を示す。過去の選定経緯が未記録の場合はその記載を保つ。
+
+== beautifulsoup4
+
+Antora HTMLから本文を抽出しやすい。
+
+== black
+
+過去の選定経緯は未記録。2026-10-12の利用根拠: 両OSのlintで共通のコード整形を検査する。
+
+== fastapi
+
+ローカルWeb UIとAPIを簡単に作れる。
+
+== jinja2
+
+FastAPIと統合しやすく、自動エスケープ付きでサーバーサイドHTMLを安全に生成できる。
+
+== lxml
+
+Antora HTMLから本文を抽出しやすい。
+
+== markdown-it-py
+
+Pythonプロセス内で共通のHTML比較へ接続でき、利用者側の追加ランタイムを必要としない。
+
+== mdit-py-plugins
+
+Pythonプロセス内で共通のHTML比較へ接続でき、利用者側の追加ランタイムを必要としない。
+
+== pydantic
+
+過去の選定経緯は未記録。2026-10-25の確認で、保守担当者に独立した直接指定を維持する既知の互換性方針がないことを確認した。直接importもないため直接指定を削除し、FastAPIの互換性条件とuv.lockに従う間接依存として管理する。通知は保持する。
+
+== pyinstaller
+
+Windows配布で実績がある。
+
+== pyright
+
+過去の選定経緯は未記録。2026-10-12の利用根拠: src・tests・binの型検査を既存lintへ統合する。
+
+== pytest
+
+過去の選定経緯は未記録。2026-10-12の利用根拠: unit・e2eのfixture、scenario/screen markerとテスト計画の対応を共通化する。
+
+== pytest-cov
+
+過去の選定経緯は未記録。2026-10-12の利用根拠: テスト実行でアプリの分岐coverageとHTML/XMLレポートを収集する。
+
+== pytest-playwright
+
+pytestのシナリオ管理とcoverage収集に統合しながら、実ブラウザでWeb UIの表示、遷移、JavaScript動作を確認できる。
+
+== ruff
+
+過去の選定経緯は未記録。2026-10-12の利用根拠: 両OSのlintで未使用importなどを静的解析する。
+
+== typer
+
+コマンドライン引数を扱いやすい。
+
+== uvicorn
+
+過去の選定経緯は未記録。2026-10-12の利用根拠: FastAPIのASGIアプリをローカルで起動し、Windowsではトレイの終了制御と統合する。
+

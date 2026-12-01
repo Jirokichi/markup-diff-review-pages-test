@@ -1,0 +1,13 @@
+{
+  "name": "markup-diff-review-asciidoc-edge-cases",
+  "private": true,
+  "scripts": {
+    "build": "antora antora-playbook-old.yml && antora antora-playbook-new.yml"
+  },
+  "devDependencies": {
+    "antora": "3.1.15"
+  },
+  "overrides": {
+    "js-yaml": "4.3.1"
+  }
+}

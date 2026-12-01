@@ -1,0 +1,8 @@
+{
+  "name": "markup-diff-review-asciidoctor-runtime",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "asciidoctor": "4.0.6"
+  }
+}

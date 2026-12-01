@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="180" viewBox="0 0 320 180" role="img" aria-label="Deprecated architecture">
+  <rect width="320" height="180" fill="#fff8c5"/>
+  <rect x="28" y="42" width="92" height="50" rx="6" fill="#bf8700"/>
+  <rect x="200" y="42" width="92" height="50" rx="6" fill="#cf222e"/>
+  <path d="M120 67h80" stroke="#57606a" stroke-width="6" stroke-linecap="round" stroke-dasharray="10 8"/>
+  <path d="M160 92v42" stroke="#57606a" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="160" cy="136" r="18" fill="#57606a"/>
+  <text x="74" y="72" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#ffffff">legacy</text>
+  <text x="246" y="72" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#ffffff">removed</text>
+  <text x="160" y="142" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#ffffff">old</text>
+</svg>

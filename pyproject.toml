@@ -1,0 +1,70 @@
+[project]
+name = "markup-diff-review"
+version = "1.0.0"
+description = "Local web UI to compare Antora HTML output folders"
+  readme = { file = "README.adoc", content-type = "text/plain" }
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "jirokichi" }]
+dependencies = [
+  "beautifulsoup4>=4.12.0",
+  "fastapi>=0.115.0",
+  "jinja2>=3.1.0",
+  "lxml>=5.0.0",
+  "markdown-it-py>=4.0.0,<5",
+  "mdit-py-plugins>=0.5.0,<1",
+  "typer>=0.12.0",
+  "uvicorn>=0.30.0",
+]
+
+[project.scripts]
+markup-diff-review = "markup_diff_review.cli:cli"
+
+[dependency-groups]
+build = ["pyinstaller>=6.0.0"]
+dev = [
+  { include-group = "build" },
+  "black>=23.0.0",
+  "pyright>=1.1.0",
+  "pytest>=8.0",
+  "pytest-cov>=4.0.0",
+  "pytest-playwright>=0.7.0",
+  "ruff>=0.1.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.9.9,<0.10.0"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "bin"]
+markers = [
+  "scenario(id): Markup Diff Reviewテスト計画書のシナリオIDと対応するテスト",
+  "screen(id): Markup Diff Review画面仕様書の画面IDと対応するe2eテスト",
+  "integration: 外部プロセス、ブラウザ、OSダイアログ、exe化を伴う任意の統合テスト",
+  "e2e: 実ブラウザまたはWindowsネイティブUIを操作するe2eテスト",
+]
+addopts = [
+  "--cov=markup_diff_review",
+  "--cov-report=term-missing:skip-covered",
+  "--cov-report=xml:coverage.xml",
+  "--cov-report=html:htmlcov",
+  "--tracing=retain-on-failure",
+  "--screenshot=only-on-failure",
+  "--output=test-results/playwright",
+]
+
+[tool.coverage.run]
+branch = true
+source = ["markup_diff_review"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+
+[tool.pyright]
+typeCheckingMode = "basic"
+include = ["src", "tests", "bin"]
+extraPaths = ["bin"]

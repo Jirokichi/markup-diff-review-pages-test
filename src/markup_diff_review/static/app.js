@@ -1,0 +1,1963 @@
+const folderButtons = document.querySelectorAll("[data-folder-target]");
+const fileButtons = document.querySelectorAll("[data-file-target]");
+const comparisonModeInputs = document.querySelectorAll('input[name="comparison_mode"]');
+const comparisonModePanels = document.querySelectorAll("[data-mode-panel]");
+const folderMessage = document.querySelector("[data-folder-message]");
+const compareForm = document.querySelector("[data-compare-form]");
+const compareButton = document.querySelector("[data-compare-button]");
+const compareMessage = document.querySelector("[data-compare-message]");
+const commentPanels = document.querySelectorAll("[data-comment-panel]");
+const comparisonRequestIdPattern = /^[A-Za-z0-9_-]{16,128}$/;
+
+function updateComparisonMode() {
+  const selected = document.querySelector('input[name="comparison_mode"]:checked');
+  const mode = selected instanceof HTMLInputElement ? selected.value : "generated_sites";
+  for (const panel of comparisonModePanels) {
+    if (!(panel instanceof HTMLElement)) {
+      continue;
+    }
+    const active = panel.dataset.modePanel === mode;
+    panel.hidden = !active;
+    for (const input of panel.querySelectorAll("input")) {
+      if (input instanceof HTMLInputElement) {
+        input.disabled = !active;
+      }
+    }
+  }
+  if (compareMessage instanceof HTMLElement) {
+    compareMessage.dataset.processingMessage = "比較ジョブを開始しています。";
+  }
+}
+
+for (const input of comparisonModeInputs) {
+  input.addEventListener("change", updateComparisonMode);
+}
+updateComparisonMode();
+
+function showFolderMessage(message) {
+  if (!(folderMessage instanceof HTMLElement)) {
+    return;
+  }
+  folderMessage.textContent = message;
+  folderMessage.hidden = !message;
+}
+
+function showCompareMessage(message) {
+  if (!(compareMessage instanceof HTMLElement)) {
+    return;
+  }
+  compareMessage.textContent = message;
+  compareMessage.hidden = !message;
+}
+
+function setCompareProcessing(isProcessing) {
+  const processingMessage =
+    compareMessage instanceof HTMLElement
+      ? compareMessage.dataset.processingMessage || "比較を実行しています。"
+      : "比較を実行しています。";
+
+  if (compareForm instanceof HTMLFormElement) {
+    compareForm.dataset.processing = isProcessing ? "true" : "false";
+    compareForm.setAttribute("aria-busy", isProcessing ? "true" : "false");
+  }
+  if (compareButton instanceof HTMLButtonElement) {
+    compareButton.disabled = isProcessing;
+    compareButton.textContent = isProcessing
+      ? compareButton.dataset.processingLabel || "比較中"
+      : compareButton.dataset.defaultLabel || "比較";
+  }
+  showCompareMessage(isProcessing ? processingMessage : "");
+}
+
+function comparisonRequestId() {
+  if (typeof crypto.randomUUID === "function") {
+    return crypto.randomUUID();
+  }
+  const randomValues = crypto.getRandomValues(new Uint32Array(4));
+  return Array.from(randomValues, (value) => value.toString(16).padStart(8, "0")).join("-");
+}
+
+function comparisonFormSignature(formData) {
+  const values = new URLSearchParams();
+  for (const [name, value] of formData.entries()) {
+    if (typeof value === "string" && name !== "request_id") {
+      values.append(name, value);
+    }
+  }
+  return values.toString();
+}
+
+function pendingComparisonRequest(signature) {
+  try {
+    const stored = sessionStorage.getItem("markup-diff-review-pending-comparison");
+    if (stored) {
+      const parsed = JSON.parse(stored);
+      if (
+        parsed.signature === signature &&
+        typeof parsed.requestId === "string" &&
+        comparisonRequestIdPattern.test(parsed.requestId)
+      ) {
+        return parsed.requestId;
+      }
+      sessionStorage.removeItem("markup-diff-review-pending-comparison");
+    }
+  } catch {
+    // 利用できないstorageは冪等性の必須条件にせず、同一submit内のIDを使用する。
+  }
+  return null;
+}
+
+function storePendingComparisonRequest(requestId, signature) {
+  try {
+    sessionStorage.setItem(
+      "markup-diff-review-pending-comparison",
+      JSON.stringify({ requestId, signature }),
+    );
+  } catch {
+    // private modeなどでstorageを利用できない場合も比較自体は継続する。
+  }
+}
+
+function clearPendingComparisonRequest() {
+  try {
+    sessionStorage.removeItem("markup-diff-review-pending-comparison");
+  } catch {
+    // storageが利用できない場合は削除も不要である。
+  }
+}
+
+async function postComparisonJob(formData) {
+  let lastError = null;
+  for (let attempt = 0; attempt < 2; attempt += 1) {
+    try {
+      return await fetch("/comparison-jobs", {
+        method: "POST",
+        body: new URLSearchParams(formData),
+        headers: { Accept: "application/json" },
+      });
+    } catch (error) {
+      lastError = error;
+    }
+  }
+  throw lastError;
+}
+
+// 比較開始要求に一つのrequest IDを付け、連続submitと通信再試行を冪等にする。
+if (compareForm instanceof HTMLFormElement) {
+  let compareSubmitting = false;
+
+  compareForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (compareSubmitting) {
+      return;
+    }
+    compareSubmitting = true;
+    setCompareProcessing(true);
+    const formData = new FormData(compareForm);
+    const signature = comparisonFormSignature(formData);
+    const requestId = pendingComparisonRequest(signature) || comparisonRequestId();
+    formData.set("request_id", requestId);
+    storePendingComparisonRequest(requestId, signature);
+    let navigating = false;
+    let failureMessage = "";
+    try {
+      const response = await postComparisonJob(formData);
+      const result = await response.json();
+      if (!response.ok) {
+        clearPendingComparisonRequest();
+        failureMessage = result.error || "比較ジョブを開始できませんでした。";
+        return;
+      }
+      if (typeof result.progress_url !== "string") {
+        clearPendingComparisonRequest();
+        failureMessage = "比較進捗画面を開けませんでした。";
+        return;
+      }
+      clearPendingComparisonRequest();
+      navigating = true;
+      window.location.assign(result.progress_url);
+    } catch {
+      failureMessage =
+        "比較ジョブの開始を確認できませんでした。同じ条件で再度「比較」を実行してください。";
+    } finally {
+      if (!navigating) {
+        compareSubmitting = false;
+        setCompareProcessing(false);
+        showCompareMessage(failureMessage);
+      }
+    }
+  });
+
+  window.addEventListener("pageshow", () => {
+    compareSubmitting = false;
+    setCompareProcessing(false);
+  });
+}
+
+const progressPanel = document.querySelector("[data-comparison-progress]");
+const progressInitial = document.querySelector("[data-progress-initial]");
+
+if (progressPanel instanceof HTMLElement) {
+  const progressSpinner = progressPanel.querySelector("[data-progress-spinner]");
+  const progressMode = progressPanel.querySelector("[data-progress-mode]");
+  const progressTitle = progressPanel.querySelector("[data-progress-title]");
+  const progressElapsed = progressPanel.querySelector("[data-progress-elapsed]");
+  const progressPosition = progressPanel.querySelector("[data-progress-position]");
+  const progressSteps = progressPanel.querySelector("[data-progress-steps]");
+  const progressUnits = progressPanel.querySelector("[data-progress-units]");
+  const progressUnitCount = progressPanel.querySelector("[data-progress-unit-count]");
+  const progressUnitBar = progressPanel.querySelector("[data-progress-unit-bar]");
+  const progressIndeterminate = progressPanel.querySelector(
+    "[data-progress-indeterminate]",
+  );
+  const progressLive = progressPanel.querySelector("[data-progress-live]");
+  const progressMessage = progressPanel.querySelector("[data-progress-message]");
+  const progressCancel = progressPanel.querySelector("[data-progress-cancel]");
+  const progressRetry = progressPanel.querySelector("[data-progress-retry]");
+  const stateUrl = progressPanel.dataset.stateUrl || "";
+  const cancelUrl = progressPanel.dataset.cancelUrl || "";
+  let currentProgress = null;
+  let liveStepKey = "";
+  let elapsedBase = 0;
+  let elapsedObservedAt = performance.now();
+  let pollTimer = null;
+
+  function progressIsActive(job) {
+    return job.status === "queued" || job.status === "running";
+  }
+
+  function showProgressMessage(message) {
+    if (!(progressMessage instanceof HTMLElement)) {
+      return;
+    }
+    progressMessage.textContent = message;
+    progressMessage.hidden = !message;
+  }
+
+  function appendFailureDetail(list, label, value) {
+    const item = document.createElement("div");
+    const term = document.createElement("dt");
+    term.textContent = label;
+    const description = document.createElement("dd");
+    description.textContent = value;
+    item.append(term, description);
+    list.append(item);
+  }
+
+  function showProgressFailure(job) {
+    if (!(progressMessage instanceof HTMLElement)) {
+      return;
+    }
+    const failure = job.failure || {};
+    const summary = document.createElement("p");
+    summary.className = "progress-failure-summary";
+    summary.textContent =
+      failure.summary || "比較中に予期しないエラーが発生しました。";
+
+    const details = document.createElement("dl");
+    details.className = "progress-failure-details";
+    appendFailureDetail(
+      details,
+      "失敗工程",
+      failure.step_name || job.step_name || "比較処理",
+    );
+    appendFailureDetail(details, "対象ページ", failure.target_page || "特定前");
+    appendFailureDetail(
+      details,
+      "比較側",
+      failure.comparison_side_label || "特定できない",
+    );
+    appendFailureDetail(details, "処理", failure.operation || "比較処理");
+    appendFailureDetail(
+      details,
+      "原因",
+      failure.cause || "比較処理を完了できませんでした。",
+    );
+    appendFailureDetail(
+      details,
+      "推奨操作",
+      failure.action || "エラーIDでログを確認してから再実行してください。",
+    );
+    appendFailureDetail(
+      details,
+      "エラーID",
+      failure.error_id || "発行されていません",
+    );
+    progressMessage.replaceChildren(summary, details);
+    progressMessage.hidden = false;
+  }
+
+  function updateProgressElapsed() {
+    if (!(progressElapsed instanceof HTMLElement) || currentProgress === null) {
+      return;
+    }
+    const additional = progressIsActive(currentProgress)
+      ? (performance.now() - elapsedObservedAt) / 1000
+      : 0;
+    progressElapsed.textContent = `${Math.max(0, Math.floor(elapsedBase + additional))}秒`;
+  }
+
+  function updateProgressSteps(job) {
+    if (!(progressSteps instanceof HTMLOListElement)) {
+      return;
+    }
+    const fragment = document.createDocumentFragment();
+    for (const [index, name] of job.step_names.entries()) {
+      const number = index + 1;
+      const item = document.createElement("li");
+      const label = document.createElement("span");
+      const state =
+        number < job.step_number
+          ? "完了"
+          : number === job.step_number
+            ? "実行中"
+            : "未開始";
+      item.className = `progress-step progress-step-${state === "完了" ? "complete" : state === "実行中" ? "current" : "pending"}`;
+      if (number === job.step_number) {
+        item.setAttribute("aria-current", "step");
+      }
+      label.textContent = `${number}. ${name}`;
+      item.append(label);
+      const stateLabel = document.createElement("span");
+      stateLabel.className = "progress-step-state";
+      stateLabel.textContent = state;
+      item.append(stateLabel);
+      fragment.append(item);
+    }
+    progressSteps.replaceChildren(fragment);
+  }
+
+  function finishProgress(job) {
+    if (progressSpinner instanceof HTMLElement) {
+      progressSpinner.hidden = true;
+    }
+    if (progressCancel instanceof HTMLButtonElement) {
+      progressCancel.hidden = true;
+    }
+    if (progressRetry instanceof HTMLAnchorElement) {
+      progressRetry.href = job.retry_url || "/";
+      progressRetry.hidden = false;
+    }
+    if (job.status === "failed") {
+      showProgressFailure(job);
+    } else if (job.status === "cancelled") {
+      showProgressMessage(job.error || "比較を中止しました。");
+    }
+  }
+
+  function renderProgress(job) {
+    currentProgress = job;
+    elapsedBase = Number(job.elapsed_seconds) || 0;
+    elapsedObservedAt = performance.now();
+    updateProgressElapsed();
+    const active = progressIsActive(job);
+    progressPanel.setAttribute("aria-busy", active ? "true" : "false");
+    if (progressMode instanceof HTMLElement) {
+      progressMode.textContent = job.comparison_mode_label || "比較ジョブ";
+    }
+    const title =
+      job.status === "queued" ? "開始を待っています" : job.step_name || "比較処理";
+    if (progressTitle instanceof HTMLElement) {
+      progressTitle.textContent = title;
+    }
+    if (progressPosition instanceof HTMLElement) {
+      progressPosition.textContent = job.step_number
+        ? `${job.total_steps}工程中${job.step_number}工程目`
+        : "開始待ち";
+    }
+    updateProgressSteps(job);
+
+    const hasTotal = Number.isInteger(job.total_units) && job.total_units >= 0;
+    if (progressUnits instanceof HTMLElement) {
+      progressUnits.hidden = !active || !hasTotal;
+    }
+    if (progressIndeterminate instanceof HTMLElement) {
+      progressIndeterminate.hidden = !active || hasTotal;
+    }
+    if (hasTotal) {
+      const completed = Math.max(0, Number(job.completed_units) || 0);
+      const total = job.total_units;
+      if (progressUnitCount instanceof HTMLElement) {
+        progressUnitCount.textContent =
+          total === 0 ? "0 / 0（対象なし）" : `${completed} / ${total}`;
+      }
+      if (progressUnitBar instanceof HTMLProgressElement) {
+        progressUnitBar.max = Math.max(total, 1);
+        progressUnitBar.value = Math.min(completed, total);
+        progressUnitBar.setAttribute(
+          "aria-label",
+          total === 0 ? "工程内進捗 対象なし" : `工程内進捗 ${completed} / ${total}`,
+        );
+      }
+    }
+
+    const nextLiveStepKey = `${job.status}:${job.step_number}:${job.step_name}`;
+    if (progressLive instanceof HTMLElement && nextLiveStepKey !== liveStepKey) {
+      progressLive.textContent = active
+        ? `${job.total_steps}工程中${job.step_number || 1}工程目、${title}`
+        : title;
+      liveStepKey = nextLiveStepKey;
+    }
+    if (progressCancel instanceof HTMLButtonElement) {
+      progressCancel.disabled = Boolean(job.cancel_requested);
+      progressCancel.textContent = job.cancel_requested
+        ? "比較を中止しています"
+        : "比較を中止";
+    }
+    if (job.status === "completed" && typeof job.result_url === "string") {
+      window.location.replace(job.result_url);
+      return false;
+    }
+    if (!active) {
+      finishProgress(job);
+      return false;
+    }
+    showProgressMessage("");
+    return true;
+  }
+
+  function showExpiredProgress(message) {
+    progressPanel.setAttribute("aria-busy", "false");
+    if (progressSpinner instanceof HTMLElement) {
+      progressSpinner.hidden = true;
+    }
+    if (progressTitle instanceof HTMLElement) {
+      progressTitle.textContent = "比較ジョブを確認できません";
+    }
+    if (progressCancel instanceof HTMLButtonElement) {
+      progressCancel.hidden = true;
+    }
+    if (progressRetry instanceof HTMLAnchorElement) {
+      progressRetry.href = "/";
+      progressRetry.hidden = false;
+    }
+    if (progressIndeterminate instanceof HTMLElement) {
+      progressIndeterminate.hidden = true;
+    }
+    showProgressMessage(
+      message ||
+        "この比較ジョブは存在しないか期限切れです。比較条件を入力して再度実行してください。",
+    );
+  }
+
+  async function pollProgress() {
+    try {
+      const response = await fetch(stateUrl, { headers: { Accept: "application/json" } });
+      const job = await response.json();
+      if (response.status === 404) {
+        showExpiredProgress(job.error);
+        return;
+      }
+      if (!response.ok) {
+        throw new Error("comparison job state request failed");
+      }
+      if (!renderProgress(job)) {
+        return;
+      }
+    } catch {
+      showProgressMessage("接続を確認しています。比較処理は中止されていません。");
+    }
+    pollTimer = window.setTimeout(pollProgress, 750);
+  }
+
+  if (progressCancel instanceof HTMLButtonElement) {
+    progressCancel.addEventListener("click", async () => {
+      progressCancel.disabled = true;
+      progressCancel.textContent = "比較を中止しています";
+      try {
+        const response = await fetch(cancelUrl, {
+          method: "POST",
+          headers: { Accept: "application/json" },
+        });
+        const job = await response.json();
+        if (response.status === 404) {
+          showExpiredProgress(job.error);
+          return;
+        }
+        if (!response.ok) {
+          throw new Error("comparison job cancellation failed");
+        }
+        renderProgress(job);
+      } catch {
+        progressCancel.disabled = false;
+        progressCancel.textContent = "比較を中止";
+        showProgressMessage("比較の中止を確認できませんでした。もう一度実行してください。");
+      }
+    });
+  }
+
+  if (progressInitial instanceof HTMLScriptElement) {
+    try {
+      const initialJob = JSON.parse(progressInitial.textContent || "null");
+      if (initialJob !== null) {
+        renderProgress(initialJob);
+      }
+    } catch {
+      showProgressMessage("初期進捗を読み取れなかったため、状態を再取得します。");
+    }
+  }
+  pollProgress();
+  window.setInterval(updateProgressElapsed, 250);
+  window.addEventListener("pagehide", () => {
+    if (pollTimer !== null) {
+      window.clearTimeout(pollTimer);
+    }
+  });
+}
+
+for (const button of folderButtons) {
+  button.addEventListener("click", async () => {
+    const target = button.getAttribute("data-folder-target");
+    if (!target) {
+      return;
+    }
+    button.disabled = true;
+    showFolderMessage("フォルダー選択を開いています。");
+    try {
+      const response = await fetch(`/api/select-folder?target=${encodeURIComponent(target)}`);
+      const result = await response.json();
+      if (result.path) {
+        const input = document.querySelector(`input[name="${target}"]`);
+        if (input instanceof HTMLInputElement) {
+          input.value = result.path;
+        }
+        showFolderMessage("");
+      } else if (result.message) {
+        showFolderMessage(result.message);
+      } else {
+        showFolderMessage("");
+      }
+    } catch {
+      showFolderMessage("フォルダー選択でエラーが発生しました。パスを直接入力してください。");
+    } finally {
+      button.disabled = false;
+    }
+  });
+}
+
+for (const button of fileButtons) {
+  button.addEventListener("click", async () => {
+    const target = button.getAttribute("data-file-target");
+    if (!target) {
+      return;
+    }
+    button.disabled = true;
+    showFolderMessage("ファイル選択を開いています。");
+    try {
+      const response = await fetch(`/api/select-file?target=${encodeURIComponent(target)}`);
+      const result = await response.json();
+      if (result.path) {
+        const input = document.querySelector(`input[name="${target}"]`);
+        if (input instanceof HTMLInputElement) {
+          input.value = result.path;
+        }
+        showFolderMessage("");
+      } else if (result.message) {
+        showFolderMessage(result.message);
+      } else {
+        showFolderMessage("");
+      }
+    } catch {
+      showFolderMessage("ファイル選択でエラーが発生しました。パスを直接入力してください。");
+    } finally {
+      button.disabled = false;
+    }
+  });
+}
+
+// コメントフォームを展開した利用者がすぐ本文を入力できるようにする。
+for (const panel of commentPanels) {
+  panel.addEventListener("toggle", () => {
+    if (!(panel instanceof HTMLDetailsElement) || !panel.open) {
+      return;
+    }
+    const textarea = panel.querySelector('textarea[name="body"]');
+    if (textarea instanceof HTMLTextAreaElement) {
+      textarea.focus();
+    }
+  });
+}
+
+// 差分詳細と動的に差し替わる元画面コメントの編集状態を同じ操作で管理する。
+document.addEventListener("click", (event) => {
+  const eventTarget = event.target;
+  if (!(eventTarget instanceof Element)) {
+    return;
+  }
+  const editButton = eventTarget.closest("[data-comment-edit]");
+  const cancelButton = eventTarget.closest("[data-comment-edit-cancel]");
+  const actionButton = editButton || cancelButton;
+  const commentItem = actionButton?.closest("[data-comment-item]");
+  if (!(commentItem instanceof HTMLElement)) {
+    return;
+  }
+  const commentView = commentItem.querySelector("[data-comment-view]");
+  const commentActions = commentItem.querySelector("[data-comment-actions]");
+  const editForm = commentItem.querySelector("[data-comment-edit-form]");
+  if (!(editForm instanceof HTMLFormElement)) {
+    return;
+  }
+  const textarea = editForm.querySelector('textarea[name="body"]');
+  if (editButton) {
+    editForm.reset();
+    editForm.hidden = false;
+    if (commentView instanceof HTMLElement) {
+      commentView.hidden = true;
+    }
+    if (commentActions instanceof HTMLElement) {
+      commentActions.hidden = true;
+    }
+    if (textarea instanceof HTMLTextAreaElement) {
+      textarea.focus();
+      textarea.setSelectionRange(textarea.value.length, textarea.value.length);
+    }
+    return;
+  }
+  editForm.reset();
+  editForm.hidden = true;
+  if (commentView instanceof HTMLElement) {
+    commentView.hidden = false;
+  }
+  if (commentActions instanceof HTMLElement) {
+    commentActions.hidden = false;
+  }
+});
+
+// 削除はブラウザーの明示確認を通過したフォームだけ送信する。
+document.addEventListener("submit", (event) => {
+  const form = event.target;
+  if (
+    form instanceof HTMLFormElement &&
+    form.matches("[data-comment-delete-form]") &&
+    !window.confirm("このコメントを削除する。よろしいですか？")
+  ) {
+    event.preventDefault();
+  }
+});
+
+const diffNavigation = document.querySelector("[data-diff-navigation]");
+
+// 差分IDをDOMのidへ露出せず、現在の表示順から安全な移動用アンカーを作る。
+if (diffNavigation instanceof HTMLElement) {
+  const rail = diffNavigation.querySelector("[data-diff-navigation-rail]");
+  const positionOutput = diffNavigation.querySelector(
+    "[data-diff-navigation-position]",
+  );
+  const liveRegion = diffNavigation.querySelector("[data-diff-navigation-live]");
+  const firstButton = diffNavigation.querySelector(
+    '[data-diff-navigation-action="first"]',
+  );
+  const previousButton = diffNavigation.querySelector(
+    '[data-diff-navigation-action="previous"]',
+  );
+  const nextButton = diffNavigation.querySelector(
+    '[data-diff-navigation-action="next"]',
+  );
+  const statusLabels = {
+    added: "追加",
+    deleted: "削除",
+    changed: "変更",
+  };
+  const seenDiffIds = new Set();
+  const targets = [];
+  const targetByDiffId = new Map();
+
+  for (const candidate of document.querySelectorAll(
+    "[data-diff-target][data-diff-id]",
+  )) {
+    if (!(candidate instanceof HTMLElement)) {
+      continue;
+    }
+    const diffId = candidate.dataset.diffId;
+    if (!diffId || seenDiffIds.has(diffId)) {
+      continue;
+    }
+    seenDiffIds.add(diffId);
+    const position = targets.length + 1;
+    candidate.id = `diff-target-${position}`;
+    candidate.tabIndex = -1;
+    candidate.dataset.diffPosition = String(position);
+    candidate.setAttribute(
+      "aria-label",
+      `${position}件目の${statusLabels[candidate.dataset.diffStatus] || "変更"}差分、${contextLabel(candidate)}、コメント${commentCount(candidate)}件`,
+    );
+    targets.push(candidate);
+    targetByDiffId.set(diffId, candidate);
+  }
+
+  const expectedTotal = Number.parseInt(diffNavigation.dataset.diffTotal || "", 10);
+  if (Number.isInteger(expectedTotal) && expectedTotal !== targets.length) {
+    diffNavigation.dataset.diffCountMismatch = "true";
+  }
+
+  const markerButtons = [];
+  let currentIndex = -1;
+
+  function statusLabel(target) {
+    return statusLabels[target.dataset.diffStatus] || "変更";
+  }
+
+  function contextLabel(target) {
+    return target.dataset.diffContext || "位置情報なし";
+  }
+
+  // テンプレート由来の件数だけを受け入れ、不正な値は安全な0件表示へ戻す。
+  function commentCount(target) {
+    const value = Number.parseInt(target.dataset.diffCommentCount || "", 10);
+    return Number.isInteger(value) && value >= 0 ? value : 0;
+  }
+
+  function updateFragmentLinks(anchor) {
+    for (const link of document.querySelectorAll("[data-preserve-diff-fragment]")) {
+      if (!(link instanceof HTMLAnchorElement)) {
+        continue;
+      }
+      const url = new URL(link.href, window.location.href);
+      url.hash = anchor;
+      link.href = `${url.pathname}${url.search}${url.hash}`;
+    }
+  }
+
+  function updateNavigationState() {
+    const total = targets.length;
+    if (positionOutput instanceof HTMLOutputElement) {
+      positionOutput.textContent =
+        total === 0
+          ? "0 / 0"
+          : currentIndex < 0
+            ? `未選択 / ${total}`
+            : `${currentIndex + 1} / ${total}`;
+    }
+    if (firstButton instanceof HTMLButtonElement) {
+      firstButton.disabled = total === 0 || currentIndex === 0;
+    }
+    if (previousButton instanceof HTMLButtonElement) {
+      previousButton.disabled = currentIndex <= 0;
+    }
+    if (nextButton instanceof HTMLButtonElement) {
+      nextButton.disabled = total === 0 || currentIndex === total - 1;
+    }
+  }
+
+  function showSelectedLabel(target) {
+    document.querySelectorAll(".diff-navigation-selected-label").forEach((label) => {
+      label.remove();
+    });
+    const label = document.createElement("span");
+    label.className = "diff-navigation-selected-label";
+    label.textContent = "選択中";
+    const host =
+      target instanceof HTMLTableRowElement
+        ? target.querySelector(".content-table-cell")
+        : target.querySelector(".diff-header");
+    if (host instanceof HTMLElement) {
+      host.prepend(label);
+    }
+  }
+
+  function selectTarget(index, options = {}) {
+    if (index < 0 || index >= targets.length) {
+      return;
+    }
+    const target = targets[index];
+    for (const candidate of targets) {
+      candidate.classList.remove("diff-navigation-current");
+      candidate.removeAttribute("aria-current");
+    }
+    for (const [markerIndex, marker] of markerButtons.entries()) {
+      if (markerIndex === index) {
+        marker.setAttribute("aria-current", "location");
+      } else {
+        marker.removeAttribute("aria-current");
+      }
+    }
+    currentIndex = index;
+    target.classList.add("diff-navigation-current");
+    target.setAttribute("aria-current", "location");
+    showSelectedLabel(target);
+    updateNavigationState();
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    target.scrollIntoView({
+      behavior: reducedMotion ? "auto" : "smooth",
+      block: "center",
+    });
+    target.focus({ preventScroll: true });
+
+    if (options.updateFragment !== false) {
+      const url = `${window.location.pathname}${window.location.search}#${target.id}`;
+      window.history.replaceState(null, "", url);
+    }
+    updateFragmentLinks(target.id);
+    if (liveRegion instanceof HTMLElement) {
+      liveRegion.textContent = `${index + 1} / ${targets.length}、${statusLabel(target)}差分、${contextLabel(target)}、コメント${commentCount(target)}件を選択`;
+    }
+  }
+
+  if (rail instanceof HTMLOListElement) {
+    const fragment = document.createDocumentFragment();
+    for (const [index, target] of targets.entries()) {
+      const item = document.createElement("li");
+      item.className = "diff-navigation-marker-item";
+      const button = document.createElement("button");
+      const position = index + 1;
+      const label = statusLabel(target);
+      const count = commentCount(target);
+      button.type = "button";
+      button.className = `diff-navigation-marker diff-navigation-marker-${target.dataset.diffStatus || "changed"}`;
+      button.setAttribute(
+        "aria-label",
+        `${position} / ${targets.length}、${label}差分、${contextLabel(target)}、コメント${count}件へ移動`,
+      );
+
+      const symbol = document.createElement("span");
+      symbol.className = "diff-navigation-marker-symbol";
+      symbol.setAttribute("aria-hidden", "true");
+      const text = document.createElement("span");
+      text.className = "diff-navigation-marker-text";
+      text.textContent = `${position} ${label}（${count}）`;
+      const context = document.createElement("span");
+      context.className = "diff-navigation-marker-context";
+      context.textContent = contextLabel(target);
+      button.append(symbol, text, context);
+      button.addEventListener("click", () => selectTarget(index));
+      markerButtons.push(button);
+      item.append(button);
+      fragment.append(item);
+    }
+    rail.replaceChildren(fragment);
+  }
+
+  if (firstButton instanceof HTMLButtonElement) {
+    firstButton.addEventListener("click", () => selectTarget(0));
+  }
+  if (previousButton instanceof HTMLButtonElement) {
+    previousButton.addEventListener("click", () => selectTarget(currentIndex - 1));
+  }
+  if (nextButton instanceof HTMLButtonElement) {
+    nextButton.addEventListener("click", () =>
+      selectTarget(currentIndex < 0 ? 0 : currentIndex + 1),
+    );
+  }
+
+  for (const form of document.querySelectorAll(
+    ".comment-form, [data-comment-context-form]",
+  )) {
+    form.addEventListener("submit", () => {
+      if (!(form instanceof HTMLFormElement)) {
+        return;
+      }
+      const diffIdInput = form.querySelector('input[name="diff_block_id"]');
+      const returnInput = form.querySelector("[data-diff-return-fragment]");
+      if (
+        diffIdInput instanceof HTMLInputElement &&
+        returnInput instanceof HTMLInputElement
+      ) {
+        returnInput.value = targetByDiffId.get(diffIdInput.value)?.id || "";
+      }
+    });
+  }
+
+  updateNavigationState();
+  const initialFragment = window.location.hash.slice(1);
+  const initialIndex = targets.findIndex((target) => target.id === initialFragment);
+  if (initialIndex >= 0) {
+    selectTarget(initialIndex, { updateFragment: false });
+  }
+}
+
+const originalCompare = document.querySelector("[data-original-compare]");
+
+// sandbox内の元HTMLへ親画面から安全な表示状態、差分選択、コメントを接続する。
+if (originalCompare instanceof HTMLElement) {
+  const toggle = originalCompare.querySelector("[data-original-highlight-toggle]");
+  const stateLabel = originalCompare.querySelector("[data-original-highlight-state]");
+  const reviewInfoToggle = originalCompare.querySelector(
+    "[data-original-review-info-toggle]",
+  );
+  const reviewInfoState = originalCompare.querySelector(
+    "[data-original-review-info-state]",
+  );
+  const reviewInfoPanel = originalCompare.querySelector(
+    "[data-original-review-info]",
+  );
+  const reviewInfoInput = originalCompare.querySelector(
+    "[data-original-review-info-input]",
+  );
+  const reviewInfoLinks = Array.from(
+    document.querySelectorAll("[data-original-review-info-link]"),
+  );
+  const frames = Array.from(
+    originalCompare.querySelectorAll("[data-original-diff-frame]"),
+  );
+  const reasonPanel = originalCompare.querySelector("[data-original-reason-panel]");
+  const reasonEmpty = originalCompare.querySelector("[data-original-reason-empty]");
+  const reasonContent = originalCompare.querySelector("[data-original-reason-content]");
+  const reasonCurrent = originalCompare.querySelector("[data-original-reason-current]");
+  const reasonStatus = originalCompare.querySelector("[data-original-reason-status]");
+  const reasonList = originalCompare.querySelector("[data-original-reason-list]");
+  const reasonTechnical = originalCompare.querySelector(
+    "[data-original-reason-technical]",
+  );
+  const reasonTechnicalList = originalCompare.querySelector(
+    "[data-original-reason-technical-list]",
+  );
+  const reasonDetailLinks = Array.from(
+    document.querySelectorAll(
+      "[data-original-detail-link], [data-original-reason-detail-link]",
+    ),
+  );
+  const locationHost = originalCompare.querySelector("[data-original-location]");
+  // 位置の全文は理由パネルと独立したモーダルへも同期する。
+  const locationDetailHost = originalCompare.querySelector(
+    "[data-original-location-detail]",
+  );
+  const locationDialog = originalCompare.querySelector(
+    "[data-original-location-dialog]",
+  );
+  const locationOpen = originalCompare.querySelector("[data-original-location-open]");
+  const locationClose = originalCompare.querySelector("[data-original-location-close]");
+  const navigationFirst = originalCompare.querySelector(
+    '[data-original-navigation-action="first"]',
+  );
+  const navigationPrevious = originalCompare.querySelector(
+    '[data-original-navigation-action="previous"]',
+  );
+  const navigationNext = originalCompare.querySelector(
+    '[data-original-navigation-action="next"]',
+  );
+  const navigationPosition = originalCompare.querySelector(
+    "[data-original-navigation-position]",
+  );
+  const navigationId = originalCompare.querySelector("[data-original-navigation-id]");
+  const navigationLocation = originalCompare.querySelector(
+    "[data-original-navigation-location]",
+  );
+  const navigationLive = originalCompare.querySelector(
+    "[data-original-navigation-live]",
+  );
+  const commentList = originalCompare.querySelector("[data-original-comment-list]");
+  const commentCount = originalCompare.querySelector("[data-original-comment-count]");
+  const commentForm = originalCompare.querySelector("[data-original-comment-form]");
+  const commentDiffId = originalCompare.querySelector(
+    "[data-original-comment-diff-id]",
+  );
+  const commentReturnFragment = originalCompare.querySelector(
+    "[data-original-comment-return-fragment]",
+  );
+  const targetTemplates = Array.from(
+    originalCompare.querySelectorAll("[data-original-comment-template]"),
+  );
+  const locationTemplatesByIndex = new Map(
+    Array.from(
+      originalCompare.querySelectorAll("[data-original-location-template]"),
+    )
+      .filter((template) => template instanceof HTMLTemplateElement)
+      .map((template) => [
+        Number.parseInt(template.dataset.originalTargetIndex || "", 10),
+        template,
+      ]),
+  );
+  const targets = targetTemplates
+    .filter((template) => template instanceof HTMLTemplateElement)
+    .map((template) => ({
+      index: Number.parseInt(template.dataset.originalTargetIndex || "", 10),
+      blockId: template.dataset.originalDiffId || "",
+      status: template.dataset.originalDiffStatus || "changed",
+      commentCount: Number.parseInt(template.dataset.originalCommentCount || "0", 10),
+      locationTemplate: locationTemplatesByIndex.get(
+        Number.parseInt(template.dataset.originalTargetIndex || "", 10),
+      ),
+      template,
+    }))
+    .filter(
+      (target) =>
+        Number.isInteger(target.index) && target.index > 0 && target.blockId !== "",
+    )
+    .sort((left, right) => left.index - right.index);
+  const targetsByIndex = new Map(targets.map((target) => [target.index, target]));
+  const frameElements = new Map();
+  // 元DOMを包み直さず、範囲表示だけをiframeごとに管理する。
+  const frameRegions = new Map();
+  const statusLabels = { added: "追加", deleted: "削除", changed: "変更" };
+  let pageDetailUrl = originalCompare.dataset.pageDetailUrl || "";
+  let highlightsVisible = true;
+  // 静的ZIPもURLから表示状態を復元し、再読込で描画領域を狭めない。
+  const reviewInfoQuery = new URL(window.location.href).searchParams.get("review_info");
+  let reviewInfoVisible =
+    (reviewInfoQuery ?? originalCompare.dataset.reviewInfo) !== "hidden";
+  let selectedTargetIndex = null;
+
+  function isFrameElement(value) {
+    return (
+      value !== null &&
+      typeof value === "object" &&
+      value.nodeType === 1 &&
+      typeof value.getAttribute === "function"
+    );
+  }
+
+  function highlightedElements(frame) {
+    if (!(frame instanceof HTMLIFrameElement)) {
+      return [];
+    }
+    try {
+      return Array.from(
+        frame.contentDocument?.querySelectorAll(
+          "[data-adr-diff-status][data-adr-diff-target]",
+        ) || [],
+      );
+    } catch {
+      return [];
+    }
+  }
+
+  function targetIndexForElement(element) {
+    if (!isFrameElement(element)) {
+      return null;
+    }
+    const targetIndex = Number.parseInt(element.dataset.adrDiffTarget || "", 10);
+    return targetsByIndex.has(targetIndex) ? targetIndex : null;
+  }
+
+  function targetElements(targetIndex) {
+    const matches = [];
+    for (const [frame, elements] of frameElements.entries()) {
+      for (const element of elements) {
+        if (targetIndexForElement(element) === targetIndex) {
+          matches.push({ element, frame });
+        }
+      }
+    }
+    return matches;
+  }
+
+  /**
+   * 子リストを含めず、差分要素自身が所有する表示矩形を返す。
+   * @param {Element} element 元画面の実在差分要素。
+   * @returns {object} 画面内の上下左右と大きさ。
+   */
+  function originalRegionBounds(element) {
+    const rect = element.getBoundingClientRect();
+    let bottom = rect.bottom;
+    // 親liの本文差分へ、独立した子項目の本文を巻き込まない。
+    if (element.tagName === "LI") {
+      for (const child of element.querySelectorAll("ul, ol")) {
+        if (child.closest("li") === element) {
+          bottom = Math.min(bottom, child.getBoundingClientRect().top);
+        }
+      }
+    }
+    return {
+      left: rect.left,
+      right: rect.right,
+      top: rect.top,
+      bottom,
+      width: rect.width,
+      height: Math.max(0, bottom - rect.top),
+    };
+  }
+
+  /**
+   * 変更なし本文・非テキスト・構造境界を挟まず隣接するか確認する。
+   * @param {Element} previous 範囲内の末尾要素。
+   * @param {Element} current 次の差分要素。
+   * @returns {boolean} 同じ範囲へまとめられる場合はtrue。
+   */
+  function originalRegionIsAdjacent(previous, current) {
+    if (
+      previous.contains(current) || current.contains(previous) ||
+      previous.closest("table, ul, ol, dl") !== current.closest("table, ul, ol, dl")
+    ) {
+      return false;
+    }
+    const range = current.ownerDocument.createRange();
+    range.setStartAfter(previous);
+    range.setEndBefore(current);
+    const between = range.cloneContents();
+    return (
+      !between.textContent.trim() &&
+      !between.querySelector("img, svg, hr, input, video, audio, iframe, object, embed, table, ul, ol")
+    );
+  }
+
+  /**
+   * 状態と表示番号を持つ、非操作の範囲レイヤーを初期化する。
+   * @param {HTMLIFrameElement} frame 元画面のiframe。
+   */
+  function buildOriginalRegions(frame) {
+    const doc = frame.contentDocument;
+    if (!doc?.body) {
+      return;
+    }
+    const previousState = frameRegions.get(frame);
+    if (previousState?.layer.ownerDocument === doc) return;
+    // 初期about:blankや元リンク遷移の後には新文書のレイヤーへ置き換える。
+    previousState?.observer.disconnect();
+    const layer = doc.createElement("div");
+    layer.className = "adr-original-region-layer";
+    layer.setAttribute("aria-hidden", "true");
+    doc.body.append(layer);
+    const observer = new ResizeObserver(() => schedule());
+    const state = { layer, observer, pending: false };
+    frameRegions.set(frame, state);
+    const schedule = () => {
+      if (state.pending) return;
+      state.pending = true;
+      window.requestAnimationFrame(() => {
+        state.pending = false;
+        updateOriginalRegions(frame);
+      });
+    };
+    // ZIPにも抽出される同じ関数内で、位置変化の通知を集約する。
+    doc.addEventListener("scroll", schedule, true);
+    doc.addEventListener("load", schedule, true);
+    frame.contentWindow.addEventListener("resize", schedule);
+    observer.observe(doc.body);
+    observer.observe(doc.documentElement);
+    doc.fonts?.ready.then(schedule);
+    updateOriginalRegions(frame);
+  }
+
+  /**
+   * 上端ラベルを置ける本文外の余白があるか確認する。
+   * @param {Element} first 範囲の先頭要素。
+   * @param {object} bounds 範囲の表示矩形。
+   * @returns {boolean} 直前の本文を覆わずラベルを置けるか。
+   */
+  function originalRegionLabelFits(first, bounds) {
+    if (bounds.top < 18 || bounds.right - bounds.left < 170) return false;
+    const doc = first.ownerDocument;
+    const walker = doc.createTreeWalker(doc.body, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
+    walker.currentNode = first;
+    let node = walker.previousNode();
+    while (node) {
+      if (isFrameElement(node) && !node.contains(first) &&
+          node.matches("img, svg, hr, input, video, audio, iframe, object, embed")) {
+        const rect = node.getBoundingClientRect();
+        if (rect.height > 0) return rect.bottom <= bounds.top - 18;
+      } else if (node.nodeType === Node.TEXT_NODE && node.textContent.trim() &&
+          !node.parentElement?.closest(".adr-original-diff-description, .adr-original-region-layer, script, style")) {
+        const range = doc.createRange();
+        range.selectNodeContents(node);
+        const rect = range.getBoundingClientRect();
+        if (rect.height > 0) return rect.bottom <= bounds.top - 18;
+      }
+      node = walker.previousNode();
+    }
+    return true;
+  }
+
+  /**
+   * 現在の矩形へ帯と背景を配置し、表示範囲ごとに選択を示す。
+   * @param {HTMLIFrameElement} frame 再配置する元画面のiframe。
+   */
+  function updateOriginalRegions(frame) {
+    const state = frameRegions.get(frame);
+    if (!state || !frame.contentDocument || !state.layer.isConnected) return;
+    state.layer.hidden = !highlightsVisible;
+    if (!highlightsVisible) return;
+    const groups = [];
+    for (const element of frameElements.get(frame) || []) {
+      if (element.dataset.adrDiffGap === "true") continue;
+      const rect = originalRegionBounds(element);
+      if (rect.width <= 0 || rect.height <= 0) continue;
+      const index = targetIndexForElement(element);
+      const status = element.dataset.adrDiffStatus;
+      const last = groups[groups.length - 1];
+      if (
+        last && last.index === index && last.status === status &&
+        rect.top >= last.bottom - 1 &&
+        Math.min(last.right, rect.right) > Math.max(last.left, rect.left) &&
+        originalRegionIsAdjacent(last.elements[last.elements.length - 1], element)
+      ) {
+        last.elements.push(element);
+        last.left = Math.min(last.left, rect.left);
+        last.right = Math.max(last.right, rect.right);
+        last.bottom = rect.bottom;
+      } else {
+        groups.push({ ...rect, index, status, elements: [element] });
+      }
+    }
+    // 表示レイヤーだけを更新し、本文・フォーカス・元の属性は維持する。
+    while (state.layer.children.length > groups.length) state.layer.lastChild.remove();
+    groups.forEach((group, ordinal) => {
+      let region = state.layer.children[ordinal];
+      if (!region) {
+        region = frame.contentDocument.createElement("div");
+        region.className = "adr-original-region";
+        const label = frame.contentDocument.createElement("span");
+        label.className = "adr-original-region-label";
+        const selected = frame.contentDocument.createElement("span");
+        selected.className = "adr-original-region-selected-label";
+        selected.textContent = "選択中";
+        region.append(label, selected);
+        state.layer.append(region);
+      }
+      region.dataset.adrRegionStatus = group.status;
+      region.dataset.adrRegionTarget = String(group.index);
+      region.dataset.adrRegionCount = String(group.elements.length);
+      region.dataset.adrRegionSelected = String(group.index === selectedTargetIndex);
+      region.style.left = `${group.left - 6}px`;
+      region.style.top = `${group.top}px`;
+      region.style.width = `${group.right - group.left + 6}px`;
+      region.style.height = `${group.bottom - group.top}px`;
+      region.children[0].textContent = `差分 ${group.index}・${statusLabels[group.status] || "変更"}`;
+      const fits = originalRegionLabelFits(group.elements[0], group);
+      region.children[0].hidden = !fits;
+      region.children[1].hidden = !fits || group.index !== selectedTargetIndex;
+    });
+  }
+
+  /**
+   * 対象要素の先頭がiframe内の上端余白へ来るよう、元画面文書だけを移動する。
+   *
+   * @param {Element} element 移動先となる元画面内の要素。
+   * @param {boolean} reducedMotion 動きを抑制する利用者設定が有効か。
+   */
+  function scrollFrameElementIntoView(element, reducedMotion) {
+    if (!isFrameElement(element)) {
+      return;
+    }
+    const frameWindow = element.ownerDocument.defaultView;
+    if (frameWindow === null) {
+      return;
+    }
+    const bounds = element.getBoundingClientRect();
+    const computedMargin = Number.parseFloat(
+      frameWindow.getComputedStyle(element).scrollMarginTop,
+    );
+    // 中央配置をやめ、注釈CSSのscroll-marginを残してブロック先頭を表示する。
+    const topMargin = Number.isFinite(computedMargin)
+      ? Math.max(0, computedMargin)
+      : 0;
+    frameWindow.scrollTo({
+      behavior: reducedMotion ? "auto" : "smooth",
+      left: frameWindow.scrollX,
+      top: Math.max(0, frameWindow.scrollY + bounds.top - topMargin),
+    });
+  }
+
+  function preferredTargetElement(targetIndex) {
+    const matches = targetElements(targetIndex);
+    // 位置ガイドも両iframeの移動対象にするが、フォーカスと理由は実在本文を優先する。
+    return (
+      matches.find(
+        ({ element, frame }) =>
+          frame.dataset.originalDiffFrame === "new" &&
+          element.dataset.adrDiffGap !== "true",
+      ) ||
+      matches.find(({ element }) => element.dataset.adrDiffGap !== "true") ||
+      matches.find(({ frame }) => frame.dataset.originalDiffFrame === "new") ||
+      matches[0] ||
+      null
+    );
+  }
+
+  function syncSelectedElement(element, selected) {
+    if (!isFrameElement(element)) {
+      return;
+    }
+    if (!element.hasAttribute("data-adr-original-current-bound")) {
+      const hadOriginalCurrent = element.hasAttribute("aria-current");
+      element.dataset.adrOriginalCurrentBound = "true";
+      element.dataset.adrOriginalHadAriaCurrent = hadOriginalCurrent ? "true" : "false";
+      element.dataset.adrOriginalAriaCurrent = element.getAttribute("aria-current") || "";
+    }
+    if (selected && highlightsVisible) {
+      element.dataset.adrDiffSelected = "true";
+      element.setAttribute("aria-current", "location");
+      return;
+    }
+    delete element.dataset.adrDiffSelected;
+    if (element.dataset.adrOriginalHadAriaCurrent === "true") {
+      element.setAttribute("aria-current", element.dataset.adrOriginalAriaCurrent || "");
+    } else {
+      element.removeAttribute("aria-current");
+    }
+  }
+
+  function syncSelectedElements() {
+    for (const elements of frameElements.values()) {
+      for (const element of elements) {
+        syncSelectedElement(
+          element,
+          selectedTargetIndex !== null &&
+            targetIndexForElement(element) === selectedTargetIndex,
+        );
+      }
+    }
+    for (const frame of frameRegions.keys()) updateOriginalRegions(frame);
+  }
+
+  function syncHighlightedElement(element) {
+    if (!isFrameElement(element)) {
+      return;
+    }
+    const descriptionId = element.dataset.adrDiffDescriptionId || "";
+    const originalTabindex = element.dataset.adrOriginalTabindex || "";
+    const originalDescribedby = element.dataset.adrOriginalDescribedby || "";
+    if (highlightsVisible) {
+      element.setAttribute("tabindex", originalTabindex || "0");
+      element.setAttribute(
+        "aria-describedby",
+        [originalDescribedby, descriptionId].filter(Boolean).join(" "),
+      );
+    } else {
+      if (originalTabindex) {
+        element.setAttribute("tabindex", originalTabindex);
+      } else {
+        element.removeAttribute("tabindex");
+      }
+      if (originalDescribedby) {
+        element.setAttribute("aria-describedby", originalDescribedby);
+      } else {
+        element.removeAttribute("aria-describedby");
+      }
+    }
+    const description = descriptionId
+      ? element.ownerDocument.getElementById(descriptionId)
+      : null;
+    if (isFrameElement(description)) {
+      description.setAttribute("aria-hidden", highlightsVisible ? "false" : "true");
+    }
+  }
+
+  function syncFineGrainedLabels(frame) {
+    if (!(frame instanceof HTMLIFrameElement)) {
+      return;
+    }
+    const elements = Array.from(
+      frame.contentDocument?.querySelectorAll(
+        "[data-adr-original-highlight-label]",
+      ) || [],
+    );
+    for (const element of elements) {
+      if (!isFrameElement(element)) {
+        continue;
+      }
+      const label = element.dataset.adrOriginalHighlightLabel || "";
+      const hasOriginalLabel = element.hasAttribute(
+        "data-adr-original-aria-label",
+      );
+      const originalLabel = element.dataset.adrOriginalAriaLabel || "";
+      if (highlightsVisible && label) {
+        element.setAttribute("aria-label", label);
+      } else if (hasOriginalLabel && originalLabel) {
+        element.setAttribute("aria-label", originalLabel);
+      } else {
+        element.removeAttribute("aria-label");
+      }
+    }
+  }
+
+  function syncFrame(frame) {
+    if (!(frame instanceof HTMLIFrameElement)) {
+      return;
+    }
+    try {
+      const root = frame.contentDocument?.documentElement;
+      if (isFrameElement(root)) {
+        root.dataset.adrDiffHighlights = highlightsVisible ? "on" : "off";
+      }
+      const elements = highlightedElements(frame);
+      frameElements.set(frame, elements);
+      for (const element of elements) {
+        syncHighlightedElement(element);
+      }
+      syncFineGrainedLabels(frame);
+      buildOriginalRegions(frame);
+      syncSelectedElements();
+    } catch {
+      // 同一originでない表示へ遷移したiframeは操作せず、ヘッダー導線を残す。
+    }
+  }
+
+  function parsedReasons(element) {
+    if (!isFrameElement(element)) {
+      return [];
+    }
+    try {
+      const values = JSON.parse(element.dataset.adrDiffReasons || "[]");
+      if (!Array.isArray(values)) {
+        return [];
+      }
+      return values.filter(
+        (value) =>
+          value !== null &&
+          typeof value === "object" &&
+          typeof value.label === "string" &&
+          typeof value.technical === "boolean",
+      );
+    } catch {
+      return [];
+    }
+  }
+
+  function appendReasonItem(list, reason) {
+    if (!(list instanceof HTMLElement)) {
+      return;
+    }
+    const item = document.createElement("li");
+    const label = document.createElement("strong");
+    label.textContent = reason.label;
+    item.append(label);
+    if (typeof reason.old === "string" || typeof reason.new === "string") {
+      const values = document.createElement("div");
+      values.className = "original-reason-values";
+      const oldValue = document.createElement("span");
+      oldValue.textContent = `変更前: ${typeof reason.old === "string" ? reason.old : "（なし）"}`;
+      const newValue = document.createElement("span");
+      newValue.textContent = `変更後: ${typeof reason.new === "string" ? reason.new : "（なし）"}`;
+      values.append(oldValue, newValue);
+      item.append(values);
+    }
+    list.append(item);
+  }
+
+  function showReasonEmpty(message) {
+    if (reasonEmpty instanceof HTMLElement) {
+      reasonEmpty.textContent = message;
+      reasonEmpty.hidden = false;
+    }
+    if (reasonContent instanceof HTMLElement) {
+      reasonContent.hidden = true;
+    }
+    if (reasonStatus instanceof HTMLElement) {
+      reasonStatus.hidden = true;
+      reasonStatus.className = "status";
+    }
+    if (reasonPanel instanceof HTMLElement) {
+      delete reasonPanel.dataset.originalReasonActive;
+    }
+  }
+
+  function updateDetailLink(targetIndex) {
+    // レビュー領域OFFでも、ヘッダーから同じ選択位置へ往復する。
+    for (const link of reasonDetailLinks) {
+      if (link instanceof HTMLAnchorElement) {
+        link.href =
+          pageDetailUrl && Number.isInteger(targetIndex) && targetIndex > 0
+            ? `${pageDetailUrl}#diff-target-${targetIndex}`
+            : pageDetailUrl;
+      }
+    }
+  }
+
+  function withReviewInfoState(value) {
+    if (!value) {
+      return value;
+    }
+    const url = new URL(value, window.location.href);
+    if (reviewInfoVisible) {
+      url.searchParams.delete("review_info");
+    } else {
+      url.searchParams.set("review_info", "hidden");
+    }
+    return `${url.pathname}${url.search}${url.hash}`;
+  }
+
+  function updateReviewInfoVisibility() {
+    if (reviewInfoToggle instanceof HTMLButtonElement) {
+      reviewInfoToggle.setAttribute(
+        "aria-pressed",
+        reviewInfoVisible ? "true" : "false",
+      );
+    }
+    if (reviewInfoState instanceof HTMLElement) {
+      reviewInfoState.textContent = reviewInfoVisible ? "ON" : "OFF";
+    }
+    if (reviewInfoPanel instanceof HTMLElement) {
+      reviewInfoPanel.hidden = !reviewInfoVisible;
+    }
+    if (reviewInfoInput instanceof HTMLInputElement) {
+      reviewInfoInput.value = reviewInfoVisible ? "visible" : "hidden";
+    }
+
+    pageDetailUrl = withReviewInfoState(pageDetailUrl);
+    for (const link of reviewInfoLinks) {
+      if (link instanceof HTMLAnchorElement) {
+        link.href = withReviewInfoState(link.href);
+      }
+    }
+    updateDetailLink(selectedTargetIndex);
+    window.history.replaceState({}, "", withReviewInfoState(window.location.href));
+  }
+
+  function showReasonFallback(target) {
+    if (target === undefined || target === null) {
+      showReasonEmpty("表示対象の差分はない。");
+      return;
+    }
+    if (!highlightsVisible) {
+      showReasonEmpty("差分ハイライトがOFFのため、変更理由も非表示である。");
+      return;
+    }
+    const statusLabel = statusLabels[target.status] || "変更";
+    if (reasonEmpty instanceof HTMLElement) {
+      reasonEmpty.hidden = true;
+    }
+    if (reasonContent instanceof HTMLElement) {
+      reasonContent.hidden = false;
+    }
+    if (reasonCurrent instanceof HTMLElement) {
+      reasonCurrent.textContent = `${statusLabel}差分を選択中`;
+    }
+    if (reasonStatus instanceof HTMLElement) {
+      reasonStatus.hidden = false;
+      reasonStatus.className = `status status-${target.status}`;
+      reasonStatus.textContent = statusLabel;
+    }
+    if (reasonList instanceof HTMLElement) {
+      reasonList.replaceChildren();
+      appendReasonItem(reasonList, {
+        label: "元画面を読み込み中、または対象DOMへ対応できないため差分詳細を利用する",
+      });
+    }
+    if (reasonTechnicalList instanceof HTMLElement) {
+      reasonTechnicalList.replaceChildren();
+    }
+    if (reasonTechnical instanceof HTMLDetailsElement) {
+      reasonTechnical.hidden = true;
+      reasonTechnical.open = false;
+    }
+    updateDetailLink(target.index);
+    if (reasonPanel instanceof HTMLElement) {
+      reasonPanel.dataset.originalReasonActive = "true";
+    }
+  }
+
+  function updateOriginalComments(target) {
+    if (commentList instanceof HTMLElement) {
+      if (target?.template instanceof HTMLTemplateElement) {
+        commentList.replaceChildren(target.template.content.cloneNode(true));
+      } else {
+        const empty = document.createElement("p");
+        empty.className = "original-comment-empty";
+        empty.textContent = "表示対象の差分はない。";
+        commentList.replaceChildren(empty);
+      }
+    }
+    if (commentCount instanceof HTMLElement) {
+      commentCount.textContent = String(target?.commentCount || 0);
+    }
+    if (commentDiffId instanceof HTMLInputElement) {
+      commentDiffId.value = target?.blockId || "";
+    }
+    if (commentReturnFragment instanceof HTMLInputElement) {
+      commentReturnFragment.value = target ? `diff-target-${target.index}` : "";
+    }
+    if (commentForm instanceof HTMLFormElement) {
+      const disabled = target === undefined || target === null;
+      const textarea = commentForm.querySelector("textarea");
+      const submit = commentForm.querySelector('button[type="submit"]');
+      if (textarea instanceof HTMLTextAreaElement) {
+        textarea.disabled = disabled;
+      }
+      if (submit instanceof HTMLButtonElement) {
+        submit.disabled = disabled;
+      }
+    }
+  }
+
+  /**
+   * 選択差分の位置情報を理由パネルと詳細ダイアログへ同期する。
+   * @param {object|null} target 選択差分とサーバー生成済み位置テンプレート。
+   */
+  function updateOriginalLocation(target) {
+    // サーバー生成済みの同じ位置情報を再利用し、全文を切り捨てない。
+    for (const host of [locationHost, locationDetailHost]) {
+      if (!(host instanceof HTMLElement)) {
+        continue;
+      }
+      if (target?.locationTemplate instanceof HTMLTemplateElement) {
+        const content = target.locationTemplate.content.cloneNode(true);
+        if (host === locationDetailHost) {
+          // ダイアログの差分IDは固定要素を選択更新処理で同期する。
+          content.querySelector(".diff-location-technical")?.remove();
+        }
+        host.replaceChildren(content);
+      } else {
+        host.replaceChildren();
+      }
+    }
+  }
+
+  function updateOriginalNavigation(target) {
+    const total = targets.length;
+    const position = target?.index || 0;
+    if (navigationFirst instanceof HTMLButtonElement) {
+      // 先頭選択中でも手動スクロール後に同じ差分へ戻れるようにする。
+      navigationFirst.disabled = total === 0;
+    }
+    if (navigationPrevious instanceof HTMLButtonElement) {
+      navigationPrevious.disabled = position <= 1;
+    }
+    if (navigationNext instanceof HTMLButtonElement) {
+      navigationNext.disabled = position === 0 || position >= total;
+    }
+    if (navigationPosition instanceof HTMLOutputElement) {
+      navigationPosition.textContent = `${position} / ${total}`;
+    }
+    if (navigationId instanceof HTMLElement) {
+      navigationId.textContent = target?.blockId || "なし";
+    }
+    if (navigationLocation instanceof HTMLElement) {
+      navigationLocation.textContent =
+        target?.locationTemplate?.dataset.originalLocationLabel || "なし";
+    }
+    if (locationOpen instanceof HTMLButtonElement) {
+      locationOpen.disabled = !target;
+      locationOpen.setAttribute(
+        "aria-label",
+        `選択位置の詳細: ${target?.locationTemplate?.dataset.originalLocationLabel || "なし"}`,
+      );
+    }
+    if (navigationLive instanceof HTMLElement) {
+      const statusLabel = target ? statusLabels[target.status] || "変更" : "";
+      navigationLive.textContent = target
+        ? `差分 ${position} / ${total}、${statusLabel}、${target.locationTemplate?.dataset.originalLocationLabel || "位置情報なし"}を選択中`
+        : "表示対象の差分はない。";
+    }
+  }
+
+  function updateOriginalFragment(targetIndex) {
+    const nextUrl = new URL(window.location.href);
+    nextUrl.hash = `diff-target-${targetIndex}`;
+    window.history.replaceState(null, "", nextUrl);
+  }
+
+  function selectOriginalTarget(
+    targetIndex,
+    { element = null, frame = null, focus = false, updateFragment = true } = {},
+  ) {
+    const target = targetsByIndex.get(targetIndex);
+    if (target === undefined) {
+      return;
+    }
+    selectedTargetIndex = targetIndex;
+    syncSelectedElements();
+    updateOriginalNavigation(target);
+    updateOriginalComments(target);
+    updateOriginalLocation(target);
+
+    const selectedPair =
+      isFrameElement(element) && frame instanceof HTMLIFrameElement
+        ? { element, frame }
+        : preferredTargetElement(targetIndex);
+    if (selectedPair !== null && highlightsVisible) {
+      showReasonsForElement(selectedPair.element, selectedPair.frame);
+    } else {
+      showReasonFallback(target);
+    }
+    if (updateFragment) {
+      updateOriginalFragment(targetIndex);
+    }
+    if (focus && highlightsVisible) {
+      const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
+      const scrolledFrames = new Set();
+      // 各iframeの代表要素を1件ずつ移動し、変更前後の表示位置を同期する。
+      for (const match of targetElements(targetIndex)) {
+        if (scrolledFrames.has(match.frame)) {
+          continue;
+        }
+        scrolledFrames.add(match.frame);
+        scrollFrameElementIntoView(match.element, reducedMotion);
+      }
+      if (selectedPair !== null) {
+        // フォーカスは1要素だけへ移し、両iframeのスクロール位置を維持する。
+        selectedPair.element.focus({ preventScroll: true });
+      }
+    }
+  }
+
+  function selectOriginalElement(
+    element,
+    frame,
+    { focus = false, updateFragment = true } = {},
+  ) {
+    const targetIndex = targetIndexForElement(element);
+    if (targetIndex === null) {
+      return false;
+    }
+    selectOriginalTarget(targetIndex, { element, frame, focus, updateFragment });
+    return true;
+  }
+
+  function showReasonsForElement(element, frame) {
+    if (!highlightsVisible || !isFrameElement(element)) {
+      return;
+    }
+    const reasons = parsedReasons(element);
+    const normalReasons = reasons.filter((reason) => !reason.technical);
+    const technicalReasons = reasons.filter((reason) => reason.technical);
+    const status = element.dataset.adrDiffStatus || "changed";
+    const side =
+      frame instanceof HTMLIFrameElement && frame.dataset.originalDiffFrame === "old"
+        ? "変更前"
+        : "変更後";
+    if (reasonEmpty instanceof HTMLElement) {
+      reasonEmpty.hidden = true;
+    }
+    if (reasonContent instanceof HTMLElement) {
+      reasonContent.hidden = false;
+    }
+    if (reasonCurrent instanceof HTMLElement) {
+      const targetKind = element.dataset.adrDiffGap === "true" ? "位置" : "差分";
+      reasonCurrent.textContent = `${side}の${statusLabels[status] || "変更"}${targetKind}`;
+    }
+    if (reasonStatus instanceof HTMLElement) {
+      reasonStatus.hidden = false;
+      reasonStatus.className = `status status-${status}`;
+      reasonStatus.textContent = statusLabels[status] || "変更";
+    }
+    if (reasonList instanceof HTMLElement) {
+      reasonList.replaceChildren();
+      const visibleReasons = normalReasons.length
+        ? normalReasons
+        : [{ label: `${statusLabels[status] || "変更"}された本文ブロック` }];
+      for (const reason of visibleReasons) {
+        appendReasonItem(reasonList, reason);
+      }
+    }
+    if (reasonTechnicalList instanceof HTMLElement) {
+      reasonTechnicalList.replaceChildren();
+      for (const reason of technicalReasons) {
+        appendReasonItem(reasonTechnicalList, reason);
+      }
+    }
+    if (reasonTechnical instanceof HTMLDetailsElement) {
+      reasonTechnical.hidden = technicalReasons.length === 0;
+      reasonTechnical.open = false;
+    }
+    const targetIndex = Number.parseInt(element.dataset.adrDiffTarget || "", 10);
+    updateDetailLink(targetIndex);
+    if (reasonPanel instanceof HTMLElement) {
+      reasonPanel.dataset.originalReasonActive = "true";
+    }
+  }
+
+  function bindFrame(frame) {
+    if (!(frame instanceof HTMLIFrameElement)) {
+      return;
+    }
+    const frameDocument = frame.contentDocument;
+    if (frameDocument === null || frameDocument.documentElement.dataset.adrParentBound) {
+      syncFrame(frame);
+      return;
+    }
+    frameDocument.documentElement.dataset.adrParentBound = "true";
+    frameDocument.addEventListener(
+      "pointerover",
+      (event) => {
+        if (!highlightsVisible) {
+          return;
+        }
+        const target = event.target;
+        const element = isFrameElement(target)
+          ? target.closest("[data-adr-diff-status][data-adr-diff-target]")
+          : null;
+        selectOriginalElement(element, frame, { updateFragment: false });
+      },
+      true,
+    );
+    frameDocument.addEventListener(
+      "focusin",
+      (event) => {
+        if (!highlightsVisible) {
+          return;
+        }
+        const target = event.target;
+        const element = isFrameElement(target)
+          ? target.closest("[data-adr-diff-status][data-adr-diff-target]")
+          : null;
+        selectOriginalElement(element, frame);
+      },
+      true,
+    );
+    frameDocument.addEventListener(
+      "click",
+      (event) => {
+        if (!highlightsVisible) {
+          return;
+        }
+        const target = event.target;
+        const element =
+          isFrameElement(target)
+            ? target.closest("[data-adr-diff-status][data-adr-diff-target]")
+            : null;
+        if (selectOriginalElement(element, frame)) {
+          event.preventDefault();
+          event.stopPropagation();
+        }
+      },
+      true,
+    );
+    frameDocument.addEventListener(
+      "keydown",
+      (event) => {
+        if (
+          !highlightsVisible ||
+          (event.key !== "Enter" && event.key !== " ")
+        ) {
+          return;
+        }
+        const target = event.target;
+        const element =
+          isFrameElement(target)
+            ? target.closest("[data-adr-diff-status][data-adr-diff-target]")
+            : null;
+        if (selectOriginalElement(element, frame)) {
+          event.preventDefault();
+          event.stopPropagation();
+        }
+      },
+      true,
+    );
+    syncFrame(frame);
+    if (selectedTargetIndex !== null) {
+      selectOriginalTarget(selectedTargetIndex, { updateFragment: false });
+    }
+  }
+
+  function updateOriginalHighlights() {
+    if (toggle instanceof HTMLButtonElement) {
+      toggle.setAttribute("aria-pressed", highlightsVisible ? "true" : "false");
+    }
+    if (stateLabel instanceof HTMLElement) {
+      stateLabel.textContent = highlightsVisible ? "ON" : "OFF";
+    }
+    for (const frame of frames) {
+      syncFrame(frame);
+    }
+    if (!highlightsVisible) {
+      showReasonEmpty("差分ハイライトがOFFのため、変更理由も非表示である。");
+      return;
+    }
+    if (selectedTargetIndex === null) {
+      showReasonEmpty("表示対象の差分はない。");
+      return;
+    }
+    const selectedPair = preferredTargetElement(selectedTargetIndex);
+    if (selectedPair !== null) {
+      showReasonsForElement(selectedPair.element, selectedPair.frame);
+    } else {
+      showReasonFallback(targetsByIndex.get(selectedTargetIndex));
+    }
+  }
+
+  for (const frame of frames) {
+    if (!(frame instanceof HTMLIFrameElement)) {
+      continue;
+    }
+    frame.addEventListener("load", () => bindFrame(frame));
+    if (frame.contentDocument?.readyState === "complete") {
+      bindFrame(frame);
+    }
+  }
+  if (toggle instanceof HTMLButtonElement) {
+    toggle.addEventListener("click", () => {
+      highlightsVisible = !highlightsVisible;
+      updateOriginalHighlights();
+    });
+  }
+  if (reviewInfoToggle instanceof HTMLButtonElement) {
+    reviewInfoToggle.addEventListener("click", () => {
+      reviewInfoVisible = !reviewInfoVisible;
+      updateReviewInfoVisibility();
+    });
+  }
+  // ネイティブのモーダルでTab/Escapeを扱い、閉じた後も操作位置を保つ。
+  if (
+    locationDialog instanceof HTMLDialogElement &&
+    locationOpen instanceof HTMLButtonElement &&
+    locationClose instanceof HTMLButtonElement
+  ) {
+    locationOpen.addEventListener("click", () => locationDialog.showModal());
+    locationClose.addEventListener("click", () => locationDialog.close());
+    locationDialog.addEventListener("close", () => {
+      locationOpen.focus({ preventScroll: true });
+    });
+  }
+
+  function moveOriginalTarget(offset) {
+    const currentPosition = targets.findIndex(
+      (target) => target.index === selectedTargetIndex,
+    );
+    if (currentPosition < 0) {
+      return;
+    }
+    const nextTarget = targets[currentPosition + offset];
+    if (nextTarget !== undefined) {
+      selectOriginalTarget(nextTarget.index, { focus: true });
+    }
+  }
+
+  if (navigationFirst instanceof HTMLButtonElement) {
+    navigationFirst.addEventListener("click", () => {
+      if (targets[0] !== undefined) {
+        selectOriginalTarget(targets[0].index, { focus: true });
+      }
+    });
+  }
+  if (navigationPrevious instanceof HTMLButtonElement) {
+    navigationPrevious.addEventListener("click", () => moveOriginalTarget(-1));
+  }
+  if (navigationNext instanceof HTMLButtonElement) {
+    navigationNext.addEventListener("click", () => moveOriginalTarget(1));
+  }
+  // 動的に複製したコメント操作フォームへ、送信時点の表示状態と選択差分を反映する。
+  originalCompare.addEventListener("submit", (event) => {
+    const form = event.target;
+    if (
+      !(form instanceof HTMLFormElement) ||
+      !form.matches("[data-comment-context-form]")
+    ) {
+      return;
+    }
+    const reviewInfoContext = form.querySelector('input[name="review_info"]');
+    if (reviewInfoContext instanceof HTMLInputElement) {
+      reviewInfoContext.value = reviewInfoVisible ? "visible" : "hidden";
+    }
+    const returnFragment = form.querySelector("[data-diff-return-fragment]");
+    if (
+      returnFragment instanceof HTMLInputElement &&
+      selectedTargetIndex !== null
+    ) {
+      returnFragment.value = `diff-target-${selectedTargetIndex}`;
+    }
+  });
+  if (commentForm instanceof HTMLFormElement) {
+    commentForm.addEventListener("submit", (event) => {
+      if (selectedTargetIndex === null) {
+        event.preventDefault();
+        return;
+      }
+      if (commentReturnFragment instanceof HTMLInputElement) {
+        commentReturnFragment.value = `diff-target-${selectedTargetIndex}`;
+      }
+    });
+  }
+
+  const initialFragment = window.location.hash.match(/^#diff-target-([1-9][0-9]*)$/);
+  const fragmentIndex = initialFragment
+    ? Number.parseInt(initialFragment[1], 10)
+    : null;
+  const initialTarget =
+    fragmentIndex !== null && targetsByIndex.has(fragmentIndex)
+      ? targetsByIndex.get(fragmentIndex)
+      : targets[0];
+  if (initialTarget !== undefined) {
+    selectOriginalTarget(initialTarget.index, {
+      updateFragment: fragmentIndex !== initialTarget.index,
+    });
+  } else {
+    updateOriginalNavigation(null);
+    updateOriginalComments(null);
+    showReasonEmpty("表示対象の差分はない。");
+  }
+  updateOriginalHighlights();
+  updateReviewInfoVisibility();
+}

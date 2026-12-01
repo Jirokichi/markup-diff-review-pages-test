@@ -1,0 +1,2230 @@
+= 機能テスト計画
+
+既存の機能テストとシナリオIDの対応を記録する。
+
+== ADR-SC-050: test_adr_sc_050_e2e_number_settings_and_review_zip
+
+ADR-SC-050: 全階層の番号無視、設定の配置・維持とZIPの操作を確認する。
+
+実装: link:../../tests/e2e/test_heading_number_ui.py[tests/e2e/test_heading_number_ui.py] `test_adr_sc_050_e2e_number_settings_and_review_zip`
+
+== ADR-SC-047: test_adr_sc_047_e2e_reviews_markdown_and_exported_zip
+
+ADR-SC-047: Markdownのコメント・元画面・ZIPのJS操作を実ブラウザで確認する。
+
+実装: link:../../tests/e2e/test_markdown_review.py[tests/e2e/test_markdown_review.py] `test_adr_sc_047_e2e_reviews_markdown_and_exported_zip`
+
+== ADR-SC-045: test_adr_sc_045_keeps_original_toolbar_stable_online_and_in_zip
+
+ADR-SC-045: 長い選択位置と桁数変更でも操作群と描画領域を固定する。
+
+実装: link:../../tests/e2e/test_original_regions.py[tests/e2e/test_original_regions.py] `test_adr_sc_045_keeps_original_toolbar_stable_online_and_in_zip`
+
+== ADR-SC-032: test_adr_sc_032_revisits_single_original_difference_online_and_in_zip
+
+ADR-SC-032: 差分1件の先頭移動・再移動と0件の無効状態を両経路で確認する。
+
+実装: link:../../tests/e2e/test_original_regions.py[tests/e2e/test_original_regions.py] `test_adr_sc_032_revisits_single_original_difference_online_and_in_zip`
+
+== ADR-SC-049: test_adr_sc_049_groups_original_regions_online_and_in_downloaded_zip
+
+ADR-SC-049: 連続差分の範囲、操作、ZIPのJS実行後表示を確認する。
+
+実装: link:../../tests/e2e/test_original_regions.py[tests/e2e/test_original_regions.py] `test_adr_sc_049_groups_original_regions_online_and_in_downloaded_zip`
+
+== ADR-SC-049: test_adr_sc_049_splits_unrelated_content_and_structural_boundaries
+
+ADR-SC-049: 中間本文・構造境界を巻き込まず、位置変化へ追従する。
+
+実装: link:../../tests/e2e/test_original_regions.py[tests/e2e/test_original_regions.py] `test_adr_sc_049_splits_unrelated_content_and_structural_boundaries`
+
+== ADR-SC-049: test_adr_sc_049_preserves_nested_lists_and_separate_tables
+
+ADR-SC-049: 親項目の範囲から子項目を外し、別表の範囲を分ける。
+
+実装: link:../../tests/e2e/test_original_regions.py[tests/e2e/test_original_regions.py] `test_adr_sc_049_preserves_nested_lists_and_separate_tables`
+
+== ADR-SC-048: test_adr_sc_048_e2e_opens_local_licenses
+
+ADR-SC-048: 入口、Timsortを含む通知本文と外部通信なしを確認する。
+
+実装: link:../../tests/e2e/test_oss_license_ui.py[tests/e2e/test_oss_license_ui.py] `test_adr_sc_048_e2e_opens_local_licenses`
+
+== ADR-SC-048: test_adr_sc_048_e2e_returns_to_existing_result
+
+ADR-SC-048: 元HTMLが変更されてもOSS画面から同じ比較結果へ戻る。
+
+実装: link:../../tests/e2e/test_oss_license_ui.py[tests/e2e/test_oss_license_ui.py] `test_adr_sc_048_e2e_returns_to_existing_result`
+
+== ADR-SC-051: test_adr_sc_051_e2e_settings_navigation_and_persistence
+
+ADR-SC-051: 比較前の入力・形式4通り・保存と狭い画面を確認する。
+
+実装: link:../../tests/e2e/test_settings_page.py[tests/e2e/test_settings_page.py] `test_adr_sc_051_e2e_settings_navigation_and_persistence`
+
+== ADR-SC-051: test_adr_sc_051_e2e_reclassifies_existing_result_and_export
+
+ADR-SC-051: 既存結果・フィルター・コメント・ZIPを同じ全体設定へ揃える。
+
+実装: link:../../tests/e2e/test_settings_page.py[tests/e2e/test_settings_page.py] `test_adr_sc_051_e2e_reclassifies_existing_result_and_export`
+
+== ADR-SC-015: test_adr_sc_015_e2e_renders_heading_anchor_id_change
+
+ADR-SC-015: 見出しアンカーID変更の専用表示と重複抑止を確認する。
+
+実装: link:../../tests/e2e/test_web_ui.py[tests/e2e/test_web_ui.py] `test_adr_sc_015_e2e_renders_heading_anchor_id_change`
+
+== ADR-SC-025: test_adr_sc_025_e2e_overrides_diff_detection_settings_for_one_page
+
+ADR-SC-025: 全体保存、設定領域の開閉とページ限定上書きを確認する。
+
+実装: link:../../tests/e2e/test_web_ui.py[tests/e2e/test_web_ui.py] `test_adr_sc_025_e2e_overrides_diff_detection_settings_for_one_page`
+
+== ADR-SC-016: test_adr_sc_016_e2e_renders_auxiliary_and_custom_visible_text_changes
+
+ADR-SC-016: 固定サンプルの補助本文と独自HTML本文を実ブラウザで確認する。
+
+実装: link:../../tests/e2e/test_web_ui.py[tests/e2e/test_web_ui.py] `test_adr_sc_016_e2e_renders_auxiliary_and_custom_visible_text_changes`
+
+== ADR-SC-017: test_adr_sc_017_e2e_detects_inline_semantics_and_image_position
+
+ADR-SC-017: インライン意味と画像位置を検出し安全な自然文を表示する。
+
+実装: link:../../tests/e2e/test_web_ui.py[tests/e2e/test_web_ui.py] `test_adr_sc_017_e2e_detects_inline_semantics_and_image_position`
+
+== ADR-SC-018: test_adr_sc_018_e2e_renders_block_structure_changes
+
+ADR-SC-018: 固定サンプルの構造変更を安全な日本語ラベルで表示する。
+
+実装: link:../../tests/e2e/test_web_ui.py[tests/e2e/test_web_ui.py] `test_adr_sc_018_e2e_renders_block_structure_changes`
+
+== ADR-SC-019: test_adr_sc_019_e2e_renders_nested_list_and_adjacent_tables
+
+ADR-SC-019: 固定sampleのリスト階層と隣接表境界を表示する。
+
+実装: link:../../tests/e2e/test_web_ui.py[tests/e2e/test_web_ui.py] `test_adr_sc_019_e2e_renders_nested_list_and_adjacent_tables`
+
+== ADR-SC-020: test_adr_sc_020_e2e_highlights_japanese_inline_diff_in_both_modes
+
+ADR-SC-020: 日本語の短い追加範囲を左右比較と統合表示で強調する。
+
+実装: link:../../tests/e2e/test_web_ui.py[tests/e2e/test_web_ui.py] `test_adr_sc_020_e2e_highlights_japanese_inline_diff_in_both_modes`
+
+== ADR-SC-021: test_adr_sc_021_e2e_renders_code_line_diff_in_both_modes
+
+ADR-SC-021: コードの変更行と行番号を左右比較と統合表示で確認する。
+
+実装: link:../../tests/e2e/test_web_ui.py[tests/e2e/test_web_ui.py] `test_adr_sc_021_e2e_renders_code_line_diff_in_both_modes`
+
+== ADR-SC-022: test_adr_sc_022_e2e_renders_table_cell_lists_and_breaks_in_both_modes
+
+ADR-SC-022: 表セル構造を左右比較と統合表示で確認する。
+
+実装: link:../../tests/e2e/test_web_ui.py[tests/e2e/test_web_ui.py] `test_adr_sc_022_e2e_renders_table_cell_lists_and_breaks_in_both_modes`
+
+== ADR-SC-013: test_adr_sc_013_e2e_shows_generated_sites_only_without_git
+
+ADR-SC-013: Git未検出画面と生成済みサイト比較の継続を確認する。
+
+実装: link:../../tests/e2e/test_web_ui.py[tests/e2e/test_web_ui.py] `test_adr_sc_013_e2e_shows_generated_sites_only_without_git`
+
+== ADR-SC-007: test_adr_sc_007_e2e_filters_page_statuses_and_captures_page_list
+
+ADR-SC-007: Playwrightでページ状態フィルターと一覧スクリーンショットを検証する。
+
+実装: link:../../tests/e2e/test_web_ui.py[tests/e2e/test_web_ui.py] `test_adr_sc_007_e2e_filters_page_statuses_and_captures_page_list`
+
+== ADR-SC-007: test_adr_sc_007_e2e_renders_diff_detail_highlights_and_table
+
+ADR-SC-007: Playwrightで差分詳細の全文文脈、通常文章ハイライト、表差分、画像プレビューを検証する。
+
+実装: link:../../tests/e2e/test_web_ui.py[tests/e2e/test_web_ui.py] `test_adr_sc_007_e2e_renders_diff_detail_highlights_and_table`
+
+== ADR-SC-007: test_adr_sc_007_e2e_keeps_wide_content_clear_of_diff_navigation
+
+ADR-SC-007: 幅の広い本文が右側の変更箇所ナビゲーションと重ならないことを検証する。
+
+実装: link:../../tests/e2e/test_web_ui.py[tests/e2e/test_web_ui.py] `test_adr_sc_007_e2e_keeps_wide_content_clear_of_diff_navigation`
+
+== ADR-SC-007: test_adr_sc_007_e2e_scrolls_many_diff_navigation_to_last_marker
+
+ADR-SC-007: 通常UIとZIPで移動完了後と文書末尾のレールを検証する。
+
+実装: link:../../tests/e2e/test_web_ui.py[tests/e2e/test_web_ui.py] `test_adr_sc_007_e2e_scrolls_many_diff_navigation_to_last_marker`
+
+== ADR-SC-007: test_adr_sc_007_e2e_navigates_diff_targets_on_narrow_viewport
+
+ADR-SC-007: 狭い画面で差分移動、端点、fragmentとコメント復帰を検証する。
+
+実装: link:../../tests/e2e/test_web_ui.py[tests/e2e/test_web_ui.py] `test_adr_sc_007_e2e_navigates_diff_targets_on_narrow_viewport`
+
+== ADR-SC-044: test_adr_sc_044_e2e_updates_diff_navigation_comment_counts
+
+ADR-SC-044: 通常UIと展開済みZIPのブロック別件数を検証する。
+
+実装: link:../../tests/e2e/test_web_ui.py[tests/e2e/test_web_ui.py] `test_adr_sc_044_e2e_updates_diff_navigation_comment_counts`
+
+== ADR-SC-045: test_adr_sc_045_e2e_displays_long_diff_locations_without_overflow
+
+ADR-SC-045: 長いファイル・見出し位置を両幅で安全に表示する。
+
+実装: link:../../tests/e2e/test_web_ui.py[tests/e2e/test_web_ui.py] `test_adr_sc_045_e2e_displays_long_diff_locations_without_overflow`
+
+== ADR-SC-007: test_adr_sc_007_e2e_renders_table_boundary_diffs
+
+ADR-SC-007: 表のセル変更と境界位置の行追加・削除を画面証跡付きで検証する。
+
+実装: link:../../tests/e2e/test_web_ui.py[tests/e2e/test_web_ui.py] `test_adr_sc_007_e2e_renders_table_boundary_diffs`
+
+== ADR-SC-007: test_adr_sc_007_e2e_renders_table_column_boundary_diffs
+
+ADR-SC-007: 表の境界位置の列追加・削除を画面証跡付きで検証する。
+
+実装: link:../../tests/e2e/test_web_ui.py[tests/e2e/test_web_ui.py] `test_adr_sc_007_e2e_renders_table_column_boundary_diffs`
+
+== ADR-SC-007: test_adr_sc_007_e2e_renders_inline_link_attribute_diffs
+
+ADR-SC-007: 通常文章、複数リンク、表セル、技術詳細のリンク表示を検証する。
+
+実装: link:../../tests/e2e/test_web_ui.py[tests/e2e/test_web_ui.py] `test_adr_sc_007_e2e_renders_inline_link_attribute_diffs`
+
+== ADR-SC-007: test_adr_sc_007_e2e_switches_changed_display_mode_and_preserves_comment
+
+ADR-SC-007: 統合表示の画面証跡とコメント保存後の表示モード維持を検証する。
+
+実装: link:../../tests/e2e/test_web_ui.py[tests/e2e/test_web_ui.py] `test_adr_sc_007_e2e_switches_changed_display_mode_and_preserves_comment`
+
+== ADR-SC-007: test_adr_sc_007_e2e_renders_deleted_and_updated_image_diffs
+
+ADR-SC-007: Playwrightで画像削除と画像ファイル更新の差分表示を検証する。
+
+実装: link:../../tests/e2e/test_web_ui.py[tests/e2e/test_web_ui.py] `test_adr_sc_007_e2e_renders_deleted_and_updated_image_diffs`
+
+== ADR-SC-007: test_adr_sc_007_e2e_saves_comment_and_preserves_filter
+
+ADR-SC-007: Playwrightでコメント保存と状態フィルター維持を検証する。
+
+実装: link:../../tests/e2e/test_web_ui.py[tests/e2e/test_web_ui.py] `test_adr_sc_007_e2e_saves_comment_and_preserves_filter`
+
+== ADR-SC-007: test_adr_sc_007_e2e_shows_original_compare_iframes
+
+ADR-SC-007: Playwrightで元画面比較の変更前後iframeを検証する。
+
+実装: link:../../tests/e2e/test_web_ui.py[tests/e2e/test_web_ui.py] `test_adr_sc_007_e2e_shows_original_compare_iframes`
+
+== ADR-SC-027: test_adr_sc_027_e2e_toggles_original_block_highlights_and_opens_detail
+
+ADR-SC-027: 元画面強調の切替、差分選択、詳細遷移を検証する。
+
+実装: link:../../tests/e2e/test_web_ui.py[tests/e2e/test_web_ui.py] `test_adr_sc_027_e2e_toggles_original_block_highlights_and_opens_detail`
+
+== ADR-SC-028: test_adr_sc_028_e2e_shows_japanese_and_inline_markup_diffs
+
+ADR-SC-028: 元画面の日本語・語句差分とインライン構造を確認する。
+
+実装: link:../../tests/e2e/test_web_ui.py[tests/e2e/test_web_ui.py] `test_adr_sc_028_e2e_shows_japanese_and_inline_markup_diffs`
+
+== ADR-SC-029: test_adr_sc_029_e2e_shows_original_code_line_states_and_numbers
+
+ADR-SC-029: 元画面コードの側別行状態、行番号、横スクロールを確認する。
+
+実装: link:../../tests/e2e/test_web_ui.py[tests/e2e/test_web_ui.py] `test_adr_sc_029_e2e_shows_original_code_line_states_and_numbers`
+
+== ADR-SC-030: test_adr_sc_030_e2e_maps_existing_table_row_cases_to_original_dom
+
+ADR-SC-030: 1セル変更と境界位置の行追加・削除を実在DOMだけへ表示する。
+
+実装: link:../../tests/e2e/test_web_ui.py[tests/e2e/test_web_ui.py] `test_adr_sc_030_e2e_maps_existing_table_row_cases_to_original_dom`
+
+== ADR-SC-030: test_adr_sc_030_e2e_maps_existing_table_column_cases_to_original_dom
+
+ADR-SC-030: 境界位置の列追加・削除を後続セルへ連鎖させず表示する。
+
+実装: link:../../tests/e2e/test_web_ui.py[tests/e2e/test_web_ui.py] `test_adr_sc_030_e2e_maps_existing_table_column_cases_to_original_dom`
+
+== ADR-SC-030: test_adr_sc_030_e2e_preserves_adjacent_rich_tables_and_toggle
+
+ADR-SC-030: 連続表、複合セル、リンク、画像とON/OFFを元レイアウトで確認する。
+
+実装: link:../../tests/e2e/test_web_ui.py[tests/e2e/test_web_ui.py] `test_adr_sc_030_e2e_preserves_adjacent_rich_tables_and_toggle`
+
+== ADR-SC-031: test_adr_sc_031_e2e_shows_safe_original_change_reason_panel
+
+ADR-SC-031: 元画面のリンク理由、技術詳細、安全な導線を確認する。
+
+実装: link:../../tests/e2e/test_web_ui.py[tests/e2e/test_web_ui.py] `test_adr_sc_031_e2e_shows_safe_original_change_reason_panel`
+
+== ADR-SC-032: test_adr_sc_032_e2e_navigates_and_comments_in_original_view
+
+ADR-SC-032: 元画面の移動、コメント共有、選択復帰を検証する。
+
+実装: link:../../tests/e2e/test_web_ui.py[tests/e2e/test_web_ui.py] `test_adr_sc_032_e2e_navigates_and_comments_in_original_view`
+
+== ADR-SC-032: test_adr_sc_032_e2e_scrolls_both_sides_to_added_and_deleted_gap_markers
+
+ADR-SC-032: 追加・削除時も欠落側の位置ガイドへ同期移動する。
+
+実装: link:../../tests/e2e/test_web_ui.py[tests/e2e/test_web_ui.py] `test_adr_sc_032_e2e_scrolls_both_sides_to_added_and_deleted_gap_markers`
+
+== ADR-SC-039: test_adr_sc_039_e2e_edits_and_deletes_comments_in_both_views
+
+ADR-SC-039: 両画面の編集、キャンセル、確認付き削除を検証する。
+
+実装: link:../../tests/e2e/test_web_ui.py[tests/e2e/test_web_ui.py] `test_adr_sc_039_e2e_edits_and_deletes_comments_in_both_views`
+
+== ADR-SC-042: test_adr_sc_042_e2e_resolves_and_reopens_comments_in_both_views
+
+ADR-SC-042: 差分詳細で解決し元画面比較で未解決へ戻す。
+
+実装: link:../../tests/e2e/test_web_ui.py[tests/e2e/test_web_ui.py] `test_adr_sc_042_e2e_resolves_and_reopens_comments_in_both_views`
+
+== ADR-SC-043: test_adr_sc_043_e2e_shows_comment_datetimes_in_jst
+
+ADR-SC-043: 両コメント画面で機械可読値とJST表示を確認する。
+
+実装: link:../../tests/e2e/test_web_ui.py[tests/e2e/test_web_ui.py] `test_adr_sc_043_e2e_shows_comment_datetimes_in_jst`
+
+== ADR-SC-032: test_adr_sc_032_e2e_scrolls_to_start_of_long_block_mid_document
+
+ADR-SC-032: 文中にある縦長差分ブロックの先頭へ移動する。
+
+実装: link:../../tests/e2e/test_web_ui.py[tests/e2e/test_web_ui.py] `test_adr_sc_032_e2e_scrolls_to_start_of_long_block_mid_document`
+
+== ADR-SC-033: test_adr_sc_033_e2e_toggles_original_review_info_and_preserves_state
+
+ADR-SC-033: レビュー領域を隠し、入力、選択、遷移状態を維持する。
+
+実装: link:../../tests/e2e/test_web_ui.py[tests/e2e/test_web_ui.py] `test_adr_sc_033_e2e_toggles_original_review_info_and_preserves_state`
+
+== ADR-SC-007: test_adr_sc_007_e2e_compare_form_shows_processing_and_blocks_duplicate_submit
+
+ADR-SC-007: Playwrightで比較フォームの処理中表示と連続submit抑止を検証する。
+
+実装: link:../../tests/e2e/test_web_ui.py[tests/e2e/test_web_ui.py] `test_adr_sc_007_e2e_compare_form_shows_processing_and_blocks_duplicate_submit`
+
+== ADR-SC-026: test_adr_sc_026_e2e_reloads_idempotent_progress_and_opens_result
+
+ADR-SC-026: 実ジョブの進捗、冪等再送、再読込、完了遷移を確認する。
+
+実装: link:../../tests/e2e/test_web_ui.py[tests/e2e/test_web_ui.py] `test_adr_sc_026_e2e_reloads_idempotent_progress_and_opens_result`
+
+== ADR-SC-026: test_adr_sc_026_e2e_shows_git_asciidoc_conversion_total
+
+ADR-SC-026: 単一AsciiDocの存在する2版をHTML生成総数へ表示する。
+
+実装: link:../../tests/e2e/test_web_ui.py[tests/e2e/test_web_ui.py] `test_adr_sc_026_e2e_shows_git_asciidoc_conversion_total`
+
+== ADR-SC-026: test_adr_sc_026_e2e_shows_git_revision_conversion_and_page_totals
+
+ADR-SC-026: 2リビジョンのA/M/Dに対応する変換総数を表示する。
+
+実装: link:../../tests/e2e/test_web_ui.py[tests/e2e/test_web_ui.py] `test_adr_sc_026_e2e_shows_git_revision_conversion_and_page_totals`
+
+== ADR-SC-026: test_adr_sc_026_e2e_starts_git_revisions_without_javascript
+
+ADR-SC-026: JavaScriptなしでも2ブランチ比較を進捗画面へ送る。
+
+実装: link:../../tests/e2e/test_web_ui.py[tests/e2e/test_web_ui.py] `test_adr_sc_026_e2e_starts_git_revisions_without_javascript`
+
+== ADR-SC-026: test_adr_sc_026_e2e_cancels_running_comparison_explicitly
+
+ADR-SC-026: 進捗画面の明示操作だけが実行中ジョブを中止する。
+
+実装: link:../../tests/e2e/test_web_ui.py[tests/e2e/test_web_ui.py] `test_adr_sc_026_e2e_cancels_running_comparison_explicitly`
+
+== ADR-SC-038: test_adr_sc_038_e2e_shows_structured_failure_without_private_paths
+
+ADR-SC-038: 構造化失敗を表示し、入力復帰後も機密パスを表示しない。
+
+実装: link:../../tests/e2e/test_web_ui.py[tests/e2e/test_web_ui.py] `test_adr_sc_038_e2e_shows_structured_failure_without_private_paths`
+
+== ADR-SC-010: test_adr_sc_010_e2e_switches_to_git_asciidoc_input
+
+ADR-SC-010: Git管理AsciiDocモードへ切り替え、方式別入力だけを表示する。
+
+実装: link:../../tests/e2e/test_web_ui.py[tests/e2e/test_web_ui.py] `test_adr_sc_010_e2e_switches_to_git_asciidoc_input`
+
+== ADR-SC-010: test_adr_sc_010_e2e_compares_git_asciidoc_through_existing_review
+
+ADR-SC-010: GitのHEADと現在版を変換し、既存の差分詳細とコメントでレビューする。
+
+実装: link:../../tests/e2e/test_web_ui.py[tests/e2e/test_web_ui.py] `test_adr_sc_010_e2e_compares_git_asciidoc_through_existing_review`
+
+== ADR-SC-034: test_adr_sc_034_e2e_continues_with_degraded_asciidoc_html
+
+ADR-SC-034: 回復可能なERRORの注意と診断を表示して差分を継続する。
+
+実装: link:../../tests/e2e/test_web_ui.py[tests/e2e/test_web_ui.py] `test_adr_sc_034_e2e_continues_with_degraded_asciidoc_html`
+
+== ADR-SC-035: test_adr_sc_035_e2e_shows_partial_conversion_failures_and_reviewable_pages
+
+ADR-SC-035: 判定不能な文書を分離し、正常文書のレビューを継続する。
+
+実装: link:../../tests/e2e/test_web_ui.py[tests/e2e/test_web_ui.py] `test_adr_sc_035_e2e_shows_partial_conversion_failures_and_reviewable_pages`
+
+== ADR-SC-012: test_adr_sc_012_e2e_reports_revision_and_html_failures
+
+ADR-SC-012: commit欠損と再表示時のHTML欠落を変更なしにしない。
+
+実装: link:../../tests/e2e/test_web_ui.py[tests/e2e/test_web_ui.py] `test_adr_sc_012_e2e_reports_revision_and_html_failures`
+
+== ADR-SC-012: test_adr_sc_012_e2e_compares_git_revisions_through_existing_review
+
+ADR-SC-012: 2リビジョンの複数文書を既存レビュー導線で確認する。
+
+実装: link:../../tests/e2e/test_web_ui.py[tests/e2e/test_web_ui.py] `test_adr_sc_012_e2e_compares_git_revisions_through_existing_review`
+
+== ADR-SC-009: test_adr_sc_009_e2e_detects_image_only_page_change
+
+ADR-SC-009: 同じHTMLから参照する画像内容だけの変更を画面で確認する。
+
+実装: link:../../tests/e2e/test_web_ui.py[tests/e2e/test_web_ui.py] `test_adr_sc_009_e2e_detects_image_only_page_change`
+
+== ADR-SC-036: test_adr_sc_036_e2e_opens_exported_package_offline
+
+ADR-SC-036: ダウンロードしたZIPをfile URLで閲覧できる。
+
+実装: link:../../tests/e2e/test_web_ui.py[tests/e2e/test_web_ui.py] `test_adr_sc_036_e2e_opens_exported_package_offline`
+
+== ADR-SC-037: test_adr_sc_037_e2e_navigates_exported_original_views_offline
+
+ADR-SC-037: 展開したZIPで元画面3種と差分詳細を往復できる。
+
+実装: link:../../tests/e2e/test_web_ui.py[tests/e2e/test_web_ui.py] `test_adr_sc_037_e2e_navigates_exported_original_views_offline`
+
+== ADR-SC-024: test_adr_sc_024_packaged_native_tray
+
+ADR-SC-024: 実配布物のShell UI、関連付け起動、描画、復元と正常終了を確認する。
+
+実装: link:../../tests/e2e/test_windows_tray_native.py[tests/e2e/test_windows_tray_native.py] `test_adr_sc_024_packaged_native_tray`
+
+== ADR-SC-051: test_adr_sc_051_settings_page_and_format_validation
+
+ADR-SC-051: 設定を比較前に保存し、無効形式の直接要求を拒否する。
+
+実装: link:../../tests/unit/test_application_settings.py[tests/unit/test_application_settings.py] `test_adr_sc_051_settings_page_and_format_validation`
+
+== ADR-SC-051: test_adr_sc_051_preserves_existing_git_result_when_formats_disabled
+
+ADR-SC-051: 形式をOFFにしても既存Git結果・詳細・ZIPを再変換せず利用する。
+
+実装: link:../../tests/unit/test_application_settings.py[tests/unit/test_application_settings.py] `test_adr_sc_051_preserves_existing_git_result_when_formats_disabled`
+
+== ADR-SC-051: test_adr_sc_051_filters_git_revision_document_formats
+
+ADR-SC-051: Git変更を形式で選定し、無効AsciiDocを変換しない。
+
+実装: link:../../tests/unit/test_application_settings.py[tests/unit/test_application_settings.py] `test_adr_sc_051_filters_git_revision_document_formats`
+
+== ADR-SC-010: test_adr_sc_010_renderer_never_fetches_document_references
+
+ADR-SC-010: documentの外部参照を実rendererで変換してもfetchを呼ばない。
+
+実装: link:../../tests/unit/test_asciidoctor_runtime.py[tests/unit/test_asciidoctor_runtime.py] `test_adr_sc_010_renderer_never_fetches_document_references`
+
+== ADR-SC-010: test_adr_sc_010_renderer_preserves_local_assets
+
+ADR-SC-010: tmp_path内の非ASCII include・画像・docinfo・CSSを維持する。
+
+実装: link:../../tests/unit/test_asciidoctor_runtime.py[tests/unit/test_asciidoctor_runtime.py] `test_adr_sc_010_renderer_preserves_local_assets`
+
+== ADR-SC-010: test_adr_sc_010_converts_with_fixed_safe_options
+
+ADR-SC-010: 検証済みパスと固定safeオプションで変換する。
+
+実装: link:../../tests/unit/test_asciidoctor_runtime.py[tests/unit/test_asciidoctor_runtime.py] `test_adr_sc_010_converts_with_fixed_safe_options`
+
+== ADR-SC-010: test_adr_sc_010_returns_warnings_and_reports_failures
+
+ADR-SC-010: 警告を返し、変換失敗を利用者向けエラーにする。
+
+実装: link:../../tests/unit/test_asciidoctor_runtime.py[tests/unit/test_asciidoctor_runtime.py] `test_adr_sc_010_returns_warnings_and_reports_failures`
+
+== ADR-SC-034: test_adr_sc_034_keeps_generated_html_for_recoverable_error
+
+ADR-SC-034: ERROR診断でも空でないHTMLをdegradedとして返す。
+
+実装: link:../../tests/unit/test_asciidoctor_runtime.py[tests/unit/test_asciidoctor_runtime.py] `test_adr_sc_034_keeps_generated_html_for_recoverable_error`
+
+== ADR-SC-034: test_adr_sc_034_rejects_failed_or_invalid_conversion_results
+
+ADR-SC-034: 回復不能状態と不正応答では生成済みHTMLを採用しない。
+
+実装: link:../../tests/unit/test_asciidoctor_runtime.py[tests/unit/test_asciidoctor_runtime.py] `test_adr_sc_034_rejects_failed_or_invalid_conversion_results`
+
+== ADR-SC-034: test_adr_sc_034_rejects_empty_or_unreadable_generated_html
+
+ADR-SC-034: 空HTMLと読み取り失敗をfailedとして扱う。
+
+実装: link:../../tests/unit/test_asciidoctor_runtime.py[tests/unit/test_asciidoctor_runtime.py] `test_adr_sc_034_rejects_empty_or_unreadable_generated_html`
+
+== ADR-SC-034: test_adr_sc_034_reports_renderer_output_write_failure
+
+ADR-SC-034: rendererがHTMLを書き出せない場合をfailedとして扱う。
+
+実装: link:../../tests/unit/test_asciidoctor_runtime.py[tests/unit/test_asciidoctor_runtime.py] `test_adr_sc_034_reports_renderer_output_write_failure`
+
+== ADR-SC-034: test_adr_sc_034_decodes_node_output_as_utf8_independent_of_locale
+
+ADR-SC-034: Node.jsの非ASCII応答を明示UTF-8で取得する。
+
+実装: link:../../tests/unit/test_asciidoctor_runtime.py[tests/unit/test_asciidoctor_runtime.py] `test_adr_sc_034_decodes_node_output_as_utf8_independent_of_locale`
+
+== ADR-SC-034: test_adr_sc_034_normalizes_missing_or_undecodable_process_output
+
+ADR-SC-034: 未取得・空・復号不能な応答を内部例外なしで正規化する。
+
+実装: link:../../tests/unit/test_asciidoctor_runtime.py[tests/unit/test_asciidoctor_runtime.py] `test_adr_sc_034_normalizes_missing_or_undecodable_process_output`
+
+== ADR-SC-010: test_adr_sc_010_terminates_timed_out_conversion
+
+ADR-SC-010: 上限時間を超えた変換をタイムアウトとして扱う。
+
+実装: link:../../tests/unit/test_asciidoctor_runtime.py[tests/unit/test_asciidoctor_runtime.py] `test_adr_sc_010_terminates_timed_out_conversion`
+
+== ADR-SC-011: test_adr_sc_011_frozen_runtime_never_falls_back_to_system_node
+
+ADR-SC-011: 配布物で同梱NodeがなければPATHへフォールバックしない。
+
+実装: link:../../tests/unit/test_asciidoctor_runtime.py[tests/unit/test_asciidoctor_runtime.py] `test_adr_sc_011_frozen_runtime_never_falls_back_to_system_node`
+
+== ADR-SC-011: test_adr_sc_011_configures_platform_subprocess_creation_flags
+
+ADR-SC-011: Windowsだけ子プロセスのコンソール生成を抑止する。
+
+実装: link:../../tests/unit/test_asciidoctor_runtime.py[tests/unit/test_asciidoctor_runtime.py] `test_adr_sc_011_configures_platform_subprocess_creation_flags`
+
+== ADR-SC-008: test_adr_sc_008_build_args_include_templates_and_static
+
+ADR-SC-008: PyInstaller引数にテンプレートとstatic同梱設定が含まれることを検証する。
+
+実装: link:../../tests/unit/test_build_exe.py[tests/unit/test_build_exe.py] `test_adr_sc_008_build_args_include_templates_and_static`
+
+== ADR-SC-008: test_adr_sc_008_build_args_can_suppress_windows_console
+
+ADR-SC-008: Windows配布向けにコンソールなし起動を指定できることを検証する。
+
+実装: link:../../tests/unit/test_build_exe.py[tests/unit/test_build_exe.py] `test_adr_sc_008_build_args_can_suppress_windows_console`
+
+== ADR-SC-008: test_adr_sc_008_suppresses_console_by_default_on_windows
+
+ADR-SC-008: Windowsでは既定でPyInstallerのコンソールを抑止することを検証する。
+
+実装: link:../../tests/unit/test_build_exe.py[tests/unit/test_build_exe.py] `test_adr_sc_008_suppresses_console_by_default_on_windows`
+
+== ADR-SC-024: test_adr_sc_024_windows_build_collects_tray_dependencies
+
+ADR-SC-024: 静的ICOを同梱し、旧トレイの動的importと混入を除く。
+
+実装: link:../../tests/unit/test_build_exe.py[tests/unit/test_build_exe.py] `test_adr_sc_024_windows_build_collects_tray_dependencies`
+
+== ADR-SC-008: test_adr_sc_008_writes_windows_version_resource
+
+ADR-SC-008: 指定値からWindows Version Resourceを生成する。
+
+実装: link:../../tests/unit/test_build_exe.py[tests/unit/test_build_exe.py] `test_adr_sc_008_writes_windows_version_resource`
+
+== ADR-SC-008: test_adr_sc_008_run_pyinstaller_adds_windows_version_resource
+
+ADR-SC-008: WindowsビルドでVersion ResourceをPyInstallerへ渡す。
+
+実装: link:../../tests/unit/test_build_exe.py[tests/unit/test_build_exe.py] `test_adr_sc_008_run_pyinstaller_adds_windows_version_resource`
+
+== ADR-SC-008: test_adr_sc_008_run_pyinstaller_invokes_command
+
+ADR-SC-008: ビルド処理がPyInstallerコマンドを実行することを検証する。
+
+実装: link:../../tests/unit/test_build_exe.py[tests/unit/test_build_exe.py] `test_adr_sc_008_run_pyinstaller_invokes_command`
+
+== ADR-SC-008: test_adr_sc_008_build_dll_search_is_independent_of_path
+
+ADR-SC-008: tmp_pathのPython/Windowsだけを探索し、Java等と親環境を分離する。
+
+実装: link:../../tests/unit/test_build_exe.py[tests/unit/test_build_exe.py] `test_adr_sc_008_build_dll_search_is_independent_of_path`
+
+== ADR-SC-011: test_adr_sc_011_build_args_include_bundled_runtime
+
+ADR-SC-011: PyInstaller引数へ固定Node.jsとAsciidoctor.js一式を含める。
+
+実装: link:../../tests/unit/test_build_exe.py[tests/unit/test_build_exe.py] `test_adr_sc_011_build_args_include_bundled_runtime`
+
+== ADR-SC-011: test_adr_sc_011_uses_os_arch_specific_artifact_name
+
+ADR-SC-011: Windows x64とmacOS arm64/x64の成果物名を分離する。
+
+実装: link:../../tests/unit/test_build_exe.py[tests/unit/test_build_exe.py] `test_adr_sc_011_uses_os_arch_specific_artifact_name`
+
+== ADR-SC-011: test_adr_sc_011_rejects_missing_or_wrong_runtime
+
+ADR-SC-011: 必須ファイル不足と固定版でないNode.jsを拒否する。
+
+実装: link:../../tests/unit/test_build_exe.py[tests/unit/test_build_exe.py] `test_adr_sc_011_rejects_missing_or_wrong_runtime`
+
+== ADR-SC-006: test_adr_sc_006_cli_starts_server_without_arguments
+
+ADR-SC-006: CLI引数なしでローカルWeb UI起動へ進むことを検証する。
+
+実装: link:../../tests/unit/test_cli.py[tests/unit/test_cli.py] `test_adr_sc_006_cli_starts_server_without_arguments`
+
+== ADR-SC-006: test_adr_sc_006_cli_accepts_old_and_new_site_paths
+
+ADR-SC-006: CLI引数ありでold/newパスを受け取れることを検証する。
+
+実装: link:../../tests/unit/test_cli.py[tests/unit/test_cli.py] `test_adr_sc_006_cli_accepts_old_and_new_site_paths`
+
+== ADR-SC-010: test_adr_sc_010_cli_accepts_adoc_file_and_rejects_mixed_sources
+
+ADR-SC-010: CLIはAsciiDoc単独入力を受理し、サイト入力との混在を拒否する。
+
+実装: link:../../tests/unit/test_cli.py[tests/unit/test_cli.py] `test_adr_sc_010_cli_accepts_adoc_file_and_rejects_mixed_sources`
+
+== ADR-SC-012: test_adr_sc_012_cli_accepts_git_revisions_and_rejects_mixed_sources
+
+ADR-SC-012: CLIはGit 3入力を一組で受理し、他方式との混在を拒否する。
+
+実装: link:../../tests/unit/test_cli.py[tests/unit/test_cli.py] `test_adr_sc_012_cli_accepts_git_revisions_and_rejects_mixed_sources`
+
+== ADR-SC-013: test_adr_sc_013_cli_rejects_git_sources_without_supported_git
+
+ADR-SC-013: CLIはGit方式だけを事前検証で拒否する。
+
+実装: link:../../tests/unit/test_cli.py[tests/unit/test_cli.py] `test_adr_sc_013_cli_rejects_git_sources_without_supported_git`
+
+== ADR-SC-006: test_adr_sc_006_console_script_exposes_help
+
+ADR-SC-006: console scriptがTyperアプリとして起動できることを検証する。
+
+実装: link:../../tests/unit/test_cli.py[tests/unit/test_cli.py] `test_adr_sc_006_console_script_exposes_help`
+
+== ADR-SC-006: test_adr_sc_006_run_server_binds_configured_host_and_logs_version
+
+ADR-SC-006: bind設定と起動ログのアプリケーションバージョンを検証する。
+
+実装: link:../../tests/unit/test_cli.py[tests/unit/test_cli.py] `test_adr_sc_006_run_server_binds_configured_host_and_logs_version`
+
+== ADR-SC-023: test_adr_sc_023_run_server_holds_lock_before_browser_and_uvicorn
+
+ADR-SC-023: ブラウザとUvicornの全ライフサイクルでロックを保持する。
+
+実装: link:../../tests/unit/test_cli.py[tests/unit/test_cli.py] `test_adr_sc_023_run_server_holds_lock_before_browser_and_uvicorn`
+
+== ADR-SC-024: test_adr_sc_024_windows_gui_routes_server_through_tray
+
+ADR-SC-024: Windows GUI exeはロック保持中にトレイ経路を実行する。
+
+実装: link:../../tests/unit/test_cli.py[tests/unit/test_cli.py] `test_adr_sc_024_windows_gui_routes_server_through_tray`
+
+== ADR-SC-024: test_adr_sc_024_packaged_runtime_cli_checks_tray_dependencies
+
+ADR-SC-024: Windows GUI成果物のruntime自己診断でトレイ依存を検査する。
+
+実装: link:../../tests/unit/test_cli.py[tests/unit/test_cli.py] `test_adr_sc_024_packaged_runtime_cli_checks_tray_dependencies`
+
+== ADR-SC-023: test_adr_sc_023_cli_reports_existing_web_service_and_exits
+
+ADR-SC-023: コンソールの後続起動を通知してサーバー開始前に終了する。
+
+実装: link:../../tests/unit/test_cli.py[tests/unit/test_cli.py] `test_adr_sc_023_cli_reports_existing_web_service_and_exits`
+
+== ADR-SC-023: test_adr_sc_023_windows_gui_shows_existing_service_dialog
+
+ADR-SC-023: 標準エラーがないWindows GUIではダイアログを表示する。
+
+実装: link:../../tests/unit/test_cli.py[tests/unit/test_cli.py] `test_adr_sc_023_windows_gui_shows_existing_service_dialog`
+
+== ADR-SC-023: test_adr_sc_023_diagnostic_cli_skips_web_service_lock
+
+ADR-SC-023: Webサーバーを起動しない単発CLIはロックを取得しない。
+
+実装: link:../../tests/unit/test_cli.py[tests/unit/test_cli.py] `test_adr_sc_023_diagnostic_cli_skips_web_service_lock`
+
+== ADR-SC-008: test_adr_sc_008_skips_console_message_without_stdout
+
+ADR-SC-008: GUI exeで標準出力が無い場合は起動メッセージ表示をスキップする。
+
+実装: link:../../tests/unit/test_cli.py[tests/unit/test_cli.py] `test_adr_sc_008_skips_console_message_without_stdout`
+
+== ADR-SC-008: test_adr_sc_008_logs_unhandled_startup_error
+
+ADR-SC-008: GUI exeの未処理起動失敗をログファイルへ記録することを検証する。
+
+実装: link:../../tests/unit/test_cli.py[tests/unit/test_cli.py] `test_adr_sc_008_logs_unhandled_startup_error`
+
+== ADR-SC-038: test_adr_sc_038_structures_unknown_failure_without_private_message
+
+ADR-SC-038: 未知例外を安全に構造化し、非機密ログで照合できる。
+
+実装: link:../../tests/unit/test_comparison_job.py[tests/unit/test_comparison_job.py] `test_adr_sc_038_structures_unknown_failure_without_private_message`
+
+== ADR-SC-038: test_adr_sc_038_rejects_unsafe_failure_target_page
+
+ADR-SC-038: 絶対対象パスを画面、API、およびログへ公開しない。
+
+実装: link:../../tests/unit/test_comparison_job.py[tests/unit/test_comparison_job.py] `test_adr_sc_038_rejects_unsafe_failure_target_page`
+
+== ADR-SC-026: test_adr_sc_026_runs_idempotent_job_with_monotonic_progress
+
+ADR-SC-026: 同じrequest IDを一つのジョブへまとめ、工程と件数を単調更新する。
+
+実装: link:../../tests/unit/test_comparison_job.py[tests/unit/test_comparison_job.py] `test_adr_sc_026_runs_idempotent_job_with_monotonic_progress`
+
+== ADR-SC-026: test_adr_sc_026_rejects_invalid_progress_and_request_values
+
+ADR-SC-026: request ID、工程番号、総数、完了件数の不変条件を検証する。
+
+実装: link:../../tests/unit/test_comparison_job.py[tests/unit/test_comparison_job.py] `test_adr_sc_026_rejects_invalid_progress_and_request_values`
+
+== ADR-SC-026: test_adr_sc_026_cancels_explicit_and_orphaned_jobs_and_expires_terminal_state
+
+ADR-SC-026: 明示中止、5分孤立中止、60分終了状態期限を検証する。
+
+実装: link:../../tests/unit/test_comparison_job.py[tests/unit/test_comparison_job.py] `test_adr_sc_026_cancels_explicit_and_orphaned_jobs_and_expires_terminal_state`
+
+== ADR-SC-026: test_adr_sc_026_terminates_running_child_process_on_cancel
+
+ADR-SC-026: 中止要求が実行中の子プロセスを終了してからジョブを閉じる。
+
+実装: link:../../tests/unit/test_comparison_job.py[tests/unit/test_comparison_job.py] `test_adr_sc_026_terminates_running_child_process_on_cancel`
+
+== ADR-SC-026: test_adr_sc_026_manager_close_cancels_running_job
+
+ADR-SC-026: manager終了が実行中ジョブを中止してthreadを停止する。
+
+実装: link:../../tests/unit/test_comparison_job.py[tests/unit/test_comparison_job.py] `test_adr_sc_026_manager_close_cancels_running_job`
+
+== ADR-SC-034: test_adr_sc_034_passes_utf8_encoding_through_job_subprocess
+
+ADR-SC-034: ジョブ内子プロセスでも明示UTF-8復号を適用する。
+
+実装: link:../../tests/unit/test_comparison_job.py[tests/unit/test_comparison_job.py] `test_adr_sc_034_passes_utf8_encoding_through_job_subprocess`
+
+== ADR-SC-048: test_adr_sc_048_retains_inline_result_with_existing_lifetime
+
+ADR-SC-048: 結果を同期登録し、同一要求の再利用と最終参照からの期限を確認する。
+
+実装: link:../../tests/unit/test_comparison_job.py[tests/unit/test_comparison_job.py] `test_adr_sc_048_retains_inline_result_with_existing_lifetime`
+
+== ADR-SC-010: test_adr_sc_010_expires_limits_and_closes_sessions
+
+ADR-SC-010: 最大数、TTL、明示終了で一時セッションを破棄する。
+
+実装: link:../../tests/unit/test_comparison_session.py[tests/unit/test_comparison_session.py] `test_adr_sc_010_expires_limits_and_closes_sessions`
+
+== ADR-SC-027: test_adr_sc_027_ignores_source_node_ids_in_diff_identity
+
+ADR-SC-027: source node IDを比較キーと差分IDハッシュから除外する。
+
+実装: link:../../tests/unit/test_differ.py[tests/unit/test_differ.py] `test_adr_sc_027_ignores_source_node_ids_in_diff_identity`
+
+== ADR-SC-045: test_adr_sc_045_excludes_heading_context_from_comparison_and_diff_id
+
+ADR-SC-045: 表示専用見出し位置を比較キーと差分IDから除外する。
+
+実装: link:../../tests/unit/test_differ.py[tests/unit/test_differ.py] `test_adr_sc_045_excludes_heading_context_from_comparison_and_diff_id`
+
+== ADR-SC-004: test_adr_sc_004_detects_changed_added_and_deleted_blocks
+
+ADR-SC-004: 変更、追加、削除されたブロックを検出できることを検証する。
+
+実装: link:../../tests/unit/test_differ.py[tests/unit/test_differ.py] `test_adr_sc_004_detects_changed_added_and_deleted_blocks`
+
+== ADR-SC-004: test_adr_sc_004_detects_changed_reference_attributes
+
+ADR-SC-004: 参照属性だけが変わった非テキスト系ブロックを変更検出する。
+
+実装: link:../../tests/unit/test_differ.py[tests/unit/test_differ.py] `test_adr_sc_004_detects_changed_reference_attributes`
+
+== ADR-SC-004: test_adr_sc_004_ignores_display_only_link_fields_for_diff_and_id
+
+ADR-SC-004: 表示専用リンクデータが差分判定と差分IDへ影響しないことを検証する。
+
+実装: link:../../tests/unit/test_differ.py[tests/unit/test_differ.py] `test_adr_sc_004_ignores_display_only_link_fields_for_diff_and_id`
+
+== ADR-SC-004: test_adr_sc_004_detects_heading_level_and_preserves_diff_id_hash
+
+ADR-SC-004: 見出しレベルを検出しつつ差分IDハッシュから除外する。
+
+実装: link:../../tests/unit/test_differ.py[tests/unit/test_differ.py] `test_adr_sc_004_detects_heading_level_and_preserves_diff_id_hash`
+
+== ADR-SC-015: test_adr_sc_015_detects_heading_anchor_change_and_preserves_legacy_id
+
+ADR-SC-015: 見出しID変更を検出し、Antora自己リンク由来の従来IDを維持する。
+
+実装: link:../../tests/unit/test_differ.py[tests/unit/test_differ.py] `test_adr_sc_015_detects_heading_anchor_change_and_preserves_legacy_id`
+
+== ADR-SC-025: test_adr_sc_025_classifies_anchor_link_and_heading_level_changes
+
+ADR-SC-025: 設定別の補助差分と常時検出する階層差分を分類する。
+
+実装: link:../../tests/unit/test_differ.py[tests/unit/test_differ.py] `test_adr_sc_025_classifies_anchor_link_and_heading_level_changes`
+
+== ADR-SC-025: test_adr_sc_025_aligns_duplicate_link_text_before_review_filtering
+
+ADR-SC-025: 重複本文でもリンク追加・削除前後を同じブロックへ整列する。
+
+実装: link:../../tests/unit/test_differ.py[tests/unit/test_differ.py] `test_adr_sc_025_aligns_duplicate_link_text_before_review_filtering`
+
+== ADR-SC-017: test_adr_sc_017_detects_inline_semantics_and_keeps_text_hash
+
+ADR-SC-017: インライン意味だけの変更を検出し本文由来のIDハッシュを維持する。
+
+実装: link:../../tests/unit/test_differ.py[tests/unit/test_differ.py] `test_adr_sc_017_detects_inline_semantics_and_keeps_text_hash`
+
+== ADR-SC-018: test_adr_sc_018_detects_structure_metadata_and_keeps_text_hash
+
+ADR-SC-018: 構造情報だけの変更を検出し本文由来のIDハッシュを維持する。
+
+実装: link:../../tests/unit/test_differ.py[tests/unit/test_differ.py] `test_adr_sc_018_detects_structure_metadata_and_keeps_text_hash`
+
+== ADR-SC-018: test_adr_sc_018_keeps_headerless_table_rows_aligned_after_boundary_changes
+
+ADR-SC-018: ヘッダーなし表の先頭行追加・削除で既存行を維持する。
+
+実装: link:../../tests/unit/test_differ.py[tests/unit/test_differ.py] `test_adr_sc_018_keeps_headerless_table_rows_aligned_after_boundary_changes`
+
+== ADR-SC-018: test_adr_sc_018_prefers_exact_structure_match_for_duplicate_text
+
+ADR-SC-018: 同一本文では既存の構造完全一致を追加ブロックより優先する。
+
+実装: link:../../tests/unit/test_differ.py[tests/unit/test_differ.py] `test_adr_sc_018_prefers_exact_structure_match_for_duplicate_text`
+
+== ADR-SC-019: test_adr_sc_019_changes_only_nested_child_and_ignores_display_hierarchy
+
+ADR-SC-019: 子項目だけを変更し、表示階層は比較とIDから除外する。
+
+実装: link:../../tests/unit/test_differ.py[tests/unit/test_differ.py] `test_adr_sc_019_changes_only_nested_child_and_ignores_display_hierarchy`
+
+== ADR-SC-009: test_adr_sc_009_detects_image_dependency_change_without_changing_text_hash
+
+ADR-SC-009: 画像内容だけを差分検出し既存本文由来のIDハッシュを維持する。
+
+実装: link:../../tests/unit/test_differ.py[tests/unit/test_differ.py] `test_adr_sc_009_detects_image_dependency_change_without_changing_text_hash`
+
+== ADR-SC-022: test_adr_sc_022_detects_table_cell_list_and_break_structure
+
+ADR-SC-022: 平文化本文が同じ表セル構造変更を検出してIDハッシュを維持する。
+
+実装: link:../../tests/unit/test_differ.py[tests/unit/test_differ.py] `test_adr_sc_022_detects_table_cell_list_and_break_structure`
+
+== ADR-SC-048: test_adr_sc_048_distribution_input_changes
+
+ADR-SC-048: candidateへchangeを加え、配布に影響する入力だけをオフライン検出する。
+
+実装: link:../../tests/unit/test_distribution_materials.py[tests/unit/test_distribution_materials.py] `test_adr_sc_048_distribution_input_changes`
+
+== ADR-SC-048: test_adr_sc_048_distribution_component_diff
+
+ADR-SC-048: changeに応じた部品差分を検出し、全体exe hashの変更とは分ける。
+
+実装: link:../../tests/unit/test_distribution_materials.py[tests/unit/test_distribution_materials.py] `test_adr_sc_048_distribution_component_diff`
+
+== ADR-SC-048: test_adr_sc_048_distribution_archive_reuse
+
+ADR-SC-048: candidateの取得物を再利用し、異なる新規版の追加後も過去版を検証できる。
+
+実装: link:../../tests/unit/test_distribution_materials.py[tests/unit/test_distribution_materials.py] `test_adr_sc_048_distribution_archive_reuse`
+
+== ADR-SC-048: test_adr_sc_048_distribution_refuses_incomplete_materials
+
+ADR-SC-048: candidateのfailureを検出し、不完全な資料や未確認構成の承認を拒否する。
+
+実装: link:../../tests/unit/test_distribution_materials.py[tests/unit/test_distribution_materials.py] `test_adr_sc_048_distribution_refuses_incomplete_materials`
+
+== ADR-SC-048: test_adr_sc_048_distribution_lock_asset_binding
+
+ADR-SC-048: candidateの正本を更新しても、古いwheel取得物の流用を拒否する。
+
+実装: link:../../tests/unit/test_distribution_materials.py[tests/unit/test_distribution_materials.py] `test_adr_sc_048_distribution_lock_asset_binding`
+
+== ADR-SC-048: test_adr_sc_048_distribution_archive_path_safety
+
+ADR-SC-048: tmp_pathへ細工したarchiveを用意し、外への書き込みを拒否する。
+
+実装: link:../../tests/unit/test_distribution_materials.py[tests/unit/test_distribution_materials.py] `test_adr_sc_048_distribution_archive_path_safety`
+
+== ADR-SC-048: test_adr_sc_048_distribution_relink_reuse
+
+ADR-SC-048: 未変更の成功証跡を再利用し、changeや実SDK変更で再検証する。
+
+実装: link:../../tests/unit/test_distribution_materials.py[tests/unit/test_distribution_materials.py] `test_adr_sc_048_distribution_relink_reuse`
+
+== ADR-SC-048: test_adr_sc_048_distribution_review_reuse
+
+ADR-SC-048: candidateの入力変更で影響する確認だけを戻し、未変更ソースの確認を再利用する。
+
+実装: link:../../tests/unit/test_distribution_materials.py[tests/unit/test_distribution_materials.py] `test_adr_sc_048_distribution_review_reuse`
+
+== ADR-SC-048: test_adr_sc_048_distribution_fetch_hash
+
+ADR-SC-048: candidateの取得をpayloadで置換し、hash一致前の内容を正式cacheへ置かない。
+
+実装: link:../../tests/unit/test_distribution_materials.py[tests/unit/test_distribution_materials.py] `test_adr_sc_048_distribution_fetch_hash`
+
+== ADR-SC-048: test_adr_sc_048_material_zip_roundtrip
+
+ADR-SC-048: candidateのソース付き資料をZIPで運び、過去版・hash・未承認状態を保持する。
+
+実装: link:../../tests/unit/test_distribution_materials.py[tests/unit/test_distribution_materials.py] `test_adr_sc_048_material_zip_roundtrip`
+
+== ADR-SC-031: test_adr_sc_031_serializes_original_reasons_as_inert_text
+
+ADR-SC-031: 変更理由を実行可能なHTMLへ変換せず注釈属性へ保持する。
+
+実装: link:../../tests/unit/test_extractor.py[tests/unit/test_extractor.py] `test_adr_sc_031_serializes_original_reasons_as_inert_text`
+
+== ADR-SC-027: test_adr_sc_027_assigns_display_only_source_node_ids
+
+ADR-SC-027: 主要ブロックと可視本文へ再現可能な抽出元IDを付与する。
+
+実装: link:../../tests/unit/test_extractor.py[tests/unit/test_extractor.py] `test_adr_sc_027_assigns_display_only_source_node_ids`
+
+== ADR-SC-027: test_adr_sc_027_annotates_only_matching_original_nodes
+
+ADR-SC-027: 元HTMLでは対応するsource nodeだけへ安全な注釈を付ける。
+
+実装: link:../../tests/unit/test_extractor.py[tests/unit/test_extractor.py] `test_adr_sc_027_annotates_only_matching_original_nodes`
+
+== ADR-SC-032: test_adr_sc_032_inserts_missing_side_gap_markers_at_block_boundary
+
+ADR-SC-032: 片側にない追加・削除を隣接ブロック境界のガイドで示す。
+
+実装: link:../../tests/unit/test_extractor.py[tests/unit/test_extractor.py] `test_adr_sc_032_inserts_missing_side_gap_markers_at_block_boundary`
+
+== ADR-SC-032: test_adr_sc_032_inserts_valid_gap_marker_row_inside_table
+
+ADR-SC-032: 表行の片側欠落は全列を覆う位置ガイド行で示す。
+
+実装: link:../../tests/unit/test_extractor.py[tests/unit/test_extractor.py] `test_adr_sc_032_inserts_valid_gap_marker_row_inside_table`
+
+== ADR-SC-028: test_adr_sc_028_annotates_inline_text_without_rebuilding_markup
+
+ADR-SC-028: 元インライン構造を維持して削除範囲だけを注釈する。
+
+実装: link:../../tests/unit/test_extractor.py[tests/unit/test_extractor.py] `test_adr_sc_028_annotates_inline_text_without_rebuilding_markup`
+
+== ADR-SC-028: test_adr_sc_028_falls_back_when_normalized_text_does_not_match
+
+ADR-SC-028: 正規化本文が一致しない場合はブロック強調だけを残す。
+
+実装: link:../../tests/unit/test_extractor.py[tests/unit/test_extractor.py] `test_adr_sc_028_falls_back_when_normalized_text_does_not_match`
+
+== ADR-SC-029: test_adr_sc_029_annotates_plain_code_lines_as_safe_text
+
+ADR-SC-029: プレーンなコードへ実在行番号と状態を安全に付与する。
+
+実装: link:../../tests/unit/test_extractor.py[tests/unit/test_extractor.py] `test_adr_sc_029_annotates_plain_code_lines_as_safe_text`
+
+== ADR-SC-029: test_adr_sc_029_falls_back_for_syntax_highlighted_code
+
+ADR-SC-029: 複数DOMノードのコードはブロック強調だけへ戻す。
+
+実装: link:../../tests/unit/test_extractor.py[tests/unit/test_extractor.py] `test_adr_sc_029_falls_back_for_syntax_highlighted_code`
+
+== ADR-SC-030: test_adr_sc_030_annotates_real_table_rows_cells_and_caption
+
+ADR-SC-030: 元の表構造を維持して実在する行・セル・表題だけを注釈する。
+
+実装: link:../../tests/unit/test_extractor.py[tests/unit/test_extractor.py] `test_adr_sc_030_annotates_real_table_rows_cells_and_caption`
+
+== ADR-SC-030: test_adr_sc_030_rejects_missing_or_duplicate_table_cells
+
+ADR-SC-030: セル番号を一意に対応できない場合は行枠だけへ戻す。
+
+実装: link:../../tests/unit/test_extractor.py[tests/unit/test_extractor.py] `test_adr_sc_030_rejects_missing_or_duplicate_table_cells`
+
+== ADR-SC-002: test_adr_sc_002_extracts_article_doc_and_excludes_navigation
+
+ADR-SC-002: article.docを優先し、ナビゲーション要素を除外することを検証する。
+
+実装: link:../../tests/unit/test_extractor.py[tests/unit/test_extractor.py] `test_adr_sc_002_extracts_article_doc_and_excludes_navigation`
+
+== ADR-SC-003: test_adr_sc_003_splits_antora_body_into_review_blocks
+
+ADR-SC-003: 見出し、段落、リスト、表、コードをブロック化できることを検証する。
+
+実装: link:../../tests/unit/test_extractor.py[tests/unit/test_extractor.py] `test_adr_sc_003_splits_antora_body_into_review_blocks`
+
+== ADR-SC-003: test_adr_sc_003_preserves_heading_levels_for_display_and_comparison
+
+ADR-SC-003: h1からh6までのレベルを表示用かつ比較用に保持する。
+
+実装: link:../../tests/unit/test_extractor.py[tests/unit/test_extractor.py] `test_adr_sc_003_preserves_heading_levels_for_display_and_comparison`
+
+== ADR-SC-045: test_adr_sc_045_preserves_six_long_heading_levels_as_display_context
+
+ADR-SC-045: h1-h6の長文階層だけを見出し位置として全文保持する。
+
+実装: link:../../tests/unit/test_extractor.py[tests/unit/test_extractor.py] `test_adr_sc_045_preserves_six_long_heading_levels_as_display_context`
+
+== ADR-SC-015: test_adr_sc_015_extracts_heading_anchor_and_suppresses_self_link
+
+ADR-SC-015: 見出しIDを抽出し、Antora自己リンクだけを通常リンクから除外する。
+
+実装: link:../../tests/unit/test_extractor.py[tests/unit/test_extractor.py] `test_adr_sc_015_extracts_heading_anchor_and_suppresses_self_link`
+
+== ADR-SC-016: test_adr_sc_016_extracts_auxiliary_and_custom_visible_text_without_duplicates
+
+ADR-SC-016: 補助本文と独自HTML可視本文をDOM順かつ重複なしで抽出する。
+
+実装: link:../../tests/unit/test_extractor.py[tests/unit/test_extractor.py] `test_adr_sc_016_extracts_auxiliary_and_custom_visible_text_without_duplicates`
+
+== ADR-SC-017: test_adr_sc_017_extracts_inline_semantics_in_dom_order
+
+ADR-SC-017: インライン要素の意味と通常テキストをDOM順に抽出する。
+
+実装: link:../../tests/unit/test_extractor.py[tests/unit/test_extractor.py] `test_adr_sc_017_extracts_inline_semantics_in_dom_order`
+
+== ADR-SC-017: test_adr_sc_017_detects_nested_font_awesome_icon_change
+
+ADR-SC-017: 標準的なicon wrapper内のFont Awesome class変更を検出する。
+
+実装: link:../../tests/unit/test_extractor.py[tests/unit/test_extractor.py] `test_adr_sc_017_detects_nested_font_awesome_icon_change`
+
+== ADR-SC-018: test_adr_sc_018_extracts_normalized_block_structure_metadata
+
+ADR-SC-018: リスト、コード、表、区切りの構造情報を固定キーへ正規化する。
+
+実装: link:../../tests/unit/test_extractor.py[tests/unit/test_extractor.py] `test_adr_sc_018_extracts_normalized_block_structure_metadata`
+
+== ADR-SC-018: test_adr_sc_018_ignores_unrelated_layout_classes_and_styles
+
+ADR-SC-018: AsciiDocの意味に無関係なclassとstyleを比較値へ含めない。
+
+実装: link:../../tests/unit/test_extractor.py[tests/unit/test_extractor.py] `test_adr_sc_018_ignores_unrelated_layout_classes_and_styles`
+
+== ADR-SC-019: test_adr_sc_019_extracts_nested_list_items_with_display_hierarchy
+
+ADR-SC-019: 入れ子リストを重複しない項目単位と階層情報へ分ける。
+
+実装: link:../../tests/unit/test_extractor.py[tests/unit/test_extractor.py] `test_adr_sc_019_extracts_nested_list_items_with_display_hierarchy`
+
+== ADR-SC-003: test_adr_sc_003_extracts_non_text_and_reference_blocks
+
+ADR-SC-003: 非テキスト要素と参照属性をブロック化できることを検証する。
+
+実装: link:../../tests/unit/test_extractor.py[tests/unit/test_extractor.py] `test_adr_sc_003_extracts_non_text_and_reference_blocks`
+
+== ADR-SC-003: test_adr_sc_003_keeps_natural_link_text_and_table_cell_positions
+
+ADR-SC-003: 比較用サマリーと自然なリンク表示データを分離できることを検証する。
+
+実装: link:../../tests/unit/test_extractor.py[tests/unit/test_extractor.py] `test_adr_sc_003_keeps_natural_link_text_and_table_cell_positions`
+
+== ADR-SC-022: test_adr_sc_022_extracts_table_cell_block_structure
+
+ADR-SC-022: 表セルの段落・リスト・改行を意味セグメントへ変換する。
+
+実装: link:../../tests/unit/test_extractor.py[tests/unit/test_extractor.py] `test_adr_sc_022_extracts_table_cell_block_structure`
+
+== ADR-SC-009: test_adr_sc_009_matches_identical_html_and_local_images
+
+ADR-SC-009: HTMLと本文内ローカル画像が同一なら早期一致と判定する。
+
+実装: link:../../tests/unit/test_fingerprint.py[tests/unit/test_fingerprint.py] `test_adr_sc_009_matches_identical_html_and_local_images`
+
+== ADR-SC-009: test_adr_sc_009_detects_changed_missing_and_srcset_images
+
+ADR-SC-009: srcset内容変更と画像の片側欠落を早期不一致として検出する。
+
+実装: link:../../tests/unit/test_fingerprint.py[tests/unit/test_fingerprint.py] `test_adr_sc_009_detects_changed_missing_and_srcset_images`
+
+== ADR-SC-009: test_adr_sc_009_falls_back_for_unsafe_or_unreadable_local_references
+
+ADR-SC-009: サイト外参照と読取失敗では安全側へフォールバックする。
+
+実装: link:../../tests/unit/test_fingerprint.py[tests/unit/test_fingerprint.py] `test_adr_sc_009_falls_back_for_unsafe_or_unreadable_local_references`
+
+== ADR-SC-009: test_adr_sc_009_ignores_external_and_embedded_images
+
+ADR-SC-009: 外部URLを取得せずdata URLはHTMLハッシュだけで判定する。
+
+実装: link:../../tests/unit/test_fingerprint.py[tests/unit/test_fingerprint.py] `test_adr_sc_009_ignores_external_and_embedded_images`
+
+== ADR-SC-009: test_adr_sc_009_reuses_cached_file_fingerprints
+
+ADR-SC-009: 同じ実ファイルのSHA-256計算を比較実行内で再利用する。
+
+実装: link:../../tests/unit/test_fingerprint.py[tests/unit/test_fingerprint.py] `test_adr_sc_009_reuses_cached_file_fingerprints`
+
+== ADR-SC-010: test_adr_sc_010_detects_repository_and_creates_snapshots
+
+ADR-SC-010: HEAD版と現在版を同じGitリポジトリから複製する。
+
+実装: link:../../tests/unit/test_git_asciidoc.py[tests/unit/test_git_asciidoc.py] `test_adr_sc_010_detects_repository_and_creates_snapshots`
+
+== ADR-SC-010: test_adr_sc_010_includes_staged_unstaged_and_untracked_files
+
+ADR-SC-010: 現在版へstaged・unstaged・非ignore未追跡を含める。
+
+実装: link:../../tests/unit/test_git_asciidoc.py[tests/unit/test_git_asciidoc.py] `test_adr_sc_010_includes_staged_unstaged_and_untracked_files`
+
+== ADR-SC-010: test_adr_sc_010_rejects_ignored_outside_and_unsafe_paths
+
+ADR-SC-010: ignore、リポジトリ外参照、危険なtarパスを拒否する。
+
+実装: link:../../tests/unit/test_git_asciidoc.py[tests/unit/test_git_asciidoc.py] `test_adr_sc_010_rejects_ignored_outside_and_unsafe_paths`
+
+== ADR-SC-010: test_adr_sc_010_hides_windows_git_comparison_processes
+
+ADR-SC-010: Git共通実行へWindows非表示起動フラグを渡す。
+
+実装: link:../../tests/unit/test_git_asciidoc.py[tests/unit/test_git_asciidoc.py] `test_adr_sc_010_hides_windows_git_comparison_processes`
+
+== ADR-SC-034: test_adr_sc_034_preserves_degraded_side_path_and_diagnostics
+
+ADR-SC-034: 片側または両側のdegraded情報をセッションとログへ残す。
+
+実装: link:../../tests/unit/test_git_asciidoc.py[tests/unit/test_git_asciidoc.py] `test_adr_sc_034_preserves_degraded_side_path_and_diagnostics`
+
+== ADR-SC-034: test_adr_sc_034_discards_single_document_snapshot_when_one_side_fails
+
+ADR-SC-034: 単一文書の片側failedでセッションと一時結果を破棄する。
+
+実装: link:../../tests/unit/test_git_asciidoc.py[tests/unit/test_git_asciidoc.py] `test_adr_sc_034_discards_single_document_snapshot_when_one_side_fails`
+
+== ADR-SC-013: test_adr_sc_013_detects_supported_missing_and_unsupported_git
+
+ADR-SC-013: OS固有suffixとGit利用不可の区分を検証する。
+
+実装: link:../../tests/unit/test_git_capability.py[tests/unit/test_git_capability.py] `test_adr_sc_013_detects_supported_missing_and_unsupported_git`
+
+== ADR-SC-013: test_adr_sc_013_requires_git_with_actionable_message
+
+ADR-SC-013: Git直指定を再起動案内付きで拒否することを検証する。
+
+実装: link:../../tests/unit/test_git_capability.py[tests/unit/test_git_capability.py] `test_adr_sc_013_requires_git_with_actionable_message`
+
+== ADR-SC-013: test_adr_sc_013_hides_windows_git_capability_process
+
+ADR-SC-013: 起動時Git確認へWindows非表示起動フラグを渡す。
+
+実装: link:../../tests/unit/test_git_capability.py[tests/unit/test_git_capability.py] `test_adr_sc_013_hides_windows_git_capability_process`
+
+== ADR-SC-012: test_adr_sc_012_resolves_refs_and_detects_direct_adoc_changes
+
+ADR-SC-012: refを解決し、直接A/M/Dとなった.adocだけを抽出する。
+
+実装: link:../../tests/unit/test_git_revision_comparison.py[tests/unit/test_git_revision_comparison.py] `test_adr_sc_012_resolves_refs_and_detects_direct_adoc_changes`
+
+== ADR-SC-012: test_adr_sc_012_resolves_head_for_both_sides_and_rejects_unborn_head
+
+ADR-SC-012: 両入力とdetached HEADを解決し、unborn HEADを拒否する。
+
+実装: link:../../tests/unit/test_git_revision_comparison.py[tests/unit/test_git_revision_comparison.py] `test_adr_sc_012_resolves_head_for_both_sides_and_rejects_unborn_head`
+
+== ADR-SC-012: test_adr_sc_012_freezes_resolved_commit_when_head_or_branch_moves
+
+ADR-SC-012: HEAD・branch移動後も解決済みcommitで展開する。
+
+実装: link:../../tests/unit/test_git_revision_comparison.py[tests/unit/test_git_revision_comparison.py] `test_adr_sc_012_freezes_resolved_commit_when_head_or_branch_moves`
+
+== ADR-SC-012: test_adr_sc_012_rejects_ambiguous_and_unsafe_revisions
+
+ADR-SC-012: 同名branch/tag、未許可ref、非通常.adocを対象外にする。
+
+実装: link:../../tests/unit/test_git_revision_comparison.py[tests/unit/test_git_revision_comparison.py] `test_adr_sc_012_rejects_ambiguous_and_unsafe_revisions`
+
+== ADR-SC-012: test_adr_sc_012_prepares_multiple_pages_without_mutating_repository
+
+ADR-SC-012: 複数ページを変換し、元リポジトリ状態を変更しない。
+
+実装: link:../../tests/unit/test_git_revision_comparison.py[tests/unit/test_git_revision_comparison.py] `test_adr_sc_012_prepares_multiple_pages_without_mutating_repository`
+
+== ADR-SC-034: test_adr_sc_034_keeps_degraded_reports_for_multiple_documents
+
+ADR-SC-034: 複数文書でもdegradedの側・パス・診断を保持して継続する。
+
+実装: link:../../tests/unit/test_git_revision_comparison.py[tests/unit/test_git_revision_comparison.py] `test_adr_sc_034_keeps_degraded_reports_for_multiple_documents`
+
+== ADR-SC-035: test_adr_sc_035_keeps_partial_results_when_document_conversion_fails
+
+ADR-SC-035: 片側の失敗を記録し、残りの文書を最後まで変換する。
+
+実装: link:../../tests/unit/test_git_revision_comparison.py[tests/unit/test_git_revision_comparison.py] `test_adr_sc_035_keeps_partial_results_when_document_conversion_fails`
+
+== ADR-SC-035: test_adr_sc_035_keeps_session_when_all_documents_fail
+
+ADR-SC-035: 全件failedでも理由を持つ比較セッションを確定する。
+
+実装: link:../../tests/unit/test_git_revision_comparison.py[tests/unit/test_git_revision_comparison.py] `test_adr_sc_035_keeps_session_when_all_documents_fail`
+
+== ADR-SC-035: test_adr_sc_035_discards_snapshot_for_shared_runtime_failure
+
+ADR-SC-035: 共通ランタイム障害では比較全体と一時結果を破棄する。
+
+実装: link:../../tests/unit/test_git_revision_comparison.py[tests/unit/test_git_revision_comparison.py] `test_adr_sc_035_discards_snapshot_for_shared_runtime_failure`
+
+== ADR-SC-012: test_adr_sc_012_rejects_broken_ref_without_falling_back
+
+ADR-SC-012: 同名refの一方が欠損commitを指しても他方を採用しない。
+
+実装: link:../../tests/unit/test_git_revision_comparison.py[tests/unit/test_git_revision_comparison.py] `test_adr_sc_012_rejects_broken_ref_without_falling_back`
+
+== ADR-SC-012: test_adr_sc_012_rejects_ref_probe_and_commit_resolution_failures
+
+ADR-SC-012: 存在確認・既存ref解決・空応答・HEAD障害を送出する。
+
+実装: link:../../tests/unit/test_git_revision_comparison.py[tests/unit/test_git_revision_comparison.py] `test_adr_sc_012_rejects_ref_probe_and_commit_resolution_failures`
+
+== ADR-SC-012: test_adr_sc_012_hides_windows_git_revision_processes
+
+ADR-SC-012: ref解決もWindows非表示Git共通実行を使用する。
+
+実装: link:../../tests/unit/test_git_revision_comparison.py[tests/unit/test_git_revision_comparison.py] `test_adr_sc_012_hides_windows_git_revision_processes`
+
+== ADR-SC-050: test_adr_sc_050_extracts_number_comparison_information
+
+ADR-SC-050: 全階層と番号段数で表示を残し、番号なし比較を生成する。
+
+実装: link:../../tests/unit/test_heading_numbers.py[tests/unit/test_heading_numbers.py] `test_adr_sc_050_extracts_number_comparison_information`
+
+== ADR-SC-050: test_adr_sc_050_preserves_non_number_changes
+
+ADR-SC-050: 番号だけを無視し、本文・階層・意味と対象外の数値を維持する。
+
+実装: link:../../tests/unit/test_heading_numbers.py[tests/unit/test_heading_numbers.py] `test_adr_sc_050_preserves_non_number_changes`
+
+== ADR-SC-050: test_adr_sc_050_aligns_renumbered_sections
+
+ADR-SC-050: 章追加・削除でずれた後続見出しを整列し、正規IDを保持する。
+
+実装: link:../../tests/unit/test_heading_numbers.py[tests/unit/test_heading_numbers.py] `test_adr_sc_050_aligns_renumbered_sections`
+
+== ADR-SC-006: test_adr_sc_006_configures_file_logging_from_custom_module
+
+ADR-SC-006: 専用モジュールからファイルログを設定できることを検証する。
+
+実装: link:../../tests/unit/test_logging_config.py[tests/unit/test_logging_config.py] `test_adr_sc_006_configures_file_logging_from_custom_module`
+
+== ADR-SC-046: test_adr_sc_046_converts_markdown_and_detects_semantics
+
+ADR-SC-046: 拡張構文と共通のチェック状態・取り消し線差分を検出する。
+
+実装: link:../../tests/unit/test_markdown.py[tests/unit/test_markdown.py] `test_adr_sc_046_converts_markdown_and_detects_semantics`
+
+== ADR-SC-046: test_adr_sc_046_validates_paths_and_preserves_references
+
+ADR-SC-046: 参照・見出しID・空文書と安全な入出力パスを確認する。
+
+実装: link:../../tests/unit/test_markdown.py[tests/unit/test_markdown.py] `test_adr_sc_046_validates_paths_and_preserves_references`
+
+== ADR-SC-046: test_adr_sc_046_compares_head_and_mixed_revisions
+
+ADR-SC-046: 混在文書の追加・変更・削除とHEAD対作業内容を比較する。
+
+実装: link:../../tests/unit/test_markdown.py[tests/unit/test_markdown.py] `test_adr_sc_046_compares_head_and_mixed_revisions`
+
+== ADR-SC-046: test_adr_sc_046_cli_accepts_document_file_alias
+
+ADR-SC-046: 新しい文書入力と旧CLI aliasでMarkdownを指定できる。
+
+実装: link:../../tests/unit/test_markdown.py[tests/unit/test_markdown.py] `test_adr_sc_046_cli_accepts_document_file_alias`
+
+== ADR-SC-041: test_adr_sc_041_normalizes_release_version_for_msix
+
+ADR-SC-041: リリース版を4要素のMSIX Versionへ正規化する。
+
+実装: link:../../tests/unit/test_msix.py[tests/unit/test_msix.py] `test_adr_sc_041_normalizes_release_version_for_msix`
+
+== ADR-SC-041: test_adr_sc_041_generates_manifest_with_external_identity_and_assets
+
+ADR-SC-041: 外部Identityを展開し、manifest参照がstaging内に存在する。
+
+実装: link:../../tests/unit/test_msix.py[tests/unit/test_msix.py] `test_adr_sc_041_generates_manifest_with_external_identity_and_assets`
+
+== ADR-SC-041: test_adr_sc_041_rejects_invalid_identity_and_missing_reference
+
+ADR-SC-041: 不正なIdentityと欠落したstaging参照を拒否する。
+
+実装: link:../../tests/unit/test_msix.py[tests/unit/test_msix.py] `test_adr_sc_041_rejects_invalid_identity_and_missing_reference`
+
+== ADR-SC-041: test_adr_sc_041_msix_png_assets_have_manifest_dimensions
+
+ADR-SC-041: manifestが参照するPNG資産を所定サイズで保持する。
+
+実装: link:../../tests/unit/test_msix.py[tests/unit/test_msix.py] `test_adr_sc_041_msix_png_assets_have_manifest_dimensions`
+
+== ADR-SC-041: test_adr_sc_041_signature_policy_and_registration_rollback
+
+ADR-SC-041: 未信頼ルートだけを許容し、登録後の署名障害では証明書を削除する。
+
+実装: link:../../tests/unit/test_msix.py[tests/unit/test_msix.py] `test_adr_sc_041_signature_policy_and_registration_rollback`
+
+== ADR-SC-048: test_adr_sc_048_licenses_are_current_and_safe
+
+ADR-SC-048: 同梱通知の整合性、比較なしの表示、HTML非実行を確認する。
+
+実装: link:../../tests/unit/test_oss_licenses.py[tests/unit/test_oss_licenses.py] `test_adr_sc_048_licenses_are_current_and_safe`
+
+== ADR-SC-005: test_adr_sc_005_saves_lists_and_resolves_comments
+
+ADR-SC-005: コメント保存、再取得、resolved切り替えを検証する。
+
+実装: link:../../tests/unit/test_repository.py[tests/unit/test_repository.py] `test_adr_sc_005_saves_lists_and_resolves_comments`
+
+== ADR-SC-042: test_adr_sc_042_switches_comment_status_without_changing_comment_identity
+
+ADR-SC-042: 状態と更新日時だけを変更し別コメントを維持する。
+
+実装: link:../../tests/unit/test_repository.py[tests/unit/test_repository.py] `test_adr_sc_042_switches_comment_status_without_changing_comment_identity`
+
+== ADR-SC-039: test_adr_sc_039_updates_and_deletes_only_target_comment
+
+ADR-SC-039: 本文だけの更新と対象コメントだけの削除を検証する。
+
+実装: link:../../tests/unit/test_repository.py[tests/unit/test_repository.py] `test_adr_sc_039_updates_and_deletes_only_target_comment`
+
+== ADR-SC-025: test_adr_sc_025_persists_review_settings_with_product_defaults
+
+ADR-SC-025: 差分検出設定の製品初期値とSQLite永続化を検証する。
+
+実装: link:../../tests/unit/test_repository.py[tests/unit/test_repository.py] `test_adr_sc_025_persists_review_settings_with_product_defaults`
+
+== ADR-SC-050: test_adr_sc_050_migrates_number_setting_without_losing_comments
+
+ADR-SC-050: 旧DBで欠けた番号設定をOFFにし、保存値とコメントを保つ。
+
+実装: link:../../tests/unit/test_repository.py[tests/unit/test_repository.py] `test_adr_sc_050_migrates_number_setting_without_losing_comments`
+
+== ADR-SC-036: test_adr_sc_036_writes_versioned_manifest_and_verifiable_hashes
+
+ADR-SC-036: 保存形式と各ファイル・全体ハッシュを検証できる。
+
+実装: link:../../tests/unit/test_review_package.py[tests/unit/test_review_package.py] `test_adr_sc_036_writes_versioned_manifest_and_verifiable_hashes`
+
+== ADR-SC-036: test_adr_sc_036_rejects_unsafe_entries_without_partial_archive
+
+ADR-SC-036: 危険な内部パスを拒否し不完全なZIPを残さない。
+
+実装: link:../../tests/unit/test_review_package.py[tests/unit/test_review_package.py] `test_adr_sc_036_rejects_unsafe_entries_without_partial_archive`
+
+== ADR-SC-037: test_adr_sc_037_sanitizes_original_html_and_copies_local_assets
+
+ADR-SC-037: 元HTMLの能動要素を除きサイト内資産だけを同梱する。
+
+実装: link:../../tests/unit/test_review_package_original.py[tests/unit/test_review_package_original.py] `test_adr_sc_037_sanitizes_original_html_and_copies_local_assets`
+
+== ADR-SC-037: test_adr_sc_037_sanitizes_css_and_deduplicates_assets
+
+ADR-SC-037: CSS外部参照を除き同一ローカル資産を重複排除する。
+
+実装: link:../../tests/unit/test_review_package_original.py[tests/unit/test_review_package_original.py] `test_adr_sc_037_sanitizes_css_and_deduplicates_assets`
+
+== ADR-SC-037: test_adr_sc_037_sanitizes_svg_and_preserves_local_references
+
+ADR-SC-037: SVGの能動要素を除きローカル参照とfragmentを保つ。
+
+実装: link:../../tests/unit/test_review_package_original.py[tests/unit/test_review_package_original.py] `test_adr_sc_037_sanitizes_svg_and_preserves_local_references`
+
+== ADR-SC-037: test_adr_sc_037_rewrites_only_asset_urls_for_original_srcdoc
+
+ADR-SC-037: srcdoc変換で資産URL以外の利用者コンテンツを維持する。
+
+実装: link:../../tests/unit/test_review_package_original.py[tests/unit/test_review_package_original.py] `test_adr_sc_037_rewrites_only_asset_urls_for_original_srcdoc`
+
+== ADR-SC-048: test_adr_sc_048_rust_notice_input_changes
+
+ADR-SC-048: tmp_pathのchangeで親wheel・policy・lock・通知の不整合を検出する。
+
+実装: link:../../tests/unit/test_rust_notices.py[tests/unit/test_rust_notices.py] `test_adr_sc_048_rust_notice_input_changes`
+
+== ADR-SC-048: test_adr_sc_048_rust_dependency_roles
+
+ADR-SC-048: 通常・build・proc macroと共通依存を分け、devだけの依存へ到達しない。
+
+実装: link:../../tests/unit/test_rust_notices.py[tests/unit/test_rust_notices.py] `test_adr_sc_048_rust_dependency_roles`
+
+== ADR-SC-014: test_adr_sc_014_antora_fixture_matches_sample_sources_and_status_baseline
+
+ADR-SC-014: Antora生成fixtureが現行ソースと10ページの状態基準に一致することを検証する。
+
+実装: link:../../tests/unit/test_samples.py[tests/unit/test_samples.py] `test_adr_sc_014_antora_fixture_matches_sample_sources_and_status_baseline`
+
+== ADR-SC-016: test_adr_sc_016_edge_case_sample_detects_auxiliary_visible_text_changes
+
+ADR-SC-016: 固定Antoraサンプルから補助本文と独自HTML本文を抽出する。
+
+実装: link:../../tests/unit/test_samples.py[tests/unit/test_samples.py] `test_adr_sc_016_edge_case_sample_detects_auxiliary_visible_text_changes`
+
+== ADR-SC-017: test_adr_sc_017_edge_case_sample_detects_inline_semantics_and_image_position
+
+ADR-SC-017: 固定サンプルの強調、改行、インライン画像位置を検出する。
+
+実装: link:../../tests/unit/test_samples.py[tests/unit/test_samples.py] `test_adr_sc_017_edge_case_sample_detects_inline_semantics_and_image_position`
+
+== ADR-SC-018: test_adr_sc_018_edge_case_sample_detects_block_structure_metadata
+
+ADR-SC-018: 固定Antoraサンプルからリスト、コード、表、区切りの構造差分を検出する。
+
+実装: link:../../tests/unit/test_samples.py[tests/unit/test_samples.py] `test_adr_sc_018_edge_case_sample_detects_block_structure_metadata`
+
+== ADR-SC-019: test_adr_sc_019_edge_case_sample_preserves_list_hierarchy_and_table_boundaries
+
+ADR-SC-019: 固定sampleで子項目と隣接表の境界情報を保持する。
+
+実装: link:../../tests/unit/test_samples.py[tests/unit/test_samples.py] `test_adr_sc_019_edge_case_sample_preserves_list_hierarchy_and_table_boundaries`
+
+== ADR-SC-020: test_adr_sc_020_edge_case_sample_highlights_only_japanese_insert
+
+ADR-SC-020: 固定sampleの日本語文で追加された短い範囲だけを強調する。
+
+実装: link:../../tests/unit/test_samples.py[tests/unit/test_samples.py] `test_adr_sc_020_edge_case_sample_highlights_only_japanese_insert`
+
+== ADR-SC-021: test_adr_sc_021_edge_case_sample_marks_only_changed_code_line
+
+ADR-SC-021: 固定sampleのコード変更・追加・削除を行番号付きで表示する。
+
+実装: link:../../tests/unit/test_samples.py[tests/unit/test_samples.py] `test_adr_sc_021_edge_case_sample_marks_only_changed_code_line`
+
+== ADR-SC-014: test_adr_sc_014_minimal_html_behaviors_match_documented_counts
+
+ADR-SC-014: 代表最小HTMLの10ページがmodified 7件とunchanged 3件になることを検証する。
+
+実装: link:../../tests/unit/test_samples.py[tests/unit/test_samples.py] `test_adr_sc_014_minimal_html_behaviors_match_documented_counts`
+
+== ADR-SC-007: test_adr_sc_007_many_diffs_sample_has_multiple_page_statuses
+
+ADR-SC-007: many-diffsサンプルで複数状態のページ一覧を表示できることを検証する。
+
+実装: link:../../tests/unit/test_samples.py[tests/unit/test_samples.py] `test_adr_sc_007_many_diffs_sample_has_multiple_page_statuses`
+
+== ADR-SC-001: test_adr_sc_001_matches_html_paths_by_relative_path
+
+ADR-SC-001: old/new配下のHTMLを相対パスで突き合わせられることを検証する。
+
+実装: link:../../tests/unit/test_scanner.py[tests/unit/test_scanner.py] `test_adr_sc_001_matches_html_paths_by_relative_path`
+
+== ADR-SC-007: test_adr_sc_007_shows_page_list_and_full_context_diff_detail
+
+ADR-SC-007: 初期画面から変更ページ一覧と全文差分詳細を表示できることを検証する。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_007_shows_page_list_and_full_context_diff_detail`
+
+== ADR-SC-045: test_adr_sc_045_renders_file_and_full_heading_context_on_review_views
+
+ADR-SC-045: 差分詳細・元画面比較へファイルと6階層の全文を表示する。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_045_renders_file_and_full_heading_context_on_review_views`
+
+== ADR-SC-045: test_adr_sc_045_preserves_1024_path_escaping_and_git_source_mapping
+
+ADR-SC-045: 1024文字パスを保持し、Git比較ではAsciiDoc相対パスを使う。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_045_preserves_1024_path_escaping_and_git_source_mapping`
+
+== ADR-SC-007: test_adr_sc_007_renders_diff_navigation_contract_and_unique_targets
+
+ADR-SC-007: 差分件数と一意な移動対象のHTML契約が一致することを検証する。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_007_renders_diff_navigation_contract_and_unique_targets`
+
+== ADR-SC-044: test_adr_sc_044_renders_diff_block_comment_counts
+
+ADR-SC-044: 差分詳細だけにブロック別の全コメント件数を出力する。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_044_renders_diff_block_comment_counts`
+
+== ADR-SC-007: test_adr_sc_007_preserves_valid_navigation_fragment_after_comment
+
+ADR-SC-007: コメント保存後は安全な表示用fragmentだけを復元する。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_007_preserves_valid_navigation_fragment_after_comment`
+
+== ADR-SC-007: test_adr_sc_007_renders_heading_levels_with_safe_review_markup
+
+ADR-SC-007: 見出しレベルを安全なレビュー画面用マークアップで表示する。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_007_renders_heading_levels_with_safe_review_markup`
+
+== ADR-SC-007: test_adr_sc_007_detects_heading_level_only_change_as_modified
+
+ADR-SC-007: 見出しレベルだけの変更を文書階層の差分として検出する。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_007_detects_heading_level_only_change_as_modified`
+
+== ADR-SC-015: test_adr_sc_015_renders_safe_heading_anchor_change_without_link_duplicate
+
+ADR-SC-015: 見出しID変更を非クリック表示し、自己リンク差分を重複表示しない。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_015_renders_safe_heading_anchor_change_without_link_duplicate`
+
+== ADR-SC-025: test_adr_sc_025_applies_global_and_page_diff_detection_settings
+
+ADR-SC-025: 全体設定とページ上書きを件数・専用表示・URLへ適用する。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_025_applies_global_and_page_diff_detection_settings`
+
+== ADR-SC-050: test_adr_sc_050_preserves_number_settings_and_hidden_comments
+
+ADR-SC-050: 番号検出の初期値、全体保存とページ上書きを確認する。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_050_preserves_number_settings_and_hidden_comments`
+
+== ADR-SC-025: test_adr_sc_025_preserves_hidden_comments_and_normalizes_page_settings
+
+ADR-SC-025: 非表示コメントを保持し、不正設定を全体設定へ正規化する。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_025_preserves_hidden_comments_and_normalizes_page_settings`
+
+== ADR-SC-040: test_adr_sc_040_counts_only_comments_for_current_canonical_diffs
+
+ADR-SC-040: 現在の正規差分IDに紐づくコメントだけを件数表示する。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_040_counts_only_comments_for_current_canonical_diffs`
+
+== ADR-SC-016: test_adr_sc_016_escapes_custom_visible_text_and_excludes_hidden_content
+
+ADR-SC-016: 独自HTML可視本文をエスケープし、実行用・非表示内容を除外する。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_016_escapes_custom_visible_text_and_excludes_hidden_content`
+
+== ADR-SC-007: test_adr_sc_007_shows_application_version_in_common_header
+
+ADR-SC-007: 全Web UI画面の共通ヘッダーへバージョンを表示する。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_007_shows_application_version_in_common_header`
+
+== ADR-SC-007: test_adr_sc_007_logs_page_summary_timings
+
+ADR-SC-007: ページ一覧作成のフェーズ別処理時間をログへ出力できることを検証する。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_007_logs_page_summary_timings`
+
+== ADR-SC-007: test_adr_sc_007_can_include_unchanged_pages_with_status_filter
+
+ADR-SC-007: 状態フィルターでunchangedを含めてページ一覧を表示できることを検証する。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_007_can_include_unchanged_pages_with_status_filter`
+
+== ADR-SC-007: test_adr_sc_007_preserves_status_filter_through_detail_page
+
+ADR-SC-007: 詳細画面とコメント保存後に状態フィルターを維持できることを検証する。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_007_preserves_status_filter_through_detail_page`
+
+== ADR-SC-007: test_adr_sc_007_switches_diff_display_mode_and_preserves_it
+
+ADR-SC-007: changed表示モードの切替、正規化、画面遷移後の維持を検証する。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_007_switches_diff_display_mode_and_preserves_it`
+
+== ADR-SC-007: test_adr_sc_007_serves_original_pages_from_detail_links
+
+ADR-SC-007: 差分詳細から変更前後のオリジナルHTMLを表示できることを検証する。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_007_serves_original_pages_from_detail_links`
+
+== ADR-SC-007: test_adr_sc_007_shows_original_compare_with_iframes_and_preserves_filter
+
+ADR-SC-007: 元画面比較で変更前後iframeと状態フィルターを表示できることを検証する。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_007_shows_original_compare_with_iframes_and_preserves_filter`
+
+== ADR-SC-007: test_adr_sc_007_shows_missing_side_in_original_compare
+
+ADR-SC-007: 追加・削除ページの元画面比較で存在しない側を表示できることを検証する。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_007_shows_missing_side_in_original_compare`
+
+== ADR-SC-027: test_adr_sc_027_renders_filtered_original_block_annotations
+
+ADR-SC-027: 元画面へ側別状態を付け、設定対象外の差分を除外する。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_027_renders_filtered_original_block_annotations`
+
+== ADR-SC-027: test_adr_sc_027_preserves_original_file_and_security_contract
+
+ADR-SC-027: 元ファイル、sandbox、CSP、サイトルート検証を維持する。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_027_preserves_original_file_and_security_contract`
+
+== ADR-SC-028: test_adr_sc_028_builds_original_inline_text_annotations
+
+ADR-SC-028: 通常文章だけへ既存規則の細粒度差分を付与する。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_028_builds_original_inline_text_annotations`
+
+== ADR-SC-029: test_adr_sc_029_builds_original_code_line_annotations
+
+ADR-SC-029: 元画面へ実在コード行の側別状態と元行番号を付ける。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_029_builds_original_code_line_annotations`
+
+== ADR-SC-029: test_adr_sc_029_reuses_large_code_alignment_limits
+
+ADR-SC-029: 元画面用行列も既存の大規模コード回避結果を再利用する。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_029_reuses_large_code_alignment_limits`
+
+== ADR-SC-030: test_adr_sc_030_builds_original_table_row_cell_and_caption_annotations
+
+ADR-SC-030: 連続表の境界と複合セルを維持して側別注釈を生成する。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_030_builds_original_table_row_cell_and_caption_annotations`
+
+== ADR-SC-031: test_adr_sc_031_builds_original_attribute_structure_and_asset_reasons
+
+ADR-SC-031: 属性、構造、画像内容の理由を設定適用後の注釈へ安全に載せる。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_031_builds_original_attribute_structure_and_asset_reasons`
+
+== ADR-SC-031: test_adr_sc_031_hides_disabled_anchor_and_link_reasons
+
+ADR-SC-031: ページ設定で無効なアンカーとリンク理由を元画面へ出さない。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_031_hides_disabled_anchor_and_link_reasons`
+
+== ADR-SC-031: test_adr_sc_031_explains_added_unavailable_image
+
+ADR-SC-031: 追加画像の確認不能理由と参照情報を段階表示へ渡す。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_031_explains_added_unavailable_image`
+
+== ADR-SC-032: test_adr_sc_032_renders_original_navigation_comments_and_return_contract
+
+ADR-SC-032: 元画面へ一意な移動対象、コメント、保存状態を描画する。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_032_renders_original_navigation_comments_and_return_contract`
+
+== ADR-SC-032: test_adr_sc_032_enables_first_for_single_difference
+
+ADR-SC-032: 差分1件でも初期HTMLの先頭操作を有効にする。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_032_enables_first_for_single_difference`
+
+== ADR-SC-032: test_adr_sc_032_saves_original_comment_and_preserves_selection
+
+ADR-SC-032: 元画面のコメント保存後も設定と選択位置へ復帰する。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_032_saves_original_comment_and_preserves_selection`
+
+== ADR-SC-032: test_adr_sc_032_handles_zero_and_missing_side
+
+ADR-SC-032: 差分0件と追加・削除ページの片側対象を安全に表示する。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_032_handles_zero_and_missing_side`
+
+== ADR-SC-032: test_adr_sc_032_renders_missing_block_position_guides_on_both_sides
+
+ADR-SC-032: 追加・削除ブロックの欠落側へ同じ差分番号の位置ガイドを付ける。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_032_renders_missing_block_position_guides_on_both_sides`
+
+== ADR-SC-033: test_adr_sc_033_renders_original_review_info_visibility_contract
+
+ADR-SC-033: レビュー領域の表示状態をURL、画面、保存後へ維持する。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_033_renders_original_review_info_visibility_contract`
+
+== ADR-SC-007: test_adr_sc_007_rejects_original_page_outside_site_root
+
+ADR-SC-007: オリジナルHTML表示でサイト外のパスを拒否できることを検証する。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_007_rejects_original_page_outside_site_root`
+
+== ADR-SC-007: test_adr_sc_007_renders_table_rows_as_html_table
+
+ADR-SC-007: 差分詳細で表全体を維持して変更セルを強調できることを検証する。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_007_renders_table_rows_as_html_table`
+
+== ADR-SC-007: test_adr_sc_007_aligns_inserted_and_deleted_table_columns
+
+ADR-SC-007: 列追加・削除後の同一セルを整列し、対象セルだけを強調できることを検証する。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_007_aligns_inserted_and_deleted_table_columns`
+
+== ADR-SC-017: test_adr_sc_017_marks_inline_semantic_table_cell_as_changed
+
+ADR-SC-017: 表セル本文が同じでもインライン意味変更セルだけを強調する。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_017_marks_inline_semantic_table_cell_as_changed`
+
+== ADR-SC-018: test_adr_sc_018_renders_safe_structure_changes_and_marks_table_cell
+
+ADR-SC-018: 構造変更を安全なラベルで表示し、変更セルだけを強調する。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_018_renders_safe_structure_changes_and_marks_table_cell`
+
+== ADR-SC-019: test_adr_sc_019_renders_nested_list_and_adjacent_tables_as_separate_units
+
+ADR-SC-019: 子項目だけを強調し、隣接表をタイトル付きで分割する。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_019_renders_nested_list_and_adjacent_tables_as_separate_units`
+
+== ADR-SC-007: test_adr_sc_007_keeps_table_links_matched_after_column_shift
+
+ADR-SC-007: 列追加でセル位置がずれたリンクを追加・削除へ分解しないことを検証する。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_007_keeps_table_links_matched_after_column_shift`
+
+== ADR-SC-007: test_adr_sc_007_renders_image_asset_previews
+
+ADR-SC-007: 画像差分で変更前後のローカル画像プレビューを表示できることを検証する。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_007_renders_image_asset_previews`
+
+== ADR-SC-007: test_adr_sc_007_detects_image_binary_change_with_same_src
+
+ADR-SC-007: 同じsrcの画像ファイル内容変更を差分として検出できることを検証する。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_007_detects_image_binary_change_with_same_src`
+
+== ADR-SC-007: test_adr_sc_007_ignores_identical_image_binary_content
+
+ADR-SC-007: 同じ画像ファイル内容は画像バイナリ差分として扱わないことを検証する。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_007_ignores_identical_image_binary_content`
+
+== ADR-SC-007: test_adr_sc_007_shows_image_preview_placeholders
+
+ADR-SC-007: リンク切れや外部画像で理由付きプレースホルダーを表示できることを検証する。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_007_shows_image_preview_placeholders`
+
+== ADR-SC-007: test_adr_sc_007_summarizes_added_and_deleted_images
+
+ADR-SC-007: 画像の追加と削除を対象画像パス付きで要約表示できることを検証する。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_007_summarizes_added_and_deleted_images`
+
+== ADR-SC-007: test_adr_sc_007_highlights_inline_text_diff_segments
+
+ADR-SC-007: 通常文章の追加語句と削除語句をエスケープして強調できることを検証する。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_007_highlights_inline_text_diff_segments`
+
+== ADR-SC-020: test_adr_sc_020_limits_japanese_character_fallback_to_plain_text
+
+ADR-SC-020: 日本語だけを文字単位にし、ASCII、URL、非本文を従来単位に保つ。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_020_limits_japanese_character_fallback_to_plain_text`
+
+== ADR-SC-021: test_adr_sc_021_builds_safe_code_line_diff_with_original_line_numbers
+
+ADR-SC-021: コード行の状態と元行番号を安全な表示データとして生成する。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_021_builds_safe_code_line_diff_with_original_line_numbers`
+
+== ADR-SC-007: test_adr_sc_007_renders_only_changed_link_attributes_and_table_location
+
+ADR-SC-007: 自然なリンク本文と変更属性だけを安全に表示できることを検証する。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_007_renders_only_changed_link_attributes_and_table_location`
+
+== ADR-SC-007: test_adr_sc_007_matches_link_insertion_without_cascade_and_reorder_as_add_delete
+
+ADR-SC-007: 先頭追加を連鎖変更にせず、並べ替えを追加・削除として扱うことを検証する。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_007_matches_link_insertion_without_cascade_and_reorder_as_add_delete`
+
+== ADR-SC-007: test_adr_sc_007_separates_whole_block_and_standalone_reference_details
+
+ADR-SC-007: ブロック全体と単独referenceの追加・削除で属性表示を分けることを検証する。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_007_separates_whole_block_and_standalone_reference_details`
+
+== ADR-SC-007: test_adr_sc_007_collapses_empty_comment_form_by_default
+
+ADR-SC-007: コメントなし差分ブロックの入力フォーム初期折りたたみを検証する。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_007_collapses_empty_comment_form_by_default`
+
+== ADR-SC-007: test_adr_sc_007_saves_comment_from_diff_detail
+
+ADR-SC-007: 差分詳細からコメントを保存して再表示できることを検証する。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_007_saves_comment_from_diff_detail`
+
+== ADR-SC-039: test_adr_sc_039_edits_deletes_comment_and_preserves_return_state
+
+ADR-SC-039: 両画面の編集・削除と復帰状態、件数更新を検証する。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_039_edits_deletes_comment_and_preserves_return_state`
+
+== ADR-SC-039: test_adr_sc_039_rejects_invalid_comment_mutations
+
+ADR-SC-039: 空本文、不明ID、紐付け不一致を4xxで安全に拒否する。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_039_rejects_invalid_comment_mutations`
+
+== ADR-SC-042: test_adr_sc_042_updates_comment_status_and_preserves_return_state
+
+ADR-SC-042: 両画面の状態表示と操作後の復帰条件を維持する。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_042_updates_comment_status_and_preserves_return_state`
+
+== ADR-SC-042: test_adr_sc_042_rejects_invalid_comment_status_mutations
+
+ADR-SC-042: 不正状態、不明ID、紐付け不一致を安全に拒否する。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_042_rejects_invalid_comment_status_mutations`
+
+== ADR-SC-048: test_adr_sc_048_reuses_results_after_licenses
+
+ADR-SC-048: 起動時・従来URL・ジョブの結果と表示条件を再比較せず再利用する。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_048_reuses_results_after_licenses`
+
+== ADR-SC-048: test_adr_sc_048_licenses_return_from_detail
+
+ADR-SC-048: viewの詳細表示へ渡った結果IDから再比較せず一覧へ戻る。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_048_licenses_return_from_detail`
+
+== ADR-SC-048: test_adr_sc_048_licenses_return_expires_without_comparison
+
+ADR-SC-048: tmp_pathの起動時比較も期限切れで再比較せず案内を表示する。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_048_licenses_return_expires_without_comparison`
+
+== ADR-SC-048: test_adr_sc_048_rejects_unsafe_licenses_return
+
+ADR-SC-048: return_toが直接・不正な場合は起動時比較を自動開始しない。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_048_rejects_unsafe_licenses_return`
+
+== ADR-SC-007: test_adr_sc_007_renders_compare_form_processing_contract
+
+ADR-SC-007: 比較フォームが処理中表示用のHTML契約を持つことを検証する。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_007_renders_compare_form_processing_contract`
+
+== ADR-SC-007: test_adr_sc_007_compare_form_script_prevents_double_submit
+
+ADR-SC-007: 比較フォームのJSが連続submitを抑止できることを検証する。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_007_compare_form_script_prevents_double_submit`
+
+== ADR-SC-026: test_adr_sc_026_versions_static_assets_and_seeds_request_id
+
+ADR-SC-026: staticの内容版と通常送信用request IDをHTMLへ設定する。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_026_versions_static_assets_and_seeds_request_id`
+
+== ADR-SC-026: test_adr_sc_026_redirects_html_form_start_and_error_without_json
+
+ADR-SC-026: 通常フォームは進捗またはHTMLエラー画面へ遷移する。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_026_redirects_html_form_start_and_error_without_json`
+
+== ADR-SC-026: test_adr_sc_026_starts_generated_site_job_idempotently_and_restores_result
+
+ADR-SC-026: 同じrequest IDを再送して同じジョブと保存済み結果を返す。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_026_starts_generated_site_job_idempotently_and_restores_result`
+
+== ADR-SC-026: test_adr_sc_026_renders_reloadable_progress_and_cancels_job
+
+ADR-SC-026: 進捗URLの再読込と明示中止が同じジョブ状態を参照する。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_026_renders_reloadable_progress_and_cancels_job`
+
+== ADR-SC-026: test_adr_sc_026_reports_failed_stage_and_restores_retry_inputs
+
+ADR-SC-026: 失敗工程を保持し、再実行せず入力値を復元する。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_026_reports_failed_stage_and_restores_retry_inputs`
+
+== ADR-SC-038: test_adr_sc_038_classifies_comparison_operation_failures
+
+ADR-SC-038: ページ比較の既知処理を固定した安全な失敗情報へ分類する。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_038_classifies_comparison_operation_failures`
+
+== ADR-SC-038: test_adr_sc_038_returns_safe_failure_and_retry_summary
+
+ADR-SC-038: ファイルI/O失敗を安全に返し、入力復帰へ概要を維持する。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_038_returns_safe_failure_and_retry_summary`
+
+== ADR-SC-007: test_adr_sc_007_returns_selected_folder_path
+
+ADR-SC-007: フォルダー選択APIが選択パスを返せることを検証する。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_007_returns_selected_folder_path`
+
+== ADR-SC-007: test_adr_sc_007_returns_message_when_folder_dialog_is_unavailable
+
+ADR-SC-007: フォルダー選択不可時に手入力案内を返せることを検証する。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_007_returns_message_when_folder_dialog_is_unavailable`
+
+== ADR-SC-007: test_adr_sc_007_returns_no_message_when_folder_dialog_is_cancelled
+
+ADR-SC-007: フォルダー選択キャンセル時にエラー文言を返さないことを検証する。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_007_returns_no_message_when_folder_dialog_is_cancelled`
+
+== ADR-SC-007: test_adr_sc_007_selects_folder_with_osascript_on_macos
+
+ADR-SC-007: macOSではosascriptでフォルダー選択できることを検証する。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_007_selects_folder_with_osascript_on_macos`
+
+== ADR-SC-007: test_adr_sc_007_returns_empty_when_osascript_is_cancelled
+
+ADR-SC-007: macOSフォルダー選択のキャンセル時に空パスを返すことを検証する。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_007_returns_empty_when_osascript_is_cancelled`
+
+== ADR-SC-007: test_adr_sc_007_selects_folder_with_powershell_on_windows
+
+ADR-SC-007: WindowsではPowerShellでフォルダー選択できることを検証する。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_007_selects_folder_with_powershell_on_windows`
+
+== ADR-SC-007: test_adr_sc_007_returns_empty_when_windows_folder_dialog_is_cancelled
+
+ADR-SC-007: Windowsフォルダー選択のキャンセル時に空パスを返すことを検証する。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_007_returns_empty_when_windows_folder_dialog_is_cancelled`
+
+== ADR-SC-007: test_adr_sc_007_returns_message_when_windows_folder_dialog_fails
+
+ADR-SC-007: Windowsフォルダー選択失敗時に手入力案内を返すことを検証する。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_007_returns_message_when_windows_folder_dialog_fails`
+
+== ADR-SC-007: test_adr_sc_007_does_not_open_tkinter_folder_dialog_outside_main_thread_on_linux
+
+ADR-SC-007: Linuxのメインスレッド外ではtkinterを開かないことを検証する。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_007_does_not_open_tkinter_folder_dialog_outside_main_thread_on_linux`
+
+== ADR-SC-007: test_adr_sc_007_shows_error_when_paths_are_missing
+
+ADR-SC-007: 比較実行時にold/new未入力エラーを表示できることを検証する。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_007_shows_error_when_paths_are_missing`
+
+== ADR-SC-007: test_adr_sc_007_shows_error_when_no_html_files_exist
+
+ADR-SC-007: 比較対象HTMLがない場合にエラーを表示できることを検証する。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_007_shows_error_when_no_html_files_exist`
+
+== ADR-SC-009: test_adr_sc_009_skips_block_extraction_for_identical_page
+
+ADR-SC-009: HTMLと画像が同一ならページ一覧で本文抽出を呼ばない。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_009_skips_block_extraction_for_identical_page`
+
+== ADR-SC-009: test_adr_sc_009_detects_inline_image_binary_change_and_renders_dependency
+
+ADR-SC-009: インライン画像だけの変更を検出し参照メタデータを表示する。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_009_detects_inline_image_binary_change_and_renders_dependency`
+
+== ADR-SC-009: test_adr_sc_009_logs_fingerprint_summary
+
+ADR-SC-009: ハッシュ判定時間と早期スキップ件数をログへ記録する。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_009_logs_fingerprint_summary`
+
+== ADR-SC-010: test_adr_sc_010_switches_comparison_mode_and_validates_input
+
+ADR-SC-010: 入力モードを切り替え、選択モードに必要な値だけを検証する。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_010_switches_comparison_mode_and_validates_input`
+
+== ADR-SC-010: test_adr_sc_010_compares_git_asciidoc_and_preserves_session
+
+ADR-SC-010: Git変換結果を既存レビューへ渡し、画面遷移でセッションを維持する。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_010_compares_git_asciidoc_and_preserves_session`
+
+== ADR-SC-034: test_adr_sc_034_shows_degraded_conversion_notice_and_diagnostics
+
+ADR-SC-034: degraded時は欠落可能性と側・相対パス・severityを表示する。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_034_shows_degraded_conversion_notice_and_diagnostics`
+
+== ADR-SC-010: test_adr_sc_010_returns_selected_asciidoc_file
+
+ADR-SC-010: ファイル選択APIは選択したAsciiDocパスを入力欄へ返す。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_010_returns_selected_asciidoc_file`
+
+== ADR-SC-012: test_adr_sc_012_compares_git_revisions_and_separates_statuses
+
+ADR-SC-012: Git変更とHTML状態を分け、unchangedも初期表示する。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_012_compares_git_revisions_and_separates_statuses`
+
+== ADR-SC-012: test_adr_sc_012_shows_empty_git_revision_result
+
+ADR-SC-012: 対象文書変更がない場合を正常な空結果として表示する。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_012_shows_empty_git_revision_result`
+
+== ADR-SC-012: test_adr_sc_012_rejects_missing_revision_html_on_review_routes
+
+ADR-SC-012: 必要HTMLの片側・両側欠落を再表示や出力でエラーにする。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_012_rejects_missing_revision_html_on_review_routes`
+
+== ADR-SC-012: test_adr_sc_012_fails_job_and_discards_session_for_missing_html
+
+ADR-SC-012: 新規比較の片側HTML欠落を失敗とし、一時結果を破棄する。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_012_fails_job_and_discards_session_for_missing_html`
+
+== ADR-SC-012: test_adr_sc_012_rejects_html_loss_during_page_scan
+
+ADR-SC-012: 検証後から走査完了までのHTML消失も空結果にしない。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_012_rejects_html_loss_during_page_scan`
+
+== ADR-SC-035: test_adr_sc_035_shows_failed_conversion_rows_without_review_links
+
+ADR-SC-035: 失敗理由と判定不能行を表示し、レビュー導線を生成しない。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_035_shows_failed_conversion_rows_without_review_links`
+
+== ADR-SC-012: test_adr_sc_012_reports_unborn_head_as_input_error
+
+ADR-SC-012: unborn HEADの原因を示し、再入力画面へ値を復元する。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_012_reports_unborn_head_as_input_error`
+
+== ADR-SC-013: test_adr_sc_013_hides_git_modes_when_git_is_unavailable
+
+ADR-SC-013: Git利用不可時は生成済みサイト入力だけをHTMLへ出力する。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_013_hides_git_modes_when_git_is_unavailable`
+
+== ADR-SC-013: test_adr_sc_013_rejects_direct_git_mode_when_git_is_unavailable
+
+ADR-SC-013: HTTP直指定はGit処理前に拒否して生成済み入力へ戻す。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_013_rejects_direct_git_mode_when_git_is_unavailable`
+
+== ADR-SC-013: test_adr_sc_013_keeps_generated_site_comparison_without_git
+
+ADR-SC-013: Git利用不可でも生成済みサイト比較を実行できる。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_013_keeps_generated_site_comparison_without_git`
+
+== ADR-SC-036: test_adr_sc_036_exports_read_only_package_for_all_comparison_modes
+
+ADR-SC-036: 3比較方式の完了結果を同じ保存形式へ出力する。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_036_exports_read_only_package_for_all_comparison_modes`
+
+== ADR-SC-040: test_adr_sc_040_exports_only_comments_for_current_canonical_diffs
+
+ADR-SC-040: ZIPの件数とコメントを現在の正規差分IDへ限定する。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_040_exports_only_comments_for_current_canonical_diffs`
+
+== ADR-SC-044: test_adr_sc_044_exports_diff_block_comment_counts
+
+ADR-SC-044: 閲覧専用ZIPへブロック別件数と表示処理を出力する。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_044_exports_diff_block_comment_counts`
+
+== ADR-SC-036: test_adr_sc_036_exports_in_worker_threads_with_one_site_scan
+
+ADR-SC-036: ZIP出力をworkerへ移しサイト走査結果を再利用する。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_036_exports_in_worker_threads_with_one_site_scan`
+
+== ADR-SC-036: test_adr_sc_036_copies_safe_images_and_excludes_private_paths
+
+ADR-SC-036: 安全な画像と閲覧専用コメントだけを相対参照で出力する。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_036_copies_safe_images_and_excludes_private_paths`
+
+== ADR-SC-037: test_adr_sc_037_exports_original_views_for_all_comparison_modes
+
+ADR-SC-037: 3比較方式で元画面比較と変更前後の元画面を出力する。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_037_exports_original_views_for_all_comparison_modes`
+
+== ADR-SC-037: test_adr_sc_037_handles_added_and_deleted_original_views
+
+ADR-SC-037: 追加・削除ページでは存在する側の元画面だけを出力する。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_037_handles_added_and_deleted_original_views`
+
+== ADR-SC-037: test_adr_sc_037_exports_missing_block_position_guides
+
+ADR-SC-037: 閲覧専用元画面にも追加・削除位置ガイドを保持する。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_037_exports_missing_block_position_guides`
+
+== ADR-SC-039: test_adr_sc_039_exports_edited_comments_without_management_controls
+
+ADR-SC-039: ZIPへ最終コメント状態だけを読み取り専用で出力する。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_039_exports_edited_comments_without_management_controls`
+
+== ADR-SC-042: test_adr_sc_042_exports_comment_status_without_status_controls
+
+ADR-SC-042: ZIPへ両状態を表示し状態変更操作を含めない。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_042_exports_comment_status_without_status_controls`
+
+== ADR-SC-043: test_adr_sc_043_formats_comment_datetimes_in_jst_across_views
+
+ADR-SC-043: コメント日時を全表示でJST化し保存値を維持する。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_043_formats_comment_datetimes_in_jst_across_views`
+
+== ADR-SC-022: test_adr_sc_022_renders_safe_table_cell_lists_and_breaks
+
+ADR-SC-022: 表セル構造を固定タグで安全に更新前後表示する。
+
+実装: link:../../tests/unit/test_server.py[tests/unit/test_server.py] `test_adr_sc_022_renders_safe_table_cell_lists_and_breaks`
+
+== ADR-SC-051: test_adr_sc_051_settings_persistence_and_one_time_migration
+
+ADR-SC-051: 初期表示では未保存を保ち、最初の旧DBだけを引き継ぐ。
+
+実装: link:../../tests/unit/test_settings_repository.py[tests/unit/test_settings_repository.py] `test_adr_sc_051_settings_persistence_and_one_time_migration`
+
+== ADR-SC-051: test_adr_sc_051_saved_settings_win_over_legacy_database
+
+ADR-SC-051: 保存が先でも移行が先でも、明示保存の値を維持する。
+
+実装: link:../../tests/unit/test_settings_repository.py[tests/unit/test_settings_repository.py] `test_adr_sc_051_saved_settings_win_over_legacy_database`
+
+== ADR-SC-023: test_adr_sc_023_allows_only_one_web_service_process
+
+ADR-SC-023: 別プロセスが保持するWebサービスロックを取得できない。
+
+実装: link:../../tests/unit/test_single_instance.py[tests/unit/test_single_instance.py] `test_adr_sc_023_allows_only_one_web_service_process`
+
+== ADR-SC-023: test_adr_sc_023_releases_lock_after_failure
+
+ADR-SC-023: Webサービスの例外終了後にロックを再取得できる。
+
+実装: link:../../tests/unit/test_single_instance.py[tests/unit/test_single_instance.py] `test_adr_sc_023_releases_lock_after_failure`
+
+== ADR-SC-023: test_adr_sc_023_uses_per_user_lock_path
+
+ADR-SC-023: OSごとに同一利用者で安定したロックパスを選択する。
+
+実装: link:../../tests/unit/test_single_instance.py[tests/unit/test_single_instance.py] `test_adr_sc_023_uses_per_user_lock_path`
+
+== ADR-SC-041: test_adr_sc_041_uses_local_app_data_for_msix
+
+ADR-SC-041: MSIXではDBとログをLOCALAPPDATAへ保存する。
+
+実装: link:../../tests/unit/test_storage_paths.py[tests/unit/test_storage_paths.py] `test_adr_sc_041_uses_local_app_data_for_msix`
+
+== ADR-SC-041: test_adr_sc_041_keeps_relative_defaults_outside_msix
+
+ADR-SC-041: 未パッケージ実行では従来の相対既定値を維持する。
+
+実装: link:../../tests/unit/test_storage_paths.py[tests/unit/test_storage_paths.py] `test_adr_sc_041_keeps_relative_defaults_outside_msix`
+
+== ADR-SC-041: test_adr_sc_041_requires_local_app_data_for_msix
+
+ADR-SC-041: MSIXでLOCALAPPDATAを解決できない場合は書き込みを開始しない。
+
+実装: link:../../tests/unit/test_storage_paths.py[tests/unit/test_storage_paths.py] `test_adr_sc_041_requires_local_app_data_for_msix`
+
+== ADR-SC-024: test_adr_sc_024_native_menu_unicode_and_restart
+
+ADR-SC-024: Unicode、既定動作、menu cancel・座標とExplorer復元を確認する。
+
+実装: link:../../tests/unit/test_win32_tray.py[tests/unit/test_win32_tray.py] `test_adr_sc_024_native_menu_unicode_and_restart`
+
+== ADR-SC-024: test_adr_sc_024_native_cleanup_on_failure
+
+ADR-SC-024: 初期化各段階とGetMessageのfailureで所有資源だけを解放する。
+
+実装: link:../../tests/unit/test_win32_tray.py[tests/unit/test_win32_tray.py] `test_adr_sc_024_native_cleanup_on_failure`
+
+== ADR-SC-024: test_adr_sc_024_native_callback_failure_and_early_stop
+
+ADR-SC-024: callback例外、開始前の停止、PostMessage失敗時のtimer停止を確認する。
+
+実装: link:../../tests/unit/test_win32_tray.py[tests/unit/test_win32_tray.py] `test_adr_sc_024_native_callback_failure_and_early_stop`
+
+== ADR-SC-024: test_adr_sc_024_native_runtime_check
+
+ADR-SC-024: 自己診断はICOを読み解放し、ウィンドウ・常駐アイコンを作らない。
+
+実装: link:../../tests/unit/test_win32_tray.py[tests/unit/test_win32_tray.py] `test_adr_sc_024_native_runtime_check`
+
+== ADR-SC-024: test_adr_sc_024_windows_real_api_lifecycle
+
+ADR-SC-024: Windowsの実ABI、Unicode ICO、通知再登録とループの再実行を確認する。
+
+実装: link:../../tests/unit/test_win32_tray.py[tests/unit/test_win32_tray.py] `test_adr_sc_024_windows_real_api_lifecycle`
+
+== ADR-SC-048: test_adr_sc_048_native_origin_evidence
+
+ADR-SC-048: tmp_pathのTOCと実native hashを照合し、monkeypatchの個人profileを除く。
+
+実装: link:../../tests/unit/test_windows_oss_audit.py[tests/unit/test_windows_oss_audit.py] `test_adr_sc_048_native_origin_evidence`
+
+== ADR-SC-048: test_adr_sc_048_windows_python_notice
+
+ADR-SC-048: tmp_pathのPython通知へchangeを加え、版・原文不一致を拒否する。
+
+実装: link:../../tests/unit/test_windows_oss_audit.py[tests/unit/test_windows_oss_audit.py] `test_adr_sc_048_windows_python_notice`
+
+== ADR-SC-048: test_adr_sc_048_bundle_notices
+
+ADR-SC-048: tmp_pathの実CArchiveを検査し、changeによる通知不整合を拒否する。
+
+実装: link:../../tests/unit/test_windows_oss_audit.py[tests/unit/test_windows_oss_audit.py] `test_adr_sc_048_bundle_notices`
+
+== ADR-SC-048: test_adr_sc_048_build_environment
+
+ADR-SC-048: 配布ビルドが開発依存を分離し、optional importも除外する。
+
+実装: link:../../tests/unit/test_windows_oss_audit.py[tests/unit/test_windows_oss_audit.py] `test_adr_sc_048_build_environment`
+
+== ADR-SC-024: test_adr_sc_024_detects_windows_packaged_gui_mode
+
+ADR-SC-024: WindowsコンソールなしPyInstaller成果物だけを判定する。
+
+実装: link:../../tests/unit/test_windows_tray.py[tests/unit/test_windows_tray.py] `test_adr_sc_024_detects_windows_packaged_gui_mode`
+
+== ADR-SC-024: test_adr_sc_024_packaged_runtime_check_loads_tray_dependencies
+
+ADR-SC-024: 配布物の自己診断をWin32 API・静的ICOの検査へ委譲する。
+
+実装: link:../../tests/unit/test_windows_tray.py[tests/unit/test_windows_tray.py] `test_adr_sc_024_packaged_runtime_check_loads_tray_dependencies`
+
+== ADR-SC-024: test_adr_sc_024_runs_server_with_tray_menu_and_graceful_exit
+
+ADR-SC-024: 自動起動設定autoと手動メニュー・Unicodeログを維持する。
+
+実装: link:../../tests/unit/test_windows_tray.py[tests/unit/test_windows_tray.py] `test_adr_sc_024_runs_server_with_tray_menu_and_graceful_exit`
+
+== ADR-SC-024: test_adr_sc_024_stops_tray_when_server_fails
+
+ADR-SC-024: 起動時のfailureで停止し、SystemExitも呼出元の例外へ変換する。
+
+実装: link:../../tests/unit/test_windows_tray.py[tests/unit/test_windows_tray.py] `test_adr_sc_024_stops_tray_when_server_fails`
+
+== ADR-SC-024: test_adr_sc_024_exit_waits_for_server_and_handles_failures
+
+ADR-SC-024: 停止中のアイコン保持・終了連打・起動直後と操作失敗modeを確認する。
+
+実装: link:../../tests/unit/test_windows_tray.py[tests/unit/test_windows_tray.py] `test_adr_sc_024_exit_waits_for_server_and_handles_failures`
+
+== ADR-SC-024: test_adr_sc_024_shutdown_timeout_and_partial_start
+
+ADR-SC-024: 停止期限超過と初期化・監視開始の途中失敗modeで後始末する。
+
+実装: link:../../tests/unit/test_windows_tray.py[tests/unit/test_windows_tray.py] `test_adr_sc_024_shutdown_timeout_and_partial_start`
+
+== ADR-SC-024: test_adr_sc_024_owns_selector_loop_and_closes_it
+
+ADR-SC-024: harnessの停止後、専用Selectorと所有スレッドを解放する。
+
+実装: link:../../tests/unit/test_windows_tray.py[tests/unit/test_windows_tray.py] `test_adr_sc_024_owns_selector_loop_and_closes_it`
+
+== ADR-SC-024: test_adr_sc_024_real_server_exits_after_connection_reset
+
+ADR-SC-024: 実HTTPのRSTと未完了接続後もlifespan・loopを正常終了する。
+
+実装: link:../../tests/unit/test_windows_tray.py[tests/unit/test_windows_tray.py] `test_adr_sc_024_real_server_exits_after_connection_reset`
+

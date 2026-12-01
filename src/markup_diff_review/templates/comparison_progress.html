@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}比較進捗 | Markup Diff Review{% endblock %}
+{% block heading %}比較進捗{% endblock %}
+{% block content %}
+<section
+  class="panel comparison-progress"
+  data-comparison-progress
+  data-screen-id="ADR-UI-005"
+  data-job-id="{{ job_id }}"
+  data-state-url="/api/comparison-jobs/{{ job_id | urlencode }}"
+  data-cancel-url="/api/comparison-jobs/{{ job_id | urlencode }}/cancel"
+  aria-busy="{{ 'true' if job and job.status in ['queued', 'running'] else 'false' }}"
+>
+  <div class="progress-heading">
+    <span class="progress-spinner" data-progress-spinner aria-hidden="true"></span>
+    <div>
+      <p class="progress-mode" data-progress-mode>
+        {% if job %}{{ job.comparison_mode_label }}{% else %}比較ジョブ{% endif %}
+      </p>
+      <h2 data-progress-title>
+        {% if job %}{{ job.step_name }}{% else %}ジョブを確認しています{% endif %}
+      </h2>
+    </div>
+  </div>
+
+  <div class="progress-meta">
+    <p>経過時間 <strong data-progress-elapsed>{% if job %}{{ job.elapsed_seconds | round | int }}秒{% else %}--{% endif %}</strong></p>
+    <p data-progress-position>{% if job and job.step_number %}{{ job.total_steps }}工程中{{ job.step_number }}工程目{% else %}開始待ち{% endif %}</p>
+  </div>
+
+  <ol class="progress-steps" data-progress-steps aria-label="比較工程"></ol>
+
+  <div class="progress-units" data-progress-units hidden>
+    <div class="progress-unit-label">
+      <span>工程内進捗</span>
+      <strong data-progress-unit-count></strong>
+    </div>
+    <progress data-progress-unit-bar max="1" value="0"></progress>
+  </div>
+  <p class="progress-indeterminate" data-progress-indeterminate>処理件数を確認しています。</p>
+
+  <p class="visually-hidden" data-progress-live role="status" aria-live="polite"></p>
+  <div class="progress-message" data-progress-message role="alert" hidden></div>
+
+  <div class="progress-actions">
+    <button type="button" class="button-danger" data-progress-cancel>比較を中止</button>
+    <a href="{{ job.retry_url if job else '/' }}" data-progress-retry hidden>比較条件へ戻る</a>
+  </div>
+
+  <noscript>
+    <p class="error">進捗の自動更新にはJavaScriptが必要です。この画面を再読み込みして状態を確認してください。</p>
+  </noscript>
+</section>
+<script type="application/json" data-progress-initial>{{ job | tojson }}</script>
+{% endblock %}

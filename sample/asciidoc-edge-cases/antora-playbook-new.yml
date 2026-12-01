@@ -1,0 +1,15 @@
+site:
+  title: AsciiDoc Edge Cases - New
+  start_page: diff-limitations::index.adoc
+content:
+  sources:
+  - url: ../..
+    branches: HEAD
+    worktrees: .
+    start_path: sample/asciidoc-edge-cases/new
+ui:
+  bundle:
+    url: https://gitlab.com/antora/antora-ui-default/-/jobs/artifacts/HEAD/raw/build/ui-bundle.zip?job=bundle-stable
+    snapshot: true
+output:
+  dir: build/new-site

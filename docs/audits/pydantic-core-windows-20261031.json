@@ -1,0 +1,3660 @@
+{
+  "cargo_lock_sha256": "c3c27fc600d7dafd149229c6501271dbc5f6b4f7b1bfa116b32e77217c2b5038",
+  "features": [
+    "pyo3/extension-module"
+  ],
+  "packages": [
+    {
+      "crate_sha256": "5a15f179cd60c4584b8a8c596927aadc462e27f2ca70c04e0071964a73ba7a75",
+      "license": "MIT OR Apache-2.0",
+      "name": "ahash",
+      "notices": [
+        {
+          "path": "LICENSE-APACHE",
+          "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "sha256": "0444c6991eead6822f7b9102e654448d51624431119546492e8b231db42c48bb"
+        }
+      ],
+      "registry": "registry+https://github.com/rust-lang/crates.io-index",
+      "repository": "https://github.com/tkaitchuck/ahash",
+      "roles": [
+        "runtime"
+      ],
+      "version": "0.8.12"
+    },
+    {
+      "crate_sha256": "8e60d3430d3a69478ad0993f19238d2df97c507009a52b3c10addcd7f6bcb916",
+      "license": "Unlicense OR MIT",
+      "name": "aho-corasick",
+      "notices": [
+        {
+          "path": "COPYING",
+          "sha256": "01c266bced4a434da0051174d6bee16a4c82cf634e2679b6155d40d75012390f"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "sha256": "0f96a83840e146e43c0ec96a22ec1f392e0680e6c1226e6f3ba87e0740af850f"
+        }
+      ],
+      "registry": "registry+https://github.com/rust-lang/crates.io-index",
+      "repository": "https://github.com/BurntSushi/aho-corasick",
+      "roles": [
+        "runtime"
+      ],
+      "version": "1.1.3"
+    },
+    {
+      "crate_sha256": "683d7910e743518b0e34f1186f92494becacb047c7b6bf616c96772180fef923",
+      "license": "MIT OR Apache-2.0",
+      "name": "allocator-api2",
+      "notices": [
+        {
+          "path": "LICENSE-APACHE",
+          "sha256": "20fe7b00e904ed690e3b9fd6073784d3fc428141dbd10b81c01fd143d0797f58"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "sha256": "36516aefdc84c5d5a1e7485425913a22dbda69eb1930c5e84d6ae4972b5194b9"
+        }
+      ],
+      "registry": "registry+https://github.com/rust-lang/crates.io-index",
+      "repository": "https://github.com/zakarumych/allocator-api2",
+      "roles": [
+        "runtime"
+      ],
+      "version": "0.2.21"
+    },
+    {
+      "crate_sha256": "0c4b4d0bd25bd0b74681c0ad21497610ce1b7c91b1022cd21c80c6fbdd9476b0",
+      "license": "Apache-2.0 OR MIT",
+      "name": "autocfg",
+      "notices": [
+        {
+          "path": "LICENSE-APACHE",
+          "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "sha256": "27995d58ad5c1145c1a8cd86244ce844886958a35eb2b78c6b772748669999ac"
+        }
+      ],
+      "registry": "registry+https://github.com/rust-lang/crates.io-index",
+      "repository": "https://github.com/cuviper/autocfg",
+      "roles": [
+        "build"
+      ],
+      "version": "1.3.0"
+    },
+    {
+      "crate_sha256": "72b3254f16251a8381aa12e40e3c4d2f0199f8c6508fbecb9d91f575e0fbb8c6",
+      "license": "MIT OR Apache-2.0",
+      "name": "base64",
+      "notices": [
+        {
+          "path": "LICENSE-APACHE",
+          "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "sha256": "0dd882e53de11566d50f8e8e2d5a651bcf3fabee4987d70f306233cf39094ba7"
+        }
+      ],
+      "registry": "registry+https://github.com/rust-lang/crates.io-index",
+      "repository": "https://github.com/marshallpierce/rust-base64",
+      "roles": [
+        "runtime"
+      ],
+      "version": "0.22.1"
+    },
+    {
+      "crate_sha256": "1bc2832c24239b0141d5674bb9174f9d68a8b5b3f2753311927c172ca46f7e9c",
+      "license": "MIT",
+      "name": "bitvec",
+      "notices": [
+        {
+          "path": "LICENSE.txt",
+          "sha256": "411781fd38700f2357a14126d0ab048164ab881f1dcb335c1bb932e232c9a2f5"
+        }
+      ],
+      "registry": "registry+https://github.com/rust-lang/crates.io-index",
+      "repository": "https://github.com/bitvecto-rs/bitvec",
+      "roles": [
+        "runtime"
+      ],
+      "version": "1.0.1"
+    },
+    {
+      "crate_sha256": "ac367972e516d45567c7eafc73d24e1c193dcf200a8d94e9db7b3d38b349572d",
+      "license": "MIT OR Apache-2.0",
+      "name": "cc",
+      "notices": [
+        {
+          "path": "LICENSE-APACHE",
+          "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "sha256": "378f5840b258e2779c39418f3f2d7b2ba96f1c7917dd6be0713f88305dbda397"
+        }
+      ],
+      "registry": "registry+https://github.com/rust-lang/crates.io-index",
+      "repository": "https://github.com/rust-lang/cc-rs",
+      "roles": [
+        "build"
+      ],
+      "version": "1.0.101"
+    },
+    {
+      "crate_sha256": "baf1de4339761588bc0619e3cbc0120ee582ebb74b53b4efbf79117bd2da40fd",
+      "license": "MIT/Apache-2.0",
+      "name": "cfg-if",
+      "notices": [
+        {
+          "path": "LICENSE-APACHE",
+          "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "sha256": "378f5840b258e2779c39418f3f2d7b2ba96f1c7917dd6be0713f88305dbda397"
+        }
+      ],
+      "registry": "registry+https://github.com/rust-lang/crates.io-index",
+      "repository": "https://github.com/alexcrichton/cfg-if",
+      "roles": [
+        "runtime"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "crate_sha256": "97369cbbc041bc366949bc74d34658d6cda5621039731c6310521892a3a20ae0",
+      "license": "MIT OR Apache-2.0",
+      "name": "displaydoc",
+      "notices": [
+        {
+          "path": "LICENSE-APACHE",
+          "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+        }
+      ],
+      "registry": "registry+https://github.com/rust-lang/crates.io-index",
+      "repository": "https://github.com/yaahc/displaydoc",
+      "roles": [
+        "build"
+      ],
+      "version": "0.2.5"
+    },
+    {
+      "crate_sha256": "aa18ce2bc66555b3218614519ac839ddb759a7d6720732f979ef8d13be147ecd",
+      "license": "MIT OR Apache-2.0",
+      "name": "enum_dispatch",
+      "notices": [
+        {
+          "path": "LICENSE",
+          "sha256": "1e5d3ddaf5cbc111c8517df39e6f252e4c16dbda26b7cc1ad54c9e3efb0586be"
+        }
+      ],
+      "registry": "registry+https://github.com/rust-lang/crates.io-index",
+      "repository": "https://gitlab.com/antonok/enum_dispatch",
+      "roles": [
+        "build"
+      ],
+      "version": "0.3.13"
+    },
+    {
+      "crate_sha256": "877a4ace8713b0bcf2a4e7eec82529c029f1d0619886d18145fea96c3ffe5c0f",
+      "license": "Apache-2.0 OR MIT",
+      "name": "equivalent",
+      "notices": [
+        {
+          "path": "LICENSE-APACHE",
+          "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "sha256": "7365cc8878a1d7ce155a58c4ca09c3d7a6be413efa5334a80ea842912b669349"
+        }
+      ],
+      "registry": "registry+https://github.com/rust-lang/crates.io-index",
+      "repository": "https://github.com/indexmap-rs/equivalent",
+      "roles": [
+        "runtime"
+      ],
+      "version": "1.0.2"
+    },
+    {
+      "crate_sha256": "77ce24cb58228fbb8aa041425bb1050850ac19177686ea6e0f41a70416f56fdb",
+      "license": "Zlib",
+      "name": "foldhash",
+      "notices": [
+        {
+          "path": "LICENSE",
+          "sha256": "b1181a40b2a7b25cf66fd01481713bc1005df082c53ef73e851e55071b102744"
+        }
+      ],
+      "registry": "registry+https://github.com/rust-lang/crates.io-index",
+      "repository": "https://github.com/orlp/foldhash",
+      "roles": [
+        "runtime"
+      ],
+      "version": "0.2.0"
+    },
+    {
+      "crate_sha256": "cb4cb245038516f5f85277875cdaa4f7d2c9a0fa0468de06ed190163b1581fcf",
+      "license": "MIT OR Apache-2.0",
+      "name": "form_urlencoded",
+      "notices": [
+        {
+          "path": "LICENSE-APACHE",
+          "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "sha256": "20c7855c364d57ea4c97889a5e8d98470a9952dade37bd9248b9a54431670e5e"
+        }
+      ],
+      "registry": "registry+https://github.com/rust-lang/crates.io-index",
+      "repository": "https://github.com/servo/rust-url",
+      "roles": [
+        "runtime"
+      ],
+      "version": "1.2.2"
+    },
+    {
+      "crate_sha256": "e6d5a32815ae3f33302d95fdcb2ce17862f8c65363dcfd29360480ba1001fc9c",
+      "license": "MIT",
+      "name": "funty",
+      "notices": [
+        {
+          "path": "LICENSE.txt",
+          "sha256": "f790cc576999f5998c766d3d26d7d64dc368e805a98461484f65e8d961ec6d9f"
+        }
+      ],
+      "registry": "registry+https://github.com/rust-lang/crates.io-index",
+      "repository": "https://github.com/myrrlyn/funty",
+      "roles": [
+        "runtime"
+      ],
+      "version": "2.0.0"
+    },
+    {
+      "crate_sha256": "26145e563e54f2cadc477553f1ec5ee650b00862f0a58bcd12cbdc5f0ea2d2f4",
+      "license": "MIT OR Apache-2.0",
+      "name": "getrandom",
+      "notices": [
+        {
+          "path": "LICENSE-APACHE",
+          "sha256": "aaff376532ea30a0cd5330b9502ad4a4c8bf769c539c87ffe78819d188a18ebf"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "sha256": "29e9fe5074bd27e0e5d5d110394fbbcd841baee2651a3c4b4560a632702cede4"
+        }
+      ],
+      "registry": "registry+https://github.com/rust-lang/crates.io-index",
+      "repository": "https://github.com/rust-random/getrandom",
+      "roles": [
+        "runtime"
+      ],
+      "version": "0.3.3"
+    },
+    {
+      "crate_sha256": "841d1cc9bed7f9236f321df977030373f4a4163ae1a7dbfe1a51a2c1a51d9100",
+      "license": "MIT OR Apache-2.0",
+      "name": "hashbrown",
+      "notices": [
+        {
+          "path": "LICENSE-APACHE",
+          "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "sha256": "ff8f68cb076caf8cefe7a6430d4ac086ce6af2ca8ce2c4e5a2004d4552ef52a2"
+        }
+      ],
+      "registry": "registry+https://github.com/rust-lang/crates.io-index",
+      "repository": "https://github.com/rust-lang/hashbrown",
+      "roles": [
+        "runtime"
+      ],
+      "version": "0.16.1"
+    },
+    {
+      "crate_sha256": "2304e00983f87ffb38b55b444b5e3b60a884b5d30c0fca7d82fe33449bbe55ea",
+      "license": "MIT OR Apache-2.0",
+      "name": "heck",
+      "notices": [
+        {
+          "path": "LICENSE-APACHE",
+          "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "sha256": "7b63ecd5f1902af1b63729947373683c32745c16a10e8e6292e2e2dcd7e90ae0"
+        }
+      ],
+      "registry": "registry+https://github.com/rust-lang/crates.io-index",
+      "repository": "https://github.com/withoutboats/heck",
+      "roles": [
+        "build"
+      ],
+      "version": "0.5.0"
+    },
+    {
+      "crate_sha256": "7f24254aa9a54b5c858eaee2f5bccdb46aaf0e486a595ed5fd8f86ba55232a70",
+      "license": "MIT OR Apache-2.0",
+      "name": "hex",
+      "notices": [
+        {
+          "path": "LICENSE-APACHE",
+          "sha256": "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "sha256": "f7bdb3426d045cd50efd4953026e3eb5a83d0199f458a075602611b9344da5b9"
+        }
+      ],
+      "registry": "registry+https://github.com/rust-lang/crates.io-index",
+      "repository": "https://github.com/KokaKiwi/rust-hex",
+      "roles": [
+        "runtime"
+      ],
+      "version": "0.4.3"
+    },
+    {
+      "crate_sha256": "db2fa452206ebee18c4b5c2274dbf1de17008e874b4dc4f0aea9d01ca79e4526",
+      "license": "Unicode-3.0",
+      "name": "icu_collections",
+      "notices": [
+        {
+          "path": "LICENSE",
+          "sha256": "f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2"
+        }
+      ],
+      "registry": "registry+https://github.com/rust-lang/crates.io-index",
+      "repository": "https://github.com/unicode-org/icu4x",
+      "roles": [
+        "runtime"
+      ],
+      "version": "1.5.0"
+    },
+    {
+      "crate_sha256": "13acbb8371917fc971be86fc8057c41a64b521c184808a698c02acc242dbf637",
+      "license": "Unicode-3.0",
+      "name": "icu_locid",
+      "notices": [
+        {
+          "path": "LICENSE",
+          "sha256": "f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2"
+        }
+      ],
+      "registry": "registry+https://github.com/rust-lang/crates.io-index",
+      "repository": "https://github.com/unicode-org/icu4x",
+      "roles": [
+        "runtime"
+      ],
+      "version": "1.5.0"
+    },
+    {
+      "crate_sha256": "01d11ac35de8e40fdeda00d9e1e9d92525f3f9d887cdd7aa81d727596788b54e",
+      "license": "Unicode-3.0",
+      "name": "icu_locid_transform",
+      "notices": [
+        {
+          "path": "LICENSE",
+          "sha256": "f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2"
+        }
+      ],
+      "registry": "registry+https://github.com/rust-lang/crates.io-index",
+      "repository": "https://github.com/unicode-org/icu4x",
+      "roles": [
+        "runtime"
+      ],
+      "version": "1.5.0"
+    },
+    {
+      "crate_sha256": "fdc8ff3388f852bede6b579ad4e978ab004f139284d7b28715f773507b946f6e",
+      "license": "Unicode-3.0",
+      "name": "icu_locid_transform_data",
+      "notices": [
+        {
+          "path": "LICENSE",
+          "sha256": "f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2"
+        }
+      ],
+      "registry": "registry+https://github.com/rust-lang/crates.io-index",
+      "repository": "https://github.com/unicode-org/icu4x",
+      "roles": [
+        "runtime"
+      ],
+      "version": "1.5.0"
+    },
+    {
+      "crate_sha256": "19ce3e0da2ec68599d193c93d088142efd7f9c5d6fc9b803774855747dc6a84f",
+      "license": "Unicode-3.0",
+      "name": "icu_normalizer",
+      "notices": [
+        {
+          "path": "LICENSE",
+          "sha256": "f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2"
+        }
+      ],
+      "registry": "registry+https://github.com/rust-lang/crates.io-index",
+      "repository": "https://github.com/unicode-org/icu4x",
+      "roles": [
+        "runtime"
+      ],
+      "version": "1.5.0"
+    },
+    {
+      "crate_sha256": "f8cafbf7aa791e9b22bec55a167906f9e1215fd475cd22adfcf660e03e989516",
+      "license": "Unicode-3.0",
+      "name": "icu_normalizer_data",
+      "notices": [
+        {
+          "path": "LICENSE",
+          "sha256": "f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2"
+        }
+      ],
+      "registry": "registry+https://github.com/rust-lang/crates.io-index",
+      "repository": "https://github.com/unicode-org/icu4x",
+      "roles": [
+        "runtime"
+      ],
+      "version": "1.5.0"
+    },
+    {
+      "crate_sha256": "93d6020766cfc6302c15dbbc9c8778c37e62c14427cb7f6e601d849e092aeef5",
+      "license": "Unicode-3.0",
+      "name": "icu_properties",
+      "notices": [
+        {
+          "path": "LICENSE",
+          "sha256": "f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2"
+        }
+      ],
+      "registry": "registry+https://github.com/rust-lang/crates.io-index",
+      "repository": "https://github.com/unicode-org/icu4x",
+      "roles": [
+        "runtime"
+      ],
+      "version": "1.5.1"
+    },
+    {
+      "crate_sha256": "67a8effbc3dd3e4ba1afa8ad918d5684b8868b3b26500753effea8d2eed19569",
+      "license": "Unicode-3.0",
+      "name": "icu_properties_data",
+      "notices": [
+        {
+          "path": "LICENSE",
+          "sha256": "f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2"
+        }
+      ],
+      "registry": "registry+https://github.com/rust-lang/crates.io-index",
+      "repository": "https://github.com/unicode-org/icu4x",
+      "roles": [
+        "runtime"
+      ],
+      "version": "1.5.0"
+    },
+    {
+      "crate_sha256": "6ed421c8a8ef78d3e2dbc98a973be2f3770cb42b606e3ab18d6237c4dfde68d9",
+      "license": "Unicode-3.0",
+      "name": "icu_provider",
+      "notices": [
+        {
+          "path": "LICENSE",
+          "sha256": "f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2"
+        }
+      ],
+      "registry": "registry+https://github.com/rust-lang/crates.io-index",
+      "repository": "https://github.com/unicode-org/icu4x",
+      "roles": [
+        "runtime"
+      ],
+      "version": "1.5.0"
+    },
+    {
+      "crate_sha256": "1ec89e9337638ecdc08744df490b221a7399bf8d164eb52a665454e60e075ad6",
+      "license": "Unicode-3.0",
+      "name": "icu_provider_macros",
+      "notices": [
+        {
+          "path": "LICENSE",
+          "sha256": "f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2"
+        }
+      ],
+      "registry": "registry+https://github.com/rust-lang/crates.io-index",
+      "repository": "https://github.com/unicode-org/icu4x",
+      "roles": [
+        "build"
+      ],
+      "version": "1.5.0"
+    },
+    {
+      "crate_sha256": "3b0875f23caa03898994f6ddc501886a45c7d3d62d04d2d90788d47be1b1e4de",
+      "license": "MIT OR Apache-2.0",
+      "name": "idna",
+      "notices": [
+        {
+          "path": "LICENSE-APACHE",
+          "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "sha256": "b38f11f6096706e6de553dabe2a7ed142d59b6fa8c97e290c67496154745cdd5"
+        }
+      ],
+      "registry": "registry+https://github.com/rust-lang/crates.io-index",
+      "repository": "https://github.com/servo/rust-url/",
+      "roles": [
+        "runtime"
+      ],
+      "version": "1.1.0"
+    },
+    {
+      "crate_sha256": "daca1df1c957320b2cf139ac61e7bd64fed304c5040df000a745aa1de3b4ef71",
+      "license": "Apache-2.0 OR MIT",
+      "name": "idna_adapter",
+      "notices": [
+        {
+          "path": "LICENSE-APACHE",
+          "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "sha256": "8b43ce8accd61e9d370b5ca9e9c4f953279b5c239926c62315b40e24df51b726"
+        }
+      ],
+      "registry": "registry+https://github.com/rust-lang/crates.io-index",
+      "repository": "https://github.com/hsivonen/idna_adapter",
+      "roles": [
+        "runtime"
+      ],
+      "version": "1.2.0"
+    },
+    {
+      "crate_sha256": "49f1f14873335454500d59611f1cf4a4b0f786f9ac11f4312a78e4cf2566695b",
+      "license": "MIT OR Apache-2.0",
+      "name": "itoa",
+      "notices": [
+        {
+          "path": "LICENSE-APACHE",
+          "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+        }
+      ],
+      "registry": "registry+https://github.com/rust-lang/crates.io-index",
+      "repository": "https://github.com/dtolnay/itoa",
+      "roles": [
+        "runtime"
+      ],
+      "version": "1.0.11"
+    },
+    {
+      "crate_sha256": "b6f3b5d3f84b36f4ad09fd1da896d23d9852a1aa86556578dd0289f43dce311d",
+      "license": "MIT",
+      "name": "jiter",
+      "notices": [
+        {
+          "path": "LICENSE",
+          "sha256": "7c7134b9f7b978c03fca875517cf398db91f19bbb8109b6685e742aa3f57468e"
+        }
+      ],
+      "registry": "registry+https://github.com/rust-lang/crates.io-index",
+      "repository": "https://github.com/pydantic/jiter/",
+      "roles": [
+        "runtime"
+      ],
+      "version": "0.14.0"
+    },
+    {
+      "crate_sha256": "de6f9cb01fb0b08060209a057c048fcbab8717b4c1ecd2eac66ebfe39a65b0f2",
+      "license": "MIT/Apache-2.0",
+      "name": "lexical-parse-float",
+      "notices": [
+        {
+          "path": "LICENSE-APACHE",
+          "sha256": "8173d5c29b4f956d532781d2b86e4e30f83e6b7878dce18c919451d6ba707c90"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+        },
+        {
+          "path": "LICENSE.md",
+          "sha256": "99aab70a96f3ecab683d8a319d9070af2213ae4c1601fb053fbe85e1361e32fe"
+        }
+      ],
+      "registry": "registry+https://github.com/rust-lang/crates.io-index",
+      "repository": "https://github.com/Alexhuszagh/rust-lexical",
+      "roles": [
+        "runtime"
+      ],
+      "version": "1.0.5"
+    },
+    {
+      "crate_sha256": "72207aae22fc0a121ba7b6d479e42cbfea549af1479c3f3a4f12c70dd66df12e",
+      "license": "MIT/Apache-2.0",
+      "name": "lexical-parse-integer",
+      "notices": [
+        {
+          "path": "LICENSE-APACHE",
+          "sha256": "8173d5c29b4f956d532781d2b86e4e30f83e6b7878dce18c919451d6ba707c90"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+        },
+        {
+          "path": "LICENSE.md",
+          "sha256": "99aab70a96f3ecab683d8a319d9070af2213ae4c1601fb053fbe85e1361e32fe"
+        }
+      ],
+      "registry": "registry+https://github.com/rust-lang/crates.io-index",
+      "repository": "https://github.com/Alexhuszagh/rust-lexical",
+      "roles": [
+        "runtime"
+      ],
+      "version": "1.0.5"
+    },
+    {
+      "crate_sha256": "5a82e24bf537fd24c177ffbbdc6ebcc8d54732c35b50a3f28cc3f4e4c949a0b3",
+      "license": "MIT/Apache-2.0",
+      "name": "lexical-util",
+      "notices": [
+        {
+          "path": "LICENSE-APACHE",
+          "sha256": "8173d5c29b4f956d532781d2b86e4e30f83e6b7878dce18c919451d6ba707c90"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+        }
+      ],
+      "registry": "registry+https://github.com/rust-lang/crates.io-index",
+      "repository": "https://github.com/Alexhuszagh/rust-lexical",
+      "roles": [
+        "runtime"
+      ],
+      "version": "1.0.6"
+    },
+    {
+      "crate_sha256": "52ff2c0fe9bc6cb6b14a0592c2ff4fa9ceb83eea9db979b0487cd054946a2b8f",
+      "license": "MIT OR Apache-2.0",
+      "name": "libc",
+      "notices": [
+        {
+          "path": "LICENSE-APACHE",
+          "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "sha256": "123a331b5dbf04c30097fa43b8f858bc85df671fe776de498d01f3d6b7c1f69e"
+        }
+      ],
+      "registry": "registry+https://github.com/rust-lang/crates.io-index",
+      "repository": "https://github.com/rust-lang/libc",
+      "roles": [
+        "runtime"
+      ],
+      "version": "0.2.185"
+    },
+    {
+      "crate_sha256": "643cb0b8d4fcc284004d5fd0d67ccf61dfffadb7f75e1e71bc420f4688a3a704",
+      "license": "Unicode-3.0",
+      "name": "litemap",
+      "notices": [
+        {
+          "path": "LICENSE",
+          "sha256": "f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2"
+        }
+      ],
+      "registry": "registry+https://github.com/rust-lang/crates.io-index",
+      "repository": "https://github.com/unicode-org/icu4x",
+      "roles": [
+        "runtime"
+      ],
+      "version": "0.7.3"
+    },
+    {
+      "crate_sha256": "a1dc47f592c06f33f8e3aea9591776ec7c9f9e4124778ff8a3c3b87159f7e593",
+      "license": "MIT",
+      "name": "lru",
+      "notices": [
+        {
+          "path": "LICENSE",
+          "sha256": "061dc50af2cd9340703daf61978af3200cf681b12ea67a323c33ba109a23a45e"
+        }
+      ],
+      "registry": "registry+https://github.com/rust-lang/crates.io-index",
+      "repository": "https://github.com/jeromefroe/lru-rs.git",
+      "roles": [
+        "runtime"
+      ],
+      "version": "0.16.3"
+    },
+    {
+      "crate_sha256": "78ca9ab1a0babb1e7d5695e3530886289c18cf2f87ec19a575a0abdce112e3a3",
+      "license": "Unlicense OR MIT",
+      "name": "memchr",
+      "notices": [
+        {
+          "path": "COPYING",
+          "sha256": "01c266bced4a434da0051174d6bee16a4c82cf634e2679b6155d40d75012390f"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "sha256": "0f96a83840e146e43c0ec96a22ec1f392e0680e6c1226e6f3ba87e0740af850f"
+        }
+      ],
+      "registry": "registry+https://github.com/rust-lang/crates.io-index",
+      "repository": "https://github.com/BurntSushi/memchr",
+      "roles": [
+        "runtime"
+      ],
+      "version": "2.7.4"
+    },
+    {
+      "crate_sha256": "a5e44f723f1133c9deac646763579fdb3ac745e418f2a7af9cd0c431da1f20b9",
+      "license": "MIT OR Apache-2.0",
+      "name": "num-bigint",
+      "notices": [
+        {
+          "path": "LICENSE-APACHE",
+          "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "sha256": "6485b8ed310d3f0340bf1ad1f47645069ce4069dcc6bb46c7d5c6faf41de1fdb"
+        }
+      ],
+      "registry": "registry+https://github.com/rust-lang/crates.io-index",
+      "repository": "https://github.com/rust-num/num-bigint",
+      "roles": [
+        "runtime"
+      ],
+      "version": "0.4.6"
+    },
+    {
+      "crate_sha256": "7969661fd2958a5cb096e56c8e1ad0444ac2bbcd0061bd28660485a44879858f",
+      "license": "MIT OR Apache-2.0",
+      "name": "num-integer",
+      "notices": [
+        {
+          "path": "LICENSE-APACHE",
+          "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "sha256": "6485b8ed310d3f0340bf1ad1f47645069ce4069dcc6bb46c7d5c6faf41de1fdb"
+        }
+      ],
+      "registry": "registry+https://github.com/rust-lang/crates.io-index",
+      "repository": "https://github.com/rust-num/num-integer",
+      "roles": [
+        "runtime"
+      ],
+      "version": "0.1.46"
+    },
+    {
+      "crate_sha256": "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841",
+      "license": "MIT OR Apache-2.0",
+      "name": "num-traits",
+      "notices": [
+        {
+          "path": "LICENSE-APACHE",
+          "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "sha256": "6485b8ed310d3f0340bf1ad1f47645069ce4069dcc6bb46c7d5c6faf41de1fdb"
+        }
+      ],
+      "registry": "registry+https://github.com/rust-lang/crates.io-index",
+      "repository": "https://github.com/rust-num/num-traits",
+      "roles": [
+        "runtime"
+      ],
+      "version": "0.2.19"
+    },
+    {
+      "crate_sha256": "42f5e15c9953c5e4ccceeb2e7382a716482c34515315f7b03532b8b4e8393d2d",
+      "license": "MIT OR Apache-2.0",
+      "name": "once_cell",
+      "notices": [
+        {
+          "path": "LICENSE-APACHE",
+          "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+        }
+      ],
+      "registry": "registry+https://github.com/rust-lang/crates.io-index",
+      "repository": "https://github.com/matklad/once_cell",
+      "roles": [
+        "build",
+        "runtime"
+      ],
+      "version": "1.21.3"
+    },
+    {
+      "crate_sha256": "9b4f627cb1b25917193a259e49bdad08f671f8d9708acfd5fe0a8c1455d87220",
+      "license": "MIT OR Apache-2.0",
+      "name": "percent-encoding",
+      "notices": [
+        {
+          "path": "LICENSE-APACHE",
+          "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "sha256": "b38f11f6096706e6de553dabe2a7ed142d59b6fa8c97e290c67496154745cdd5"
+        }
+      ],
+      "registry": "registry+https://github.com/rust-lang/crates.io-index",
+      "repository": "https://github.com/servo/rust-url/",
+      "roles": [
+        "runtime"
+      ],
+      "version": "2.3.2"
+    },
+    {
+      "crate_sha256": "5e719e8df665df0d1c8fbfd238015744736151d4445ec0836b8e628aae103b77",
+      "license": "MIT OR Apache-2.0",
+      "name": "proc-macro2",
+      "notices": [
+        {
+          "path": "LICENSE-APACHE",
+          "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+        }
+      ],
+      "registry": "registry+https://github.com/rust-lang/crates.io-index",
+      "repository": "https://github.com/dtolnay/proc-macro2",
+      "roles": [
+        "build"
+      ],
+      "version": "1.0.86"
+    },
+    {
+      "crate_sha256": "91fd8e38a3b50ed1167fb981cd6fd60147e091784c427b8f7183a7ee32c31c12",
+      "license": "MIT OR Apache-2.0",
+      "name": "pyo3",
+      "notices": [
+        {
+          "path": "LICENSE-APACHE",
+          "sha256": "32c76dbe0e73d79100d5ece77c158399f2e2541bc5c78548a4ba45c1cb53c5c9"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "sha256": "afcbe3b2e6b37172b5a9ca869ee4c0b8cdc09316e5d4384864154482c33e5af6"
+        }
+      ],
+      "registry": "registry+https://github.com/rust-lang/crates.io-index",
+      "repository": "https://github.com/pyo3/pyo3",
+      "roles": [
+        "runtime"
+      ],
+      "version": "0.28.3"
+    },
+    {
+      "crate_sha256": "e368e7ddfdeb98c9bca7f8383be1648fd84ab466bf2bc015e94008db6d35611e",
+      "license": "MIT OR Apache-2.0",
+      "name": "pyo3-build-config",
+      "notices": [
+        {
+          "path": "LICENSE-APACHE",
+          "sha256": "32c76dbe0e73d79100d5ece77c158399f2e2541bc5c78548a4ba45c1cb53c5c9"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "sha256": "afcbe3b2e6b37172b5a9ca869ee4c0b8cdc09316e5d4384864154482c33e5af6"
+        }
+      ],
+      "registry": "registry+https://github.com/rust-lang/crates.io-index",
+      "repository": "https://github.com/pyo3/pyo3",
+      "roles": [
+        "build"
+      ],
+      "version": "0.28.3"
+    },
+    {
+      "crate_sha256": "7f29e10af80b1f7ccaf7f69eace800a03ecd13e883acfacc1e5d0988605f651e",
+      "license": "MIT OR Apache-2.0",
+      "name": "pyo3-ffi",
+      "notices": [
+        {
+          "path": "LICENSE-APACHE",
+          "sha256": "32c76dbe0e73d79100d5ece77c158399f2e2541bc5c78548a4ba45c1cb53c5c9"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "sha256": "afcbe3b2e6b37172b5a9ca869ee4c0b8cdc09316e5d4384864154482c33e5af6"
+        }
+      ],
+      "registry": "registry+https://github.com/rust-lang/crates.io-index",
+      "repository": "https://github.com/pyo3/pyo3",
+      "roles": [
+        "runtime"
+      ],
+      "version": "0.28.3"
+    },
+    {
+      "crate_sha256": "df6e520eff47c45997d2fc7dd8214b25dd1310918bbb2642156ef66a67f29813",
+      "license": "MIT OR Apache-2.0",
+      "name": "pyo3-macros",
+      "notices": [
+        {
+          "path": "LICENSE-APACHE",
+          "sha256": "32c76dbe0e73d79100d5ece77c158399f2e2541bc5c78548a4ba45c1cb53c5c9"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "sha256": "afcbe3b2e6b37172b5a9ca869ee4c0b8cdc09316e5d4384864154482c33e5af6"
+        }
+      ],
+      "registry": "registry+https://github.com/rust-lang/crates.io-index",
+      "repository": "https://github.com/pyo3/pyo3",
+      "roles": [
+        "build"
+      ],
+      "version": "0.28.3"
+    },
+    {
+      "crate_sha256": "c4cdc218d835738f81c2338f822078af45b4afdf8b2e33cbb5916f108b813acb",
+      "license": "MIT OR Apache-2.0",
+      "name": "pyo3-macros-backend",
+      "notices": [
+        {
+          "path": "LICENSE-APACHE",
+          "sha256": "32c76dbe0e73d79100d5ece77c158399f2e2541bc5c78548a4ba45c1cb53c5c9"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "sha256": "afcbe3b2e6b37172b5a9ca869ee4c0b8cdc09316e5d4384864154482c33e5af6"
+        }
+      ],
+      "registry": "registry+https://github.com/rust-lang/crates.io-index",
+      "repository": "https://github.com/pyo3/pyo3",
+      "roles": [
+        "build"
+      ],
+      "version": "0.28.3"
+    },
+    {
+      "crate_sha256": "d381ef313ae70b4da5f95f8a4de773c6aa5cd28f73adec4b4a31df70b66780d8",
+      "license": "MIT",
+      "name": "python3-dll-a",
+      "notices": [
+        {
+          "path": "LICENSE",
+          "sha256": "c760d1f2e4614d58f2b91cd41b9826457989c09041be0219158b8f7f6d3f8763"
+        }
+      ],
+      "registry": "registry+https://github.com/rust-lang/crates.io-index",
+      "repository": "https://github.com/PyO3/python3-dll-a",
+      "roles": [
+        "build"
+      ],
+      "version": "0.2.14"
+    },
+    {
+      "crate_sha256": "21b2ebcf727b7760c461f091f9f0f539b77b8e87f2fd88131e7f1b433b3cece4",
+      "license": "MIT OR Apache-2.0",
+      "name": "quote",
+      "notices": [
+        {
+          "path": "LICENSE-APACHE",
+          "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+        }
+      ],
+      "registry": "registry+https://github.com/rust-lang/crates.io-index",
+      "repository": "https://github.com/dtolnay/quote",
+      "roles": [
+        "build"
+      ],
+      "version": "1.0.44"
+    },
+    {
+      "crate_sha256": "dc33ff2d4973d518d823d61aa239014831e521c75da58e3df4840d3f47749d09",
+      "license": "MIT",
+      "name": "radium",
+      "notices": [
+        {
+          "path": "LICENSE.txt",
+          "sha256": "13f4cc9fbc8d4a447b28aa84019c10ad4abf4b5f6919db061bf6690ccc23bc02"
+        }
+      ],
+      "registry": "registry+https://github.com/rust-lang/crates.io-index",
+      "repository": "https://github.com/bitvecto-rs/radium",
+      "roles": [
+        "runtime"
+      ],
+      "version": "0.7.0"
+    },
+    {
+      "crate_sha256": "e10754a14b9137dd7b1e3e5b0493cc9171fdd105e0ab477f51b72e7f3ac0e276",
+      "license": "MIT OR Apache-2.0",
+      "name": "regex",
+      "notices": [
+        {
+          "path": "LICENSE-APACHE",
+          "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "sha256": "6485b8ed310d3f0340bf1ad1f47645069ce4069dcc6bb46c7d5c6faf41de1fdb"
+        }
+      ],
+      "registry": "registry+https://github.com/rust-lang/crates.io-index",
+      "repository": "https://github.com/rust-lang/regex",
+      "roles": [
+        "runtime"
+      ],
+      "version": "1.12.3"
+    },
+    {
+      "crate_sha256": "5276caf25ac86c8d810222b3dbb938e512c55c6831a10f3e6ed1c93b84041f1c",
+      "license": "MIT OR Apache-2.0",
+      "name": "regex-automata",
+      "notices": [
+        {
+          "path": "LICENSE-APACHE",
+          "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "sha256": "6485b8ed310d3f0340bf1ad1f47645069ce4069dcc6bb46c7d5c6faf41de1fdb"
+        }
+      ],
+      "registry": "registry+https://github.com/rust-lang/crates.io-index",
+      "repository": "https://github.com/rust-lang/regex",
+      "roles": [
+        "runtime"
+      ],
+      "version": "0.4.13"
+    },
+    {
+      "crate_sha256": "2b15c43186be67a4fd63bee50d0303afffcef381492ebe2c5d87f324e1b8815c",
+      "license": "MIT OR Apache-2.0",
+      "name": "regex-syntax",
+      "notices": [
+        {
+          "path": "LICENSE-APACHE",
+          "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "sha256": "6485b8ed310d3f0340bf1ad1f47645069ce4069dcc6bb46c7d5c6faf41de1fdb"
+        }
+      ],
+      "registry": "registry+https://github.com/rust-lang/crates.io-index",
+      "repository": "https://github.com/rust-lang/regex/tree/master/regex-syntax",
+      "roles": [
+        "runtime"
+      ],
+      "version": "0.8.5"
+    },
+    {
+      "crate_sha256": "9a8e94ea7f378bd32cbbd37198a4a91436180c5bb472411e48b5ec2e2124ae9e",
+      "license": "MIT OR Apache-2.0",
+      "name": "serde",
+      "notices": [
+        {
+          "path": "LICENSE-APACHE",
+          "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+        }
+      ],
+      "registry": "registry+https://github.com/rust-lang/crates.io-index",
+      "repository": "https://github.com/serde-rs/serde",
+      "roles": [
+        "runtime"
+      ],
+      "version": "1.0.228"
+    },
+    {
+      "crate_sha256": "41d385c7d4ca58e59fc732af25c3983b67ac852c1a25000afe1175de458b67ad",
+      "license": "MIT OR Apache-2.0",
+      "name": "serde_core",
+      "notices": [
+        {
+          "path": "LICENSE-APACHE",
+          "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+        }
+      ],
+      "registry": "registry+https://github.com/rust-lang/crates.io-index",
+      "repository": "https://github.com/serde-rs/serde",
+      "roles": [
+        "runtime"
+      ],
+      "version": "1.0.228"
+    },
+    {
+      "crate_sha256": "d540f220d3187173da220f885ab66608367b6574e925011a9353e4badda91d79",
+      "license": "MIT OR Apache-2.0",
+      "name": "serde_derive",
+      "notices": [
+        {
+          "path": "LICENSE-APACHE",
+          "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+        }
+      ],
+      "registry": "registry+https://github.com/rust-lang/crates.io-index",
+      "repository": "https://github.com/serde-rs/serde",
+      "roles": [
+        "build"
+      ],
+      "version": "1.0.228"
+    },
+    {
+      "crate_sha256": "83fc039473c5595ace860d8c4fafa220ff474b3fc6bfdb4293327f1a37e94d86",
+      "license": "MIT OR Apache-2.0",
+      "name": "serde_json",
+      "notices": [
+        {
+          "path": "LICENSE-APACHE",
+          "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+        }
+      ],
+      "registry": "registry+https://github.com/rust-lang/crates.io-index",
+      "repository": "https://github.com/serde-rs/json",
+      "roles": [
+        "runtime"
+      ],
+      "version": "1.0.149"
+    },
+    {
+      "crate_sha256": "67b1b7a3b5fe4f1376887184045fcf45c69e92af734b7aaddc05fb777b6fbd03",
+      "license": "MIT OR Apache-2.0",
+      "name": "smallvec",
+      "notices": [
+        {
+          "path": "LICENSE-APACHE",
+          "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "sha256": "0b28172679e0009b655da42797c03fd163a3379d5cfa67ba1f1655e974a2a1a9"
+        }
+      ],
+      "registry": "registry+https://github.com/rust-lang/crates.io-index",
+      "repository": "https://github.com/servo/rust-smallvec",
+      "roles": [
+        "runtime"
+      ],
+      "version": "1.15.1"
+    },
+    {
+      "crate_sha256": "aba069c070b5e213f2a094deb7e5ed50ecb092be36102a4f4042e8d2056d060e",
+      "license": "MIT",
+      "name": "speedate",
+      "notices": [
+        {
+          "path": "LICENSE",
+          "sha256": "2afdd30d54b4d62b6f488a6bcc1546e84ec5061f13f4209c03d012348783795a"
+        }
+      ],
+      "registry": "registry+https://github.com/rust-lang/crates.io-index",
+      "repository": "https://github.com/pydantic/speedate/",
+      "roles": [
+        "runtime"
+      ],
+      "version": "0.17.0"
+    },
+    {
+      "crate_sha256": "a8f112729512f8e442d81f95a8a7ddf2b7c6b8a1a6f509a95864142b30cab2d3",
+      "license": "MIT/Apache-2.0",
+      "name": "stable_deref_trait",
+      "notices": [
+        {
+          "path": "LICENSE-APACHE",
+          "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "sha256": "5e05b024f653a5ce199e77cbbbd42fb5553562ec714b819421ed0c3e552a75d7"
+        }
+      ],
+      "registry": "registry+https://github.com/rust-lang/crates.io-index",
+      "repository": "https://github.com/storyyeller/stable_deref_trait",
+      "roles": [
+        "runtime"
+      ],
+      "version": "1.2.0"
+    },
+    {
+      "crate_sha256": "a2eb9349b6444b326872e140eb1cf5e7c522154d69e7a0ffb0fb81c06b37543f",
+      "license": "MIT OR Apache-2.0",
+      "name": "static_assertions",
+      "notices": [
+        {
+          "path": "LICENSE-APACHE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "sha256": "ea084a2373ebc1f0902c09266e7bf25a05ab3814c1805bb017ffa7308f90c061"
+        }
+      ],
+      "registry": "registry+https://github.com/rust-lang/crates.io-index",
+      "repository": "https://github.com/nvzqz/static-assertions-rs",
+      "roles": [
+        "runtime"
+      ],
+      "version": "1.1.0"
+    },
+    {
+      "crate_sha256": "af23d6f6c1a224baef9d3f61e287d2761385a5b88fdab4eb4c6f11aeb54c4bcf",
+      "license": "MIT",
+      "name": "strum",
+      "notices": [
+        {
+          "path": "LICENSE",
+          "sha256": "8bce3b45e49ecd1461f223b46de133d8f62cd39f745cfdaf81bee554b908bd42"
+        }
+      ],
+      "registry": "registry+https://github.com/rust-lang/crates.io-index",
+      "repository": "https://github.com/Peternator7/strum",
+      "roles": [
+        "runtime"
+      ],
+      "version": "0.27.2"
+    },
+    {
+      "crate_sha256": "7695ce3845ea4b33927c055a39dc438a45b059f7c1b3d91d38d10355fb8cbca7",
+      "license": "MIT",
+      "name": "strum_macros",
+      "notices": [
+        {
+          "path": "LICENSE",
+          "sha256": "8bce3b45e49ecd1461f223b46de133d8f62cd39f745cfdaf81bee554b908bd42"
+        }
+      ],
+      "registry": "registry+https://github.com/rust-lang/crates.io-index",
+      "repository": "https://github.com/Peternator7/strum",
+      "roles": [
+        "build"
+      ],
+      "version": "0.27.2"
+    },
+    {
+      "crate_sha256": "83540f837a8afc019423a8edb95b52a8effe46957ee402287f4292fae35be021",
+      "license": "MIT OR Apache-2.0",
+      "name": "syn",
+      "notices": [
+        {
+          "path": "LICENSE-APACHE",
+          "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+        }
+      ],
+      "registry": "registry+https://github.com/rust-lang/crates.io-index",
+      "repository": "https://github.com/dtolnay/syn",
+      "roles": [
+        "build"
+      ],
+      "version": "2.0.82"
+    },
+    {
+      "crate_sha256": "c8af7666ab7b6390ab78131fb5b0fce11d6b7a6951602017c35fa82800708971",
+      "license": "MIT",
+      "name": "synstructure",
+      "notices": [
+        {
+          "path": "LICENSE",
+          "sha256": "219920e865eee70b7dcfc948a86b099e7f4fe2de01bcca2ca9a20c0a033f2b59"
+        }
+      ],
+      "registry": "registry+https://github.com/rust-lang/crates.io-index",
+      "repository": "https://github.com/mystor/synstructure",
+      "roles": [
+        "build"
+      ],
+      "version": "0.13.1"
+    },
+    {
+      "crate_sha256": "55937e1799185b12863d447f42597ed69d9928686b8d88a1df17376a097d8369",
+      "license": "MIT",
+      "name": "tap",
+      "notices": [
+        {
+          "path": "LICENSE.txt",
+          "sha256": "8b4e95f5cf0dc40269c99f7b787203ffe04ded245ca2427422c196efa2b2f42a"
+        }
+      ],
+      "registry": "registry+https://github.com/rust-lang/crates.io-index",
+      "repository": "https://github.com/myrrlyn/tap",
+      "roles": [
+        "runtime"
+      ],
+      "version": "1.0.1"
+    },
+    {
+      "crate_sha256": "b1dd07eb858a2067e2f3c7155d54e929265c264e6f37efe3ee7a8d1b5a1dd0ba",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "name": "target-lexicon",
+      "notices": [
+        {
+          "path": "LICENSE",
+          "sha256": "268872b9816f90fd8e85db5a28d33f8150ebb8dd016653fb39ef1f94f2686bc5"
+        }
+      ],
+      "registry": "registry+https://github.com/rust-lang/crates.io-index",
+      "repository": "https://github.com/bytecodealliance/target-lexicon",
+      "roles": [
+        "build"
+      ],
+      "version": "0.13.4"
+    },
+    {
+      "crate_sha256": "9117f5d4db391c1cf6927e7bea3db74b9a1c1add8f7eda9ffd5364f40f57b82f",
+      "license": "Unicode-3.0",
+      "name": "tinystr",
+      "notices": [
+        {
+          "path": "LICENSE",
+          "sha256": "f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2"
+        }
+      ],
+      "registry": "registry+https://github.com/rust-lang/crates.io-index",
+      "repository": "https://github.com/unicode-org/icu4x",
+      "roles": [
+        "runtime"
+      ],
+      "version": "0.7.6"
+    },
+    {
+      "crate_sha256": "3354b9ac3fae1ff6755cb6db53683adb661634f67557942dea4facebec0fee4b",
+      "license": "(MIT OR Apache-2.0) AND Unicode-DFS-2016",
+      "name": "unicode-ident",
+      "notices": [
+        {
+          "path": "LICENSE-APACHE",
+          "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+        },
+        {
+          "path": "LICENSE-UNICODE",
+          "sha256": "68f5b9f5ea36881a0942ba02f558e9e1faf76cc09cb165ad801744c61b738844"
+        }
+      ],
+      "registry": "registry+https://github.com/rust-lang/crates.io-index",
+      "repository": "https://github.com/dtolnay/unicode-ident",
+      "roles": [
+        "build"
+      ],
+      "version": "1.0.12"
+    },
+    {
+      "crate_sha256": "ff67a8a4397373c3ef660812acab3268222035010ab8680ec4215f38ba3d0eed",
+      "license": "MIT OR Apache-2.0",
+      "name": "url",
+      "notices": [
+        {
+          "path": "LICENSE-APACHE",
+          "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "sha256": "b38f11f6096706e6de553dabe2a7ed142d59b6fa8c97e290c67496154745cdd5"
+        }
+      ],
+      "registry": "registry+https://github.com/rust-lang/crates.io-index",
+      "repository": "https://github.com/servo/rust-url",
+      "roles": [
+        "runtime"
+      ],
+      "version": "2.5.8"
+    },
+    {
+      "crate_sha256": "c8232dd3cdaed5356e0f716d285e4b40b932ac434100fe9b7e0e8e935b9e6246",
+      "license": "Apache-2.0 OR MIT",
+      "name": "utf16_iter",
+      "notices": [
+        {
+          "path": "COPYRIGHT",
+          "sha256": "b84efe109a420fa3ca98be33f4227327af7ffa426195812c270feb1268bc2426"
+        },
+        {
+          "path": "LICENSE-APACHE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "sha256": "3fa4ca83dcc9237839b1bdeb2e6d16bdfb5ec0c5ce42b24694d8bbf0dcbef72c"
+        }
+      ],
+      "registry": "registry+https://github.com/rust-lang/crates.io-index",
+      "repository": "https://github.com/hsivonen/utf16_iter",
+      "roles": [
+        "runtime"
+      ],
+      "version": "1.0.5"
+    },
+    {
+      "crate_sha256": "b6c140620e7ffbb22c2dee59cafe6084a59b5ffc27a8859a5f0d494b5d52b6be",
+      "license": "Apache-2.0 OR MIT",
+      "name": "utf8_iter",
+      "notices": [
+        {
+          "path": "COPYRIGHT",
+          "sha256": "c30152c94a6d75e021adbc52b3a52470366a46edb917e17deae3259251af244c"
+        },
+        {
+          "path": "LICENSE-APACHE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "sha256": "3fa4ca83dcc9237839b1bdeb2e6d16bdfb5ec0c5ce42b24694d8bbf0dcbef72c"
+        }
+      ],
+      "registry": "registry+https://github.com/rust-lang/crates.io-index",
+      "repository": "https://github.com/hsivonen/utf8_iter",
+      "roles": [
+        "runtime"
+      ],
+      "version": "1.0.4"
+    },
+    {
+      "crate_sha256": "5ac8b6f42ead25368cf5b098aeb3dc8a1a2c05a3eee8a9a1a68c640edbfc79d9",
+      "license": "Apache-2.0 OR MIT",
+      "name": "uuid",
+      "notices": [
+        {
+          "path": "LICENSE-APACHE",
+          "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "sha256": "436bc5a105d8e57dcd8778730f3754f7bf39c14d2f530e4cde4bd2d17a83ec3d"
+        }
+      ],
+      "registry": "registry+https://github.com/rust-lang/crates.io-index",
+      "repository": "https://github.com/uuid-rs/uuid",
+      "roles": [
+        "runtime"
+      ],
+      "version": "1.23.0"
+    },
+    {
+      "crate_sha256": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a",
+      "license": "MIT/Apache-2.0",
+      "name": "version_check",
+      "notices": [
+        {
+          "path": "LICENSE-APACHE",
+          "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "sha256": "b7e650f3fce5c53249d1cdc608b54df156a97edd636cf9d23498d0cfe7aec63e"
+        }
+      ],
+      "registry": "registry+https://github.com/rust-lang/crates.io-index",
+      "repository": "https://github.com/SergioBenitez/version_check",
+      "roles": [
+        "build"
+      ],
+      "version": "0.9.5"
+    },
+    {
+      "crate_sha256": "d1890f4022759daae28ed4fe62859b1236caebfc61ede2f63ed4e695f3f6d936",
+      "license": "Apache-2.0 OR MIT",
+      "name": "write16",
+      "notices": [
+        {
+          "path": "COPYRIGHT",
+          "sha256": "3210be7332b5bdf48eb24a945258b9f38616a2cceb0dfc06e3c3c7e9740475a0"
+        },
+        {
+          "path": "LICENSE-APACHE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "sha256": "3fa4ca83dcc9237839b1bdeb2e6d16bdfb5ec0c5ce42b24694d8bbf0dcbef72c"
+        }
+      ],
+      "registry": "registry+https://github.com/rust-lang/crates.io-index",
+      "repository": "https://github.com/hsivonen/write16",
+      "roles": [
+        "runtime"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "crate_sha256": "1e9df38ee2d2c3c5948ea468a8406ff0db0b29ae1ffde1bcf20ef305bcc95c51",
+      "license": "Unicode-3.0",
+      "name": "writeable",
+      "notices": [
+        {
+          "path": "LICENSE",
+          "sha256": "f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2"
+        }
+      ],
+      "registry": "registry+https://github.com/rust-lang/crates.io-index",
+      "repository": "https://github.com/unicode-org/icu4x",
+      "roles": [
+        "runtime"
+      ],
+      "version": "0.5.5"
+    },
+    {
+      "crate_sha256": "05f360fc0b24296329c78fda852a1e9ae82de9cf7b27dae4b7f62f118f77b9ed",
+      "license": "MIT",
+      "name": "wyz",
+      "notices": [
+        {
+          "path": "LICENSE.txt",
+          "sha256": "411781fd38700f2357a14126d0ab048164ab881f1dcb335c1bb932e232c9a2f5"
+        }
+      ],
+      "registry": "registry+https://github.com/rust-lang/crates.io-index",
+      "repository": "https://github.com/myrrlyn/wyz",
+      "roles": [
+        "runtime"
+      ],
+      "version": "0.5.1"
+    },
+    {
+      "crate_sha256": "6c5b1314b079b0930c31e3af543d8ee1757b1951ae1e1565ec704403a7240ca5",
+      "license": "Unicode-3.0",
+      "name": "yoke",
+      "notices": [
+        {
+          "path": "LICENSE",
+          "sha256": "f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2"
+        }
+      ],
+      "registry": "registry+https://github.com/rust-lang/crates.io-index",
+      "repository": "https://github.com/unicode-org/icu4x",
+      "roles": [
+        "runtime"
+      ],
+      "version": "0.7.4"
+    },
+    {
+      "crate_sha256": "28cc31741b18cb6f1d5ff12f5b7523e3d6eb0852bbbad19d73905511d9849b95",
+      "license": "Unicode-3.0",
+      "name": "yoke-derive",
+      "notices": [
+        {
+          "path": "LICENSE",
+          "sha256": "f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2"
+        }
+      ],
+      "registry": "registry+https://github.com/rust-lang/crates.io-index",
+      "repository": "https://github.com/unicode-org/icu4x",
+      "roles": [
+        "build"
+      ],
+      "version": "0.7.4"
+    },
+    {
+      "crate_sha256": "a1702d9583232ddb9174e01bb7c15a2ab8fb1bc6f227aa1233858c351a3ba0cb",
+      "license": "BSD-2-Clause OR Apache-2.0 OR MIT",
+      "name": "zerocopy",
+      "notices": [
+        {
+          "path": "LICENSE-APACHE",
+          "sha256": "9d185ac6703c4b0453974c0d85e9eee43e6941009296bb1f5eb0b54e2329e9f3"
+        },
+        {
+          "path": "LICENSE-BSD",
+          "sha256": "83c1763356e822adde0a2cae748d938a73fdc263849ccff6b27776dff213bd32"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "sha256": "1a2f5c12ddc934d58956aa5dbdd3255fe55fd957633ab7d0d39e4f0daa73f7df"
+        }
+      ],
+      "registry": "registry+https://github.com/rust-lang/crates.io-index",
+      "repository": "https://github.com/google/zerocopy",
+      "roles": [
+        "runtime"
+      ],
+      "version": "0.8.25"
+    },
+    {
+      "crate_sha256": "91ec111ce797d0e0784a1116d0ddcdbea84322cd79e5d5ad173daeba4f93ab55",
+      "license": "Unicode-3.0",
+      "name": "zerofrom",
+      "notices": [
+        {
+          "path": "LICENSE",
+          "sha256": "f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2"
+        }
+      ],
+      "registry": "registry+https://github.com/rust-lang/crates.io-index",
+      "repository": "https://github.com/unicode-org/icu4x",
+      "roles": [
+        "runtime"
+      ],
+      "version": "0.1.4"
+    },
+    {
+      "crate_sha256": "0ea7b4a3637ea8669cedf0f1fd5c286a17f3de97b8dd5a70a6c167a1730e63a5",
+      "license": "Unicode-3.0",
+      "name": "zerofrom-derive",
+      "notices": [
+        {
+          "path": "LICENSE",
+          "sha256": "f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2"
+        }
+      ],
+      "registry": "registry+https://github.com/rust-lang/crates.io-index",
+      "repository": "https://github.com/unicode-org/icu4x",
+      "roles": [
+        "build"
+      ],
+      "version": "0.1.4"
+    },
+    {
+      "crate_sha256": "aa2b893d79df23bfb12d5461018d408ea19dfafe76c2c7ef6d4eba614f8ff079",
+      "license": "Unicode-3.0",
+      "name": "zerovec",
+      "notices": [
+        {
+          "path": "LICENSE",
+          "sha256": "f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2"
+        }
+      ],
+      "registry": "registry+https://github.com/rust-lang/crates.io-index",
+      "repository": "https://github.com/unicode-org/icu4x",
+      "roles": [
+        "runtime"
+      ],
+      "version": "0.10.4"
+    },
+    {
+      "crate_sha256": "6eafa6dfb17584ea3e2bd6e76e0cc15ad7af12b09abdd1ca55961bed9b1063c6",
+      "license": "Unicode-3.0",
+      "name": "zerovec-derive",
+      "notices": [
+        {
+          "path": "LICENSE",
+          "sha256": "f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2"
+        }
+      ],
+      "registry": "registry+https://github.com/rust-lang/crates.io-index",
+      "repository": "https://github.com/unicode-org/icu4x",
+      "roles": [
+        "build"
+      ],
+      "version": "0.10.3"
+    },
+    {
+      "crate_sha256": "aac060176f7020d62c3bcc1cdbcec619d54f48b07ad1963a3f80ce7a0c17755f",
+      "license": "MIT",
+      "name": "zmij",
+      "notices": [
+        {
+          "path": "LICENSE-MIT",
+          "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+        }
+      ],
+      "registry": "registry+https://github.com/rust-lang/crates.io-index",
+      "repository": "https://github.com/dtolnay/zmij",
+      "roles": [
+        "runtime"
+      ],
+      "version": "1.0.6"
+    }
+  ],
+  "parent_assets": [
+    {
+      "filename": "pydantic_core-2.46.4.tar.gz",
+      "id": "pydantic-core-sdist",
+      "sha256": "62f875393d7f270851f20523dd2e29f082bcc82292d66db2b64ea71f64b6e1c1",
+      "url": "https://files.pythonhosted.org/packages/9d/56/921726b776ace8d8f5db44c4ef961006580d91dc52b803c489fafd1aa249/pydantic_core-2.46.4.tar.gz",
+      "version": "2.46.4"
+    },
+    {
+      "filename": "pydantic_core-2.46.4-cp312-cp312-win_amd64.whl",
+      "id": "pydantic-core-wheel",
+      "sha256": "e9c26f834c65f5752f3f06cb08cb86a913ceb7274d0db6e267808a708b46bc89",
+      "url": "https://files.pythonhosted.org/packages/40/8c/985c1d41ea1107c2534abd9870e4ed5c8e7669b5c308297835c001e7a1c4/pydantic_core-2.46.4-cp312-cp312-win_amd64.whl",
+      "version": "2.46.4"
+    }
+  ],
+  "policy_sha256": "f806bc824fd5ec4ca2ceaa4b3b2295e45c9c0f2bfe17a5c352631667c120ab29",
+  "runtime_notices": {
+    "Rust crate ahash (pydantic-core Windows)": {
+      "license": "MIT OR Apache-2.0",
+      "notice_group": "pydantic-core-rust-windows",
+      "notices": [
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/ahash/00-LICENSE-APACHE",
+          "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+          "upstream_path": "LICENSE-APACHE",
+          "upstream_sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+        },
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/ahash/01-LICENSE-MIT",
+          "sha256": "0444c6991eead6822f7b9102e654448d51624431119546492e8b231db42c48bb",
+          "upstream_path": "LICENSE-MIT",
+          "upstream_sha256": "0444c6991eead6822f7b9102e654448d51624431119546492e8b231db42c48bb"
+        }
+      ],
+      "official_url": "https://github.com/tkaitchuck/ahash",
+      "platforms": [
+        "win32"
+      ],
+      "source": {
+        "archive": "ahash-0.8.12.crate",
+        "registry": "registry+https://github.com/rust-lang/crates.io-index",
+        "sha256": "5a15f179cd60c4584b8a8c596927aadc462e27f2ca70c04e0071964a73ba7a75"
+      },
+      "version": "0.8.12"
+    },
+    "Rust crate aho-corasick (pydantic-core Windows)": {
+      "license": "Unlicense OR MIT",
+      "notice_group": "pydantic-core-rust-windows",
+      "notices": [
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/aho-corasick/00-COPYING",
+          "sha256": "01c266bced4a434da0051174d6bee16a4c82cf634e2679b6155d40d75012390f",
+          "upstream_path": "COPYING",
+          "upstream_sha256": "01c266bced4a434da0051174d6bee16a4c82cf634e2679b6155d40d75012390f"
+        },
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/aho-corasick/01-LICENSE-MIT",
+          "sha256": "0f96a83840e146e43c0ec96a22ec1f392e0680e6c1226e6f3ba87e0740af850f",
+          "upstream_path": "LICENSE-MIT",
+          "upstream_sha256": "0f96a83840e146e43c0ec96a22ec1f392e0680e6c1226e6f3ba87e0740af850f"
+        }
+      ],
+      "official_url": "https://github.com/BurntSushi/aho-corasick",
+      "platforms": [
+        "win32"
+      ],
+      "source": {
+        "archive": "aho-corasick-1.1.3.crate",
+        "registry": "registry+https://github.com/rust-lang/crates.io-index",
+        "sha256": "8e60d3430d3a69478ad0993f19238d2df97c507009a52b3c10addcd7f6bcb916"
+      },
+      "version": "1.1.3"
+    },
+    "Rust crate allocator-api2 (pydantic-core Windows)": {
+      "license": "MIT OR Apache-2.0",
+      "notice_group": "pydantic-core-rust-windows",
+      "notices": [
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/allocator-api2/00-LICENSE-APACHE",
+          "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a",
+          "upstream_path": "LICENSE-APACHE",
+          "upstream_sha256": "20fe7b00e904ed690e3b9fd6073784d3fc428141dbd10b81c01fd143d0797f58"
+        },
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/allocator-api2/01-LICENSE-MIT",
+          "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3",
+          "upstream_path": "LICENSE-MIT",
+          "upstream_sha256": "36516aefdc84c5d5a1e7485425913a22dbda69eb1930c5e84d6ae4972b5194b9"
+        }
+      ],
+      "official_url": "https://github.com/zakarumych/allocator-api2",
+      "platforms": [
+        "win32"
+      ],
+      "source": {
+        "archive": "allocator-api2-0.2.21.crate",
+        "registry": "registry+https://github.com/rust-lang/crates.io-index",
+        "sha256": "683d7910e743518b0e34f1186f92494becacb047c7b6bf616c96772180fef923"
+      },
+      "version": "0.2.21"
+    },
+    "Rust crate base64 (pydantic-core Windows)": {
+      "license": "MIT OR Apache-2.0",
+      "notice_group": "pydantic-core-rust-windows",
+      "notices": [
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/base64/00-LICENSE-APACHE",
+          "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+          "upstream_path": "LICENSE-APACHE",
+          "upstream_sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+        },
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/base64/01-LICENSE-MIT",
+          "sha256": "0dd882e53de11566d50f8e8e2d5a651bcf3fabee4987d70f306233cf39094ba7",
+          "upstream_path": "LICENSE-MIT",
+          "upstream_sha256": "0dd882e53de11566d50f8e8e2d5a651bcf3fabee4987d70f306233cf39094ba7"
+        }
+      ],
+      "official_url": "https://github.com/marshallpierce/rust-base64",
+      "platforms": [
+        "win32"
+      ],
+      "source": {
+        "archive": "base64-0.22.1.crate",
+        "registry": "registry+https://github.com/rust-lang/crates.io-index",
+        "sha256": "72b3254f16251a8381aa12e40e3c4d2f0199f8c6508fbecb9d91f575e0fbb8c6"
+      },
+      "version": "0.22.1"
+    },
+    "Rust crate bitvec (pydantic-core Windows)": {
+      "license": "MIT",
+      "notice_group": "pydantic-core-rust-windows",
+      "notices": [
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/bitvec/00-LICENSE.txt",
+          "sha256": "411781fd38700f2357a14126d0ab048164ab881f1dcb335c1bb932e232c9a2f5",
+          "upstream_path": "LICENSE.txt",
+          "upstream_sha256": "411781fd38700f2357a14126d0ab048164ab881f1dcb335c1bb932e232c9a2f5"
+        }
+      ],
+      "official_url": "https://github.com/bitvecto-rs/bitvec",
+      "platforms": [
+        "win32"
+      ],
+      "source": {
+        "archive": "bitvec-1.0.1.crate",
+        "registry": "registry+https://github.com/rust-lang/crates.io-index",
+        "sha256": "1bc2832c24239b0141d5674bb9174f9d68a8b5b3f2753311927c172ca46f7e9c"
+      },
+      "version": "1.0.1"
+    },
+    "Rust crate cfg-if (pydantic-core Windows)": {
+      "license": "MIT/Apache-2.0",
+      "notice_group": "pydantic-core-rust-windows",
+      "notices": [
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/cfg-if/00-LICENSE-APACHE",
+          "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+          "upstream_path": "LICENSE-APACHE",
+          "upstream_sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+        },
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/cfg-if/01-LICENSE-MIT",
+          "sha256": "378f5840b258e2779c39418f3f2d7b2ba96f1c7917dd6be0713f88305dbda397",
+          "upstream_path": "LICENSE-MIT",
+          "upstream_sha256": "378f5840b258e2779c39418f3f2d7b2ba96f1c7917dd6be0713f88305dbda397"
+        }
+      ],
+      "official_url": "https://github.com/alexcrichton/cfg-if",
+      "platforms": [
+        "win32"
+      ],
+      "source": {
+        "archive": "cfg-if-1.0.0.crate",
+        "registry": "registry+https://github.com/rust-lang/crates.io-index",
+        "sha256": "baf1de4339761588bc0619e3cbc0120ee582ebb74b53b4efbf79117bd2da40fd"
+      },
+      "version": "1.0.0"
+    },
+    "Rust crate equivalent (pydantic-core Windows)": {
+      "license": "Apache-2.0 OR MIT",
+      "notice_group": "pydantic-core-rust-windows",
+      "notices": [
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/equivalent/00-LICENSE-APACHE",
+          "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+          "upstream_path": "LICENSE-APACHE",
+          "upstream_sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+        },
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/equivalent/01-LICENSE-MIT",
+          "sha256": "7365cc8878a1d7ce155a58c4ca09c3d7a6be413efa5334a80ea842912b669349",
+          "upstream_path": "LICENSE-MIT",
+          "upstream_sha256": "7365cc8878a1d7ce155a58c4ca09c3d7a6be413efa5334a80ea842912b669349"
+        }
+      ],
+      "official_url": "https://github.com/indexmap-rs/equivalent",
+      "platforms": [
+        "win32"
+      ],
+      "source": {
+        "archive": "equivalent-1.0.2.crate",
+        "registry": "registry+https://github.com/rust-lang/crates.io-index",
+        "sha256": "877a4ace8713b0bcf2a4e7eec82529c029f1d0619886d18145fea96c3ffe5c0f"
+      },
+      "version": "1.0.2"
+    },
+    "Rust crate foldhash (pydantic-core Windows)": {
+      "license": "Zlib",
+      "notice_group": "pydantic-core-rust-windows",
+      "notices": [
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/foldhash/00-LICENSE",
+          "sha256": "b1181a40b2a7b25cf66fd01481713bc1005df082c53ef73e851e55071b102744",
+          "upstream_path": "LICENSE",
+          "upstream_sha256": "b1181a40b2a7b25cf66fd01481713bc1005df082c53ef73e851e55071b102744"
+        }
+      ],
+      "official_url": "https://github.com/orlp/foldhash",
+      "platforms": [
+        "win32"
+      ],
+      "source": {
+        "archive": "foldhash-0.2.0.crate",
+        "registry": "registry+https://github.com/rust-lang/crates.io-index",
+        "sha256": "77ce24cb58228fbb8aa041425bb1050850ac19177686ea6e0f41a70416f56fdb"
+      },
+      "version": "0.2.0"
+    },
+    "Rust crate form_urlencoded (pydantic-core Windows)": {
+      "license": "MIT OR Apache-2.0",
+      "notice_group": "pydantic-core-rust-windows",
+      "notices": [
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/form_urlencoded/00-LICENSE-APACHE",
+          "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+          "upstream_path": "LICENSE-APACHE",
+          "upstream_sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+        },
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/form_urlencoded/01-LICENSE-MIT",
+          "sha256": "20c7855c364d57ea4c97889a5e8d98470a9952dade37bd9248b9a54431670e5e",
+          "upstream_path": "LICENSE-MIT",
+          "upstream_sha256": "20c7855c364d57ea4c97889a5e8d98470a9952dade37bd9248b9a54431670e5e"
+        }
+      ],
+      "official_url": "https://github.com/servo/rust-url",
+      "platforms": [
+        "win32"
+      ],
+      "source": {
+        "archive": "form_urlencoded-1.2.2.crate",
+        "registry": "registry+https://github.com/rust-lang/crates.io-index",
+        "sha256": "cb4cb245038516f5f85277875cdaa4f7d2c9a0fa0468de06ed190163b1581fcf"
+      },
+      "version": "1.2.2"
+    },
+    "Rust crate funty (pydantic-core Windows)": {
+      "license": "MIT",
+      "notice_group": "pydantic-core-rust-windows",
+      "notices": [
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/funty/00-LICENSE.txt",
+          "sha256": "f790cc576999f5998c766d3d26d7d64dc368e805a98461484f65e8d961ec6d9f",
+          "upstream_path": "LICENSE.txt",
+          "upstream_sha256": "f790cc576999f5998c766d3d26d7d64dc368e805a98461484f65e8d961ec6d9f"
+        }
+      ],
+      "official_url": "https://github.com/myrrlyn/funty",
+      "platforms": [
+        "win32"
+      ],
+      "source": {
+        "archive": "funty-2.0.0.crate",
+        "registry": "registry+https://github.com/rust-lang/crates.io-index",
+        "sha256": "e6d5a32815ae3f33302d95fdcb2ce17862f8c65363dcfd29360480ba1001fc9c"
+      },
+      "version": "2.0.0"
+    },
+    "Rust crate getrandom (pydantic-core Windows)": {
+      "license": "MIT OR Apache-2.0",
+      "notice_group": "pydantic-core-rust-windows",
+      "notices": [
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/getrandom/00-LICENSE-APACHE",
+          "sha256": "aaff376532ea30a0cd5330b9502ad4a4c8bf769c539c87ffe78819d188a18ebf",
+          "upstream_path": "LICENSE-APACHE",
+          "upstream_sha256": "aaff376532ea30a0cd5330b9502ad4a4c8bf769c539c87ffe78819d188a18ebf"
+        },
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/getrandom/01-LICENSE-MIT",
+          "sha256": "29e9fe5074bd27e0e5d5d110394fbbcd841baee2651a3c4b4560a632702cede4",
+          "upstream_path": "LICENSE-MIT",
+          "upstream_sha256": "29e9fe5074bd27e0e5d5d110394fbbcd841baee2651a3c4b4560a632702cede4"
+        }
+      ],
+      "official_url": "https://github.com/rust-random/getrandom",
+      "platforms": [
+        "win32"
+      ],
+      "source": {
+        "archive": "getrandom-0.3.3.crate",
+        "registry": "registry+https://github.com/rust-lang/crates.io-index",
+        "sha256": "26145e563e54f2cadc477553f1ec5ee650b00862f0a58bcd12cbdc5f0ea2d2f4"
+      },
+      "version": "0.3.3"
+    },
+    "Rust crate hashbrown (pydantic-core Windows)": {
+      "license": "MIT OR Apache-2.0",
+      "notice_group": "pydantic-core-rust-windows",
+      "notices": [
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/hashbrown/00-LICENSE-APACHE",
+          "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+          "upstream_path": "LICENSE-APACHE",
+          "upstream_sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+        },
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/hashbrown/01-LICENSE-MIT",
+          "sha256": "ff8f68cb076caf8cefe7a6430d4ac086ce6af2ca8ce2c4e5a2004d4552ef52a2",
+          "upstream_path": "LICENSE-MIT",
+          "upstream_sha256": "ff8f68cb076caf8cefe7a6430d4ac086ce6af2ca8ce2c4e5a2004d4552ef52a2"
+        }
+      ],
+      "official_url": "https://github.com/rust-lang/hashbrown",
+      "platforms": [
+        "win32"
+      ],
+      "source": {
+        "archive": "hashbrown-0.16.1.crate",
+        "registry": "registry+https://github.com/rust-lang/crates.io-index",
+        "sha256": "841d1cc9bed7f9236f321df977030373f4a4163ae1a7dbfe1a51a2c1a51d9100"
+      },
+      "version": "0.16.1"
+    },
+    "Rust crate hex (pydantic-core Windows)": {
+      "license": "MIT OR Apache-2.0",
+      "notice_group": "pydantic-core-rust-windows",
+      "notices": [
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/hex/00-LICENSE-APACHE",
+          "sha256": "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08",
+          "upstream_path": "LICENSE-APACHE",
+          "upstream_sha256": "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08"
+        },
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/hex/01-LICENSE-MIT",
+          "sha256": "f7bdb3426d045cd50efd4953026e3eb5a83d0199f458a075602611b9344da5b9",
+          "upstream_path": "LICENSE-MIT",
+          "upstream_sha256": "f7bdb3426d045cd50efd4953026e3eb5a83d0199f458a075602611b9344da5b9"
+        }
+      ],
+      "official_url": "https://github.com/KokaKiwi/rust-hex",
+      "platforms": [
+        "win32"
+      ],
+      "source": {
+        "archive": "hex-0.4.3.crate",
+        "registry": "registry+https://github.com/rust-lang/crates.io-index",
+        "sha256": "7f24254aa9a54b5c858eaee2f5bccdb46aaf0e486a595ed5fd8f86ba55232a70"
+      },
+      "version": "0.4.3"
+    },
+    "Rust crate icu_collections (pydantic-core Windows)": {
+      "license": "Unicode-3.0",
+      "notice_group": "pydantic-core-rust-windows",
+      "notices": [
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/icu_collections/00-LICENSE",
+          "sha256": "f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2",
+          "upstream_path": "LICENSE",
+          "upstream_sha256": "f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2"
+        }
+      ],
+      "official_url": "https://github.com/unicode-org/icu4x",
+      "platforms": [
+        "win32"
+      ],
+      "source": {
+        "archive": "icu_collections-1.5.0.crate",
+        "registry": "registry+https://github.com/rust-lang/crates.io-index",
+        "sha256": "db2fa452206ebee18c4b5c2274dbf1de17008e874b4dc4f0aea9d01ca79e4526"
+      },
+      "version": "1.5.0"
+    },
+    "Rust crate icu_locid (pydantic-core Windows)": {
+      "license": "Unicode-3.0",
+      "notice_group": "pydantic-core-rust-windows",
+      "notices": [
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/icu_locid/00-LICENSE",
+          "sha256": "f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2",
+          "upstream_path": "LICENSE",
+          "upstream_sha256": "f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2"
+        }
+      ],
+      "official_url": "https://github.com/unicode-org/icu4x",
+      "platforms": [
+        "win32"
+      ],
+      "source": {
+        "archive": "icu_locid-1.5.0.crate",
+        "registry": "registry+https://github.com/rust-lang/crates.io-index",
+        "sha256": "13acbb8371917fc971be86fc8057c41a64b521c184808a698c02acc242dbf637"
+      },
+      "version": "1.5.0"
+    },
+    "Rust crate icu_locid_transform (pydantic-core Windows)": {
+      "license": "Unicode-3.0",
+      "notice_group": "pydantic-core-rust-windows",
+      "notices": [
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/icu_locid_transform/00-LICENSE",
+          "sha256": "f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2",
+          "upstream_path": "LICENSE",
+          "upstream_sha256": "f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2"
+        }
+      ],
+      "official_url": "https://github.com/unicode-org/icu4x",
+      "platforms": [
+        "win32"
+      ],
+      "source": {
+        "archive": "icu_locid_transform-1.5.0.crate",
+        "registry": "registry+https://github.com/rust-lang/crates.io-index",
+        "sha256": "01d11ac35de8e40fdeda00d9e1e9d92525f3f9d887cdd7aa81d727596788b54e"
+      },
+      "version": "1.5.0"
+    },
+    "Rust crate icu_locid_transform_data (pydantic-core Windows)": {
+      "license": "Unicode-3.0",
+      "notice_group": "pydantic-core-rust-windows",
+      "notices": [
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/icu_locid_transform_data/00-LICENSE",
+          "sha256": "f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2",
+          "upstream_path": "LICENSE",
+          "upstream_sha256": "f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2"
+        }
+      ],
+      "official_url": "https://github.com/unicode-org/icu4x",
+      "platforms": [
+        "win32"
+      ],
+      "source": {
+        "archive": "icu_locid_transform_data-1.5.0.crate",
+        "registry": "registry+https://github.com/rust-lang/crates.io-index",
+        "sha256": "fdc8ff3388f852bede6b579ad4e978ab004f139284d7b28715f773507b946f6e"
+      },
+      "version": "1.5.0"
+    },
+    "Rust crate icu_normalizer (pydantic-core Windows)": {
+      "license": "Unicode-3.0",
+      "notice_group": "pydantic-core-rust-windows",
+      "notices": [
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/icu_normalizer/00-LICENSE",
+          "sha256": "f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2",
+          "upstream_path": "LICENSE",
+          "upstream_sha256": "f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2"
+        }
+      ],
+      "official_url": "https://github.com/unicode-org/icu4x",
+      "platforms": [
+        "win32"
+      ],
+      "source": {
+        "archive": "icu_normalizer-1.5.0.crate",
+        "registry": "registry+https://github.com/rust-lang/crates.io-index",
+        "sha256": "19ce3e0da2ec68599d193c93d088142efd7f9c5d6fc9b803774855747dc6a84f"
+      },
+      "version": "1.5.0"
+    },
+    "Rust crate icu_normalizer_data (pydantic-core Windows)": {
+      "license": "Unicode-3.0",
+      "notice_group": "pydantic-core-rust-windows",
+      "notices": [
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/icu_normalizer_data/00-LICENSE",
+          "sha256": "f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2",
+          "upstream_path": "LICENSE",
+          "upstream_sha256": "f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2"
+        }
+      ],
+      "official_url": "https://github.com/unicode-org/icu4x",
+      "platforms": [
+        "win32"
+      ],
+      "source": {
+        "archive": "icu_normalizer_data-1.5.0.crate",
+        "registry": "registry+https://github.com/rust-lang/crates.io-index",
+        "sha256": "f8cafbf7aa791e9b22bec55a167906f9e1215fd475cd22adfcf660e03e989516"
+      },
+      "version": "1.5.0"
+    },
+    "Rust crate icu_properties (pydantic-core Windows)": {
+      "license": "Unicode-3.0",
+      "notice_group": "pydantic-core-rust-windows",
+      "notices": [
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/icu_properties/00-LICENSE",
+          "sha256": "f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2",
+          "upstream_path": "LICENSE",
+          "upstream_sha256": "f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2"
+        }
+      ],
+      "official_url": "https://github.com/unicode-org/icu4x",
+      "platforms": [
+        "win32"
+      ],
+      "source": {
+        "archive": "icu_properties-1.5.1.crate",
+        "registry": "registry+https://github.com/rust-lang/crates.io-index",
+        "sha256": "93d6020766cfc6302c15dbbc9c8778c37e62c14427cb7f6e601d849e092aeef5"
+      },
+      "version": "1.5.1"
+    },
+    "Rust crate icu_properties_data (pydantic-core Windows)": {
+      "license": "Unicode-3.0",
+      "notice_group": "pydantic-core-rust-windows",
+      "notices": [
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/icu_properties_data/00-LICENSE",
+          "sha256": "f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2",
+          "upstream_path": "LICENSE",
+          "upstream_sha256": "f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2"
+        }
+      ],
+      "official_url": "https://github.com/unicode-org/icu4x",
+      "platforms": [
+        "win32"
+      ],
+      "source": {
+        "archive": "icu_properties_data-1.5.0.crate",
+        "registry": "registry+https://github.com/rust-lang/crates.io-index",
+        "sha256": "67a8effbc3dd3e4ba1afa8ad918d5684b8868b3b26500753effea8d2eed19569"
+      },
+      "version": "1.5.0"
+    },
+    "Rust crate icu_provider (pydantic-core Windows)": {
+      "license": "Unicode-3.0",
+      "notice_group": "pydantic-core-rust-windows",
+      "notices": [
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/icu_provider/00-LICENSE",
+          "sha256": "f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2",
+          "upstream_path": "LICENSE",
+          "upstream_sha256": "f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2"
+        }
+      ],
+      "official_url": "https://github.com/unicode-org/icu4x",
+      "platforms": [
+        "win32"
+      ],
+      "source": {
+        "archive": "icu_provider-1.5.0.crate",
+        "registry": "registry+https://github.com/rust-lang/crates.io-index",
+        "sha256": "6ed421c8a8ef78d3e2dbc98a973be2f3770cb42b606e3ab18d6237c4dfde68d9"
+      },
+      "version": "1.5.0"
+    },
+    "Rust crate idna (pydantic-core Windows)": {
+      "license": "MIT OR Apache-2.0",
+      "notice_group": "pydantic-core-rust-windows",
+      "notices": [
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/idna/00-LICENSE-APACHE",
+          "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+          "upstream_path": "LICENSE-APACHE",
+          "upstream_sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+        },
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/idna/01-LICENSE-MIT",
+          "sha256": "b38f11f6096706e6de553dabe2a7ed142d59b6fa8c97e290c67496154745cdd5",
+          "upstream_path": "LICENSE-MIT",
+          "upstream_sha256": "b38f11f6096706e6de553dabe2a7ed142d59b6fa8c97e290c67496154745cdd5"
+        }
+      ],
+      "official_url": "https://github.com/servo/rust-url/",
+      "platforms": [
+        "win32"
+      ],
+      "source": {
+        "archive": "idna-1.1.0.crate",
+        "registry": "registry+https://github.com/rust-lang/crates.io-index",
+        "sha256": "3b0875f23caa03898994f6ddc501886a45c7d3d62d04d2d90788d47be1b1e4de"
+      },
+      "version": "1.1.0"
+    },
+    "Rust crate idna_adapter (pydantic-core Windows)": {
+      "license": "Apache-2.0 OR MIT",
+      "notice_group": "pydantic-core-rust-windows",
+      "notices": [
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/idna_adapter/00-LICENSE-APACHE",
+          "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+          "upstream_path": "LICENSE-APACHE",
+          "upstream_sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+        },
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/idna_adapter/01-LICENSE-MIT",
+          "sha256": "8b43ce8accd61e9d370b5ca9e9c4f953279b5c239926c62315b40e24df51b726",
+          "upstream_path": "LICENSE-MIT",
+          "upstream_sha256": "8b43ce8accd61e9d370b5ca9e9c4f953279b5c239926c62315b40e24df51b726"
+        }
+      ],
+      "official_url": "https://github.com/hsivonen/idna_adapter",
+      "platforms": [
+        "win32"
+      ],
+      "source": {
+        "archive": "idna_adapter-1.2.0.crate",
+        "registry": "registry+https://github.com/rust-lang/crates.io-index",
+        "sha256": "daca1df1c957320b2cf139ac61e7bd64fed304c5040df000a745aa1de3b4ef71"
+      },
+      "version": "1.2.0"
+    },
+    "Rust crate itoa (pydantic-core Windows)": {
+      "license": "MIT OR Apache-2.0",
+      "notice_group": "pydantic-core-rust-windows",
+      "notices": [
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/itoa/00-LICENSE-APACHE",
+          "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a",
+          "upstream_path": "LICENSE-APACHE",
+          "upstream_sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+        },
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/itoa/01-LICENSE-MIT",
+          "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3",
+          "upstream_path": "LICENSE-MIT",
+          "upstream_sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+        }
+      ],
+      "official_url": "https://github.com/dtolnay/itoa",
+      "platforms": [
+        "win32"
+      ],
+      "source": {
+        "archive": "itoa-1.0.11.crate",
+        "registry": "registry+https://github.com/rust-lang/crates.io-index",
+        "sha256": "49f1f14873335454500d59611f1cf4a4b0f786f9ac11f4312a78e4cf2566695b"
+      },
+      "version": "1.0.11"
+    },
+    "Rust crate jiter (pydantic-core Windows)": {
+      "license": "MIT",
+      "notice_group": "pydantic-core-rust-windows",
+      "notices": [
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/jiter/00-LICENSE",
+          "sha256": "7c7134b9f7b978c03fca875517cf398db91f19bbb8109b6685e742aa3f57468e",
+          "upstream_path": "LICENSE",
+          "upstream_sha256": "7c7134b9f7b978c03fca875517cf398db91f19bbb8109b6685e742aa3f57468e"
+        }
+      ],
+      "official_url": "https://github.com/pydantic/jiter/",
+      "platforms": [
+        "win32"
+      ],
+      "source": {
+        "archive": "jiter-0.14.0.crate",
+        "registry": "registry+https://github.com/rust-lang/crates.io-index",
+        "sha256": "b6f3b5d3f84b36f4ad09fd1da896d23d9852a1aa86556578dd0289f43dce311d"
+      },
+      "version": "0.14.0"
+    },
+    "Rust crate lexical-parse-float (pydantic-core Windows)": {
+      "license": "MIT/Apache-2.0",
+      "notice_group": "pydantic-core-rust-windows",
+      "notices": [
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/lexical-parse-float/00-LICENSE-APACHE",
+          "sha256": "8173d5c29b4f956d532781d2b86e4e30f83e6b7878dce18c919451d6ba707c90",
+          "upstream_path": "LICENSE-APACHE",
+          "upstream_sha256": "8173d5c29b4f956d532781d2b86e4e30f83e6b7878dce18c919451d6ba707c90"
+        },
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/lexical-parse-float/01-LICENSE-MIT",
+          "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3",
+          "upstream_path": "LICENSE-MIT",
+          "upstream_sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+        },
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/lexical-parse-float/02-LICENSE.md",
+          "sha256": "99aab70a96f3ecab683d8a319d9070af2213ae4c1601fb053fbe85e1361e32fe",
+          "upstream_path": "LICENSE.md",
+          "upstream_sha256": "99aab70a96f3ecab683d8a319d9070af2213ae4c1601fb053fbe85e1361e32fe"
+        }
+      ],
+      "official_url": "https://github.com/Alexhuszagh/rust-lexical",
+      "platforms": [
+        "win32"
+      ],
+      "source": {
+        "archive": "lexical-parse-float-1.0.5.crate",
+        "registry": "registry+https://github.com/rust-lang/crates.io-index",
+        "sha256": "de6f9cb01fb0b08060209a057c048fcbab8717b4c1ecd2eac66ebfe39a65b0f2"
+      },
+      "version": "1.0.5"
+    },
+    "Rust crate lexical-parse-integer (pydantic-core Windows)": {
+      "license": "MIT/Apache-2.0",
+      "notice_group": "pydantic-core-rust-windows",
+      "notices": [
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/lexical-parse-integer/00-LICENSE-APACHE",
+          "sha256": "8173d5c29b4f956d532781d2b86e4e30f83e6b7878dce18c919451d6ba707c90",
+          "upstream_path": "LICENSE-APACHE",
+          "upstream_sha256": "8173d5c29b4f956d532781d2b86e4e30f83e6b7878dce18c919451d6ba707c90"
+        },
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/lexical-parse-integer/01-LICENSE-MIT",
+          "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3",
+          "upstream_path": "LICENSE-MIT",
+          "upstream_sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+        },
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/lexical-parse-integer/02-LICENSE.md",
+          "sha256": "99aab70a96f3ecab683d8a319d9070af2213ae4c1601fb053fbe85e1361e32fe",
+          "upstream_path": "LICENSE.md",
+          "upstream_sha256": "99aab70a96f3ecab683d8a319d9070af2213ae4c1601fb053fbe85e1361e32fe"
+        }
+      ],
+      "official_url": "https://github.com/Alexhuszagh/rust-lexical",
+      "platforms": [
+        "win32"
+      ],
+      "source": {
+        "archive": "lexical-parse-integer-1.0.5.crate",
+        "registry": "registry+https://github.com/rust-lang/crates.io-index",
+        "sha256": "72207aae22fc0a121ba7b6d479e42cbfea549af1479c3f3a4f12c70dd66df12e"
+      },
+      "version": "1.0.5"
+    },
+    "Rust crate lexical-util (pydantic-core Windows)": {
+      "license": "MIT/Apache-2.0",
+      "notice_group": "pydantic-core-rust-windows",
+      "notices": [
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/lexical-util/00-LICENSE-APACHE",
+          "sha256": "8173d5c29b4f956d532781d2b86e4e30f83e6b7878dce18c919451d6ba707c90",
+          "upstream_path": "LICENSE-APACHE",
+          "upstream_sha256": "8173d5c29b4f956d532781d2b86e4e30f83e6b7878dce18c919451d6ba707c90"
+        },
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/lexical-util/01-LICENSE-MIT",
+          "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3",
+          "upstream_path": "LICENSE-MIT",
+          "upstream_sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+        }
+      ],
+      "official_url": "https://github.com/Alexhuszagh/rust-lexical",
+      "platforms": [
+        "win32"
+      ],
+      "source": {
+        "archive": "lexical-util-1.0.6.crate",
+        "registry": "registry+https://github.com/rust-lang/crates.io-index",
+        "sha256": "5a82e24bf537fd24c177ffbbdc6ebcc8d54732c35b50a3f28cc3f4e4c949a0b3"
+      },
+      "version": "1.0.6"
+    },
+    "Rust crate libc (pydantic-core Windows)": {
+      "license": "MIT OR Apache-2.0",
+      "notice_group": "pydantic-core-rust-windows",
+      "notices": [
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/libc/00-LICENSE-APACHE",
+          "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a",
+          "upstream_path": "LICENSE-APACHE",
+          "upstream_sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+        },
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/libc/01-LICENSE-MIT",
+          "sha256": "123a331b5dbf04c30097fa43b8f858bc85df671fe776de498d01f3d6b7c1f69e",
+          "upstream_path": "LICENSE-MIT",
+          "upstream_sha256": "123a331b5dbf04c30097fa43b8f858bc85df671fe776de498d01f3d6b7c1f69e"
+        }
+      ],
+      "official_url": "https://github.com/rust-lang/libc",
+      "platforms": [
+        "win32"
+      ],
+      "source": {
+        "archive": "libc-0.2.185.crate",
+        "registry": "registry+https://github.com/rust-lang/crates.io-index",
+        "sha256": "52ff2c0fe9bc6cb6b14a0592c2ff4fa9ceb83eea9db979b0487cd054946a2b8f"
+      },
+      "version": "0.2.185"
+    },
+    "Rust crate litemap (pydantic-core Windows)": {
+      "license": "Unicode-3.0",
+      "notice_group": "pydantic-core-rust-windows",
+      "notices": [
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/litemap/00-LICENSE",
+          "sha256": "f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2",
+          "upstream_path": "LICENSE",
+          "upstream_sha256": "f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2"
+        }
+      ],
+      "official_url": "https://github.com/unicode-org/icu4x",
+      "platforms": [
+        "win32"
+      ],
+      "source": {
+        "archive": "litemap-0.7.3.crate",
+        "registry": "registry+https://github.com/rust-lang/crates.io-index",
+        "sha256": "643cb0b8d4fcc284004d5fd0d67ccf61dfffadb7f75e1e71bc420f4688a3a704"
+      },
+      "version": "0.7.3"
+    },
+    "Rust crate lru (pydantic-core Windows)": {
+      "license": "MIT",
+      "notice_group": "pydantic-core-rust-windows",
+      "notices": [
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/lru/00-LICENSE",
+          "sha256": "061dc50af2cd9340703daf61978af3200cf681b12ea67a323c33ba109a23a45e",
+          "upstream_path": "LICENSE",
+          "upstream_sha256": "061dc50af2cd9340703daf61978af3200cf681b12ea67a323c33ba109a23a45e"
+        }
+      ],
+      "official_url": "https://github.com/jeromefroe/lru-rs.git",
+      "platforms": [
+        "win32"
+      ],
+      "source": {
+        "archive": "lru-0.16.3.crate",
+        "registry": "registry+https://github.com/rust-lang/crates.io-index",
+        "sha256": "a1dc47f592c06f33f8e3aea9591776ec7c9f9e4124778ff8a3c3b87159f7e593"
+      },
+      "version": "0.16.3"
+    },
+    "Rust crate memchr (pydantic-core Windows)": {
+      "license": "Unlicense OR MIT",
+      "notice_group": "pydantic-core-rust-windows",
+      "notices": [
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/memchr/00-COPYING",
+          "sha256": "01c266bced4a434da0051174d6bee16a4c82cf634e2679b6155d40d75012390f",
+          "upstream_path": "COPYING",
+          "upstream_sha256": "01c266bced4a434da0051174d6bee16a4c82cf634e2679b6155d40d75012390f"
+        },
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/memchr/01-LICENSE-MIT",
+          "sha256": "0f96a83840e146e43c0ec96a22ec1f392e0680e6c1226e6f3ba87e0740af850f",
+          "upstream_path": "LICENSE-MIT",
+          "upstream_sha256": "0f96a83840e146e43c0ec96a22ec1f392e0680e6c1226e6f3ba87e0740af850f"
+        }
+      ],
+      "official_url": "https://github.com/BurntSushi/memchr",
+      "platforms": [
+        "win32"
+      ],
+      "source": {
+        "archive": "memchr-2.7.4.crate",
+        "registry": "registry+https://github.com/rust-lang/crates.io-index",
+        "sha256": "78ca9ab1a0babb1e7d5695e3530886289c18cf2f87ec19a575a0abdce112e3a3"
+      },
+      "version": "2.7.4"
+    },
+    "Rust crate num-bigint (pydantic-core Windows)": {
+      "license": "MIT OR Apache-2.0",
+      "notice_group": "pydantic-core-rust-windows",
+      "notices": [
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/num-bigint/00-LICENSE-APACHE",
+          "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+          "upstream_path": "LICENSE-APACHE",
+          "upstream_sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+        },
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/num-bigint/01-LICENSE-MIT",
+          "sha256": "6485b8ed310d3f0340bf1ad1f47645069ce4069dcc6bb46c7d5c6faf41de1fdb",
+          "upstream_path": "LICENSE-MIT",
+          "upstream_sha256": "6485b8ed310d3f0340bf1ad1f47645069ce4069dcc6bb46c7d5c6faf41de1fdb"
+        }
+      ],
+      "official_url": "https://github.com/rust-num/num-bigint",
+      "platforms": [
+        "win32"
+      ],
+      "source": {
+        "archive": "num-bigint-0.4.6.crate",
+        "registry": "registry+https://github.com/rust-lang/crates.io-index",
+        "sha256": "a5e44f723f1133c9deac646763579fdb3ac745e418f2a7af9cd0c431da1f20b9"
+      },
+      "version": "0.4.6"
+    },
+    "Rust crate num-integer (pydantic-core Windows)": {
+      "license": "MIT OR Apache-2.0",
+      "notice_group": "pydantic-core-rust-windows",
+      "notices": [
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/num-integer/00-LICENSE-APACHE",
+          "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+          "upstream_path": "LICENSE-APACHE",
+          "upstream_sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+        },
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/num-integer/01-LICENSE-MIT",
+          "sha256": "6485b8ed310d3f0340bf1ad1f47645069ce4069dcc6bb46c7d5c6faf41de1fdb",
+          "upstream_path": "LICENSE-MIT",
+          "upstream_sha256": "6485b8ed310d3f0340bf1ad1f47645069ce4069dcc6bb46c7d5c6faf41de1fdb"
+        }
+      ],
+      "official_url": "https://github.com/rust-num/num-integer",
+      "platforms": [
+        "win32"
+      ],
+      "source": {
+        "archive": "num-integer-0.1.46.crate",
+        "registry": "registry+https://github.com/rust-lang/crates.io-index",
+        "sha256": "7969661fd2958a5cb096e56c8e1ad0444ac2bbcd0061bd28660485a44879858f"
+      },
+      "version": "0.1.46"
+    },
+    "Rust crate num-traits (pydantic-core Windows)": {
+      "license": "MIT OR Apache-2.0",
+      "notice_group": "pydantic-core-rust-windows",
+      "notices": [
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/num-traits/00-LICENSE-APACHE",
+          "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+          "upstream_path": "LICENSE-APACHE",
+          "upstream_sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+        },
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/num-traits/01-LICENSE-MIT",
+          "sha256": "6485b8ed310d3f0340bf1ad1f47645069ce4069dcc6bb46c7d5c6faf41de1fdb",
+          "upstream_path": "LICENSE-MIT",
+          "upstream_sha256": "6485b8ed310d3f0340bf1ad1f47645069ce4069dcc6bb46c7d5c6faf41de1fdb"
+        }
+      ],
+      "official_url": "https://github.com/rust-num/num-traits",
+      "platforms": [
+        "win32"
+      ],
+      "source": {
+        "archive": "num-traits-0.2.19.crate",
+        "registry": "registry+https://github.com/rust-lang/crates.io-index",
+        "sha256": "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841"
+      },
+      "version": "0.2.19"
+    },
+    "Rust crate once_cell (pydantic-core Windows)": {
+      "license": "MIT OR Apache-2.0",
+      "notice_group": "pydantic-core-rust-windows",
+      "notices": [
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/once_cell/00-LICENSE-APACHE",
+          "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+          "upstream_path": "LICENSE-APACHE",
+          "upstream_sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+        },
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/once_cell/01-LICENSE-MIT",
+          "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3",
+          "upstream_path": "LICENSE-MIT",
+          "upstream_sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+        }
+      ],
+      "official_url": "https://github.com/matklad/once_cell",
+      "platforms": [
+        "win32"
+      ],
+      "source": {
+        "archive": "once_cell-1.21.3.crate",
+        "registry": "registry+https://github.com/rust-lang/crates.io-index",
+        "sha256": "42f5e15c9953c5e4ccceeb2e7382a716482c34515315f7b03532b8b4e8393d2d"
+      },
+      "version": "1.21.3"
+    },
+    "Rust crate percent-encoding (pydantic-core Windows)": {
+      "license": "MIT OR Apache-2.0",
+      "notice_group": "pydantic-core-rust-windows",
+      "notices": [
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/percent-encoding/00-LICENSE-APACHE",
+          "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+          "upstream_path": "LICENSE-APACHE",
+          "upstream_sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+        },
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/percent-encoding/01-LICENSE-MIT",
+          "sha256": "b38f11f6096706e6de553dabe2a7ed142d59b6fa8c97e290c67496154745cdd5",
+          "upstream_path": "LICENSE-MIT",
+          "upstream_sha256": "b38f11f6096706e6de553dabe2a7ed142d59b6fa8c97e290c67496154745cdd5"
+        }
+      ],
+      "official_url": "https://github.com/servo/rust-url/",
+      "platforms": [
+        "win32"
+      ],
+      "source": {
+        "archive": "percent-encoding-2.3.2.crate",
+        "registry": "registry+https://github.com/rust-lang/crates.io-index",
+        "sha256": "9b4f627cb1b25917193a259e49bdad08f671f8d9708acfd5fe0a8c1455d87220"
+      },
+      "version": "2.3.2"
+    },
+    "Rust crate pyo3 (pydantic-core Windows)": {
+      "license": "MIT OR Apache-2.0",
+      "notice_group": "pydantic-core-rust-windows",
+      "notices": [
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/pyo3/00-LICENSE-APACHE",
+          "sha256": "32c76dbe0e73d79100d5ece77c158399f2e2541bc5c78548a4ba45c1cb53c5c9",
+          "upstream_path": "LICENSE-APACHE",
+          "upstream_sha256": "32c76dbe0e73d79100d5ece77c158399f2e2541bc5c78548a4ba45c1cb53c5c9"
+        },
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/pyo3/01-LICENSE-MIT",
+          "sha256": "afcbe3b2e6b37172b5a9ca869ee4c0b8cdc09316e5d4384864154482c33e5af6",
+          "upstream_path": "LICENSE-MIT",
+          "upstream_sha256": "afcbe3b2e6b37172b5a9ca869ee4c0b8cdc09316e5d4384864154482c33e5af6"
+        }
+      ],
+      "official_url": "https://github.com/pyo3/pyo3",
+      "platforms": [
+        "win32"
+      ],
+      "source": {
+        "archive": "pyo3-0.28.3.crate",
+        "registry": "registry+https://github.com/rust-lang/crates.io-index",
+        "sha256": "91fd8e38a3b50ed1167fb981cd6fd60147e091784c427b8f7183a7ee32c31c12"
+      },
+      "version": "0.28.3"
+    },
+    "Rust crate pyo3-ffi (pydantic-core Windows)": {
+      "license": "MIT OR Apache-2.0",
+      "notice_group": "pydantic-core-rust-windows",
+      "notices": [
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/pyo3-ffi/00-LICENSE-APACHE",
+          "sha256": "32c76dbe0e73d79100d5ece77c158399f2e2541bc5c78548a4ba45c1cb53c5c9",
+          "upstream_path": "LICENSE-APACHE",
+          "upstream_sha256": "32c76dbe0e73d79100d5ece77c158399f2e2541bc5c78548a4ba45c1cb53c5c9"
+        },
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/pyo3-ffi/01-LICENSE-MIT",
+          "sha256": "afcbe3b2e6b37172b5a9ca869ee4c0b8cdc09316e5d4384864154482c33e5af6",
+          "upstream_path": "LICENSE-MIT",
+          "upstream_sha256": "afcbe3b2e6b37172b5a9ca869ee4c0b8cdc09316e5d4384864154482c33e5af6"
+        }
+      ],
+      "official_url": "https://github.com/pyo3/pyo3",
+      "platforms": [
+        "win32"
+      ],
+      "source": {
+        "archive": "pyo3-ffi-0.28.3.crate",
+        "registry": "registry+https://github.com/rust-lang/crates.io-index",
+        "sha256": "7f29e10af80b1f7ccaf7f69eace800a03ecd13e883acfacc1e5d0988605f651e"
+      },
+      "version": "0.28.3"
+    },
+    "Rust crate radium (pydantic-core Windows)": {
+      "license": "MIT",
+      "notice_group": "pydantic-core-rust-windows",
+      "notices": [
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/radium/00-LICENSE.txt",
+          "sha256": "13f4cc9fbc8d4a447b28aa84019c10ad4abf4b5f6919db061bf6690ccc23bc02",
+          "upstream_path": "LICENSE.txt",
+          "upstream_sha256": "13f4cc9fbc8d4a447b28aa84019c10ad4abf4b5f6919db061bf6690ccc23bc02"
+        }
+      ],
+      "official_url": "https://github.com/bitvecto-rs/radium",
+      "platforms": [
+        "win32"
+      ],
+      "source": {
+        "archive": "radium-0.7.0.crate",
+        "registry": "registry+https://github.com/rust-lang/crates.io-index",
+        "sha256": "dc33ff2d4973d518d823d61aa239014831e521c75da58e3df4840d3f47749d09"
+      },
+      "version": "0.7.0"
+    },
+    "Rust crate regex (pydantic-core Windows)": {
+      "license": "MIT OR Apache-2.0",
+      "notice_group": "pydantic-core-rust-windows",
+      "notices": [
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/regex/00-LICENSE-APACHE",
+          "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+          "upstream_path": "LICENSE-APACHE",
+          "upstream_sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+        },
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/regex/01-LICENSE-MIT",
+          "sha256": "6485b8ed310d3f0340bf1ad1f47645069ce4069dcc6bb46c7d5c6faf41de1fdb",
+          "upstream_path": "LICENSE-MIT",
+          "upstream_sha256": "6485b8ed310d3f0340bf1ad1f47645069ce4069dcc6bb46c7d5c6faf41de1fdb"
+        }
+      ],
+      "official_url": "https://github.com/rust-lang/regex",
+      "platforms": [
+        "win32"
+      ],
+      "source": {
+        "archive": "regex-1.12.3.crate",
+        "registry": "registry+https://github.com/rust-lang/crates.io-index",
+        "sha256": "e10754a14b9137dd7b1e3e5b0493cc9171fdd105e0ab477f51b72e7f3ac0e276"
+      },
+      "version": "1.12.3"
+    },
+    "Rust crate regex-automata (pydantic-core Windows)": {
+      "license": "MIT OR Apache-2.0",
+      "notice_group": "pydantic-core-rust-windows",
+      "notices": [
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/regex-automata/00-LICENSE-APACHE",
+          "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+          "upstream_path": "LICENSE-APACHE",
+          "upstream_sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+        },
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/regex-automata/01-LICENSE-MIT",
+          "sha256": "6485b8ed310d3f0340bf1ad1f47645069ce4069dcc6bb46c7d5c6faf41de1fdb",
+          "upstream_path": "LICENSE-MIT",
+          "upstream_sha256": "6485b8ed310d3f0340bf1ad1f47645069ce4069dcc6bb46c7d5c6faf41de1fdb"
+        }
+      ],
+      "official_url": "https://github.com/rust-lang/regex",
+      "platforms": [
+        "win32"
+      ],
+      "source": {
+        "archive": "regex-automata-0.4.13.crate",
+        "registry": "registry+https://github.com/rust-lang/crates.io-index",
+        "sha256": "5276caf25ac86c8d810222b3dbb938e512c55c6831a10f3e6ed1c93b84041f1c"
+      },
+      "version": "0.4.13"
+    },
+    "Rust crate regex-syntax (pydantic-core Windows)": {
+      "license": "MIT OR Apache-2.0",
+      "notice_group": "pydantic-core-rust-windows",
+      "notices": [
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/regex-syntax/00-LICENSE-APACHE",
+          "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+          "upstream_path": "LICENSE-APACHE",
+          "upstream_sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+        },
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/regex-syntax/01-LICENSE-MIT",
+          "sha256": "6485b8ed310d3f0340bf1ad1f47645069ce4069dcc6bb46c7d5c6faf41de1fdb",
+          "upstream_path": "LICENSE-MIT",
+          "upstream_sha256": "6485b8ed310d3f0340bf1ad1f47645069ce4069dcc6bb46c7d5c6faf41de1fdb"
+        }
+      ],
+      "official_url": "https://github.com/rust-lang/regex/tree/master/regex-syntax",
+      "platforms": [
+        "win32"
+      ],
+      "source": {
+        "archive": "regex-syntax-0.8.5.crate",
+        "registry": "registry+https://github.com/rust-lang/crates.io-index",
+        "sha256": "2b15c43186be67a4fd63bee50d0303afffcef381492ebe2c5d87f324e1b8815c"
+      },
+      "version": "0.8.5"
+    },
+    "Rust crate serde (pydantic-core Windows)": {
+      "license": "MIT OR Apache-2.0",
+      "notice_group": "pydantic-core-rust-windows",
+      "notices": [
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/serde/00-LICENSE-APACHE",
+          "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a",
+          "upstream_path": "LICENSE-APACHE",
+          "upstream_sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+        },
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/serde/01-LICENSE-MIT",
+          "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3",
+          "upstream_path": "LICENSE-MIT",
+          "upstream_sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+        }
+      ],
+      "official_url": "https://github.com/serde-rs/serde",
+      "platforms": [
+        "win32"
+      ],
+      "source": {
+        "archive": "serde-1.0.228.crate",
+        "registry": "registry+https://github.com/rust-lang/crates.io-index",
+        "sha256": "9a8e94ea7f378bd32cbbd37198a4a91436180c5bb472411e48b5ec2e2124ae9e"
+      },
+      "version": "1.0.228"
+    },
+    "Rust crate serde_core (pydantic-core Windows)": {
+      "license": "MIT OR Apache-2.0",
+      "notice_group": "pydantic-core-rust-windows",
+      "notices": [
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/serde_core/00-LICENSE-APACHE",
+          "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a",
+          "upstream_path": "LICENSE-APACHE",
+          "upstream_sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+        },
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/serde_core/01-LICENSE-MIT",
+          "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3",
+          "upstream_path": "LICENSE-MIT",
+          "upstream_sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+        }
+      ],
+      "official_url": "https://github.com/serde-rs/serde",
+      "platforms": [
+        "win32"
+      ],
+      "source": {
+        "archive": "serde_core-1.0.228.crate",
+        "registry": "registry+https://github.com/rust-lang/crates.io-index",
+        "sha256": "41d385c7d4ca58e59fc732af25c3983b67ac852c1a25000afe1175de458b67ad"
+      },
+      "version": "1.0.228"
+    },
+    "Rust crate serde_json (pydantic-core Windows)": {
+      "license": "MIT OR Apache-2.0",
+      "notice_group": "pydantic-core-rust-windows",
+      "notices": [
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/serde_json/00-LICENSE-APACHE",
+          "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a",
+          "upstream_path": "LICENSE-APACHE",
+          "upstream_sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+        },
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/serde_json/01-LICENSE-MIT",
+          "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3",
+          "upstream_path": "LICENSE-MIT",
+          "upstream_sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+        }
+      ],
+      "official_url": "https://github.com/serde-rs/json",
+      "platforms": [
+        "win32"
+      ],
+      "source": {
+        "archive": "serde_json-1.0.149.crate",
+        "registry": "registry+https://github.com/rust-lang/crates.io-index",
+        "sha256": "83fc039473c5595ace860d8c4fafa220ff474b3fc6bfdb4293327f1a37e94d86"
+      },
+      "version": "1.0.149"
+    },
+    "Rust crate smallvec (pydantic-core Windows)": {
+      "license": "MIT OR Apache-2.0",
+      "notice_group": "pydantic-core-rust-windows",
+      "notices": [
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/smallvec/00-LICENSE-APACHE",
+          "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+          "upstream_path": "LICENSE-APACHE",
+          "upstream_sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+        },
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/smallvec/01-LICENSE-MIT",
+          "sha256": "0b28172679e0009b655da42797c03fd163a3379d5cfa67ba1f1655e974a2a1a9",
+          "upstream_path": "LICENSE-MIT",
+          "upstream_sha256": "0b28172679e0009b655da42797c03fd163a3379d5cfa67ba1f1655e974a2a1a9"
+        }
+      ],
+      "official_url": "https://github.com/servo/rust-smallvec",
+      "platforms": [
+        "win32"
+      ],
+      "source": {
+        "archive": "smallvec-1.15.1.crate",
+        "registry": "registry+https://github.com/rust-lang/crates.io-index",
+        "sha256": "67b1b7a3b5fe4f1376887184045fcf45c69e92af734b7aaddc05fb777b6fbd03"
+      },
+      "version": "1.15.1"
+    },
+    "Rust crate speedate (pydantic-core Windows)": {
+      "license": "MIT",
+      "notice_group": "pydantic-core-rust-windows",
+      "notices": [
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/speedate/00-LICENSE",
+          "sha256": "2afdd30d54b4d62b6f488a6bcc1546e84ec5061f13f4209c03d012348783795a",
+          "upstream_path": "LICENSE",
+          "upstream_sha256": "2afdd30d54b4d62b6f488a6bcc1546e84ec5061f13f4209c03d012348783795a"
+        }
+      ],
+      "official_url": "https://github.com/pydantic/speedate/",
+      "platforms": [
+        "win32"
+      ],
+      "source": {
+        "archive": "speedate-0.17.0.crate",
+        "registry": "registry+https://github.com/rust-lang/crates.io-index",
+        "sha256": "aba069c070b5e213f2a094deb7e5ed50ecb092be36102a4f4042e8d2056d060e"
+      },
+      "version": "0.17.0"
+    },
+    "Rust crate stable_deref_trait (pydantic-core Windows)": {
+      "license": "MIT/Apache-2.0",
+      "notice_group": "pydantic-core-rust-windows",
+      "notices": [
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/stable_deref_trait/00-LICENSE-APACHE",
+          "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+          "upstream_path": "LICENSE-APACHE",
+          "upstream_sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+        },
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/stable_deref_trait/01-LICENSE-MIT",
+          "sha256": "5e05b024f653a5ce199e77cbbbd42fb5553562ec714b819421ed0c3e552a75d7",
+          "upstream_path": "LICENSE-MIT",
+          "upstream_sha256": "5e05b024f653a5ce199e77cbbbd42fb5553562ec714b819421ed0c3e552a75d7"
+        }
+      ],
+      "official_url": "https://github.com/storyyeller/stable_deref_trait",
+      "platforms": [
+        "win32"
+      ],
+      "source": {
+        "archive": "stable_deref_trait-1.2.0.crate",
+        "registry": "registry+https://github.com/rust-lang/crates.io-index",
+        "sha256": "a8f112729512f8e442d81f95a8a7ddf2b7c6b8a1a6f509a95864142b30cab2d3"
+      },
+      "version": "1.2.0"
+    },
+    "Rust crate static_assertions (pydantic-core Windows)": {
+      "license": "MIT OR Apache-2.0",
+      "notice_group": "pydantic-core-rust-windows",
+      "notices": [
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/static_assertions/00-LICENSE-APACHE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "upstream_path": "LICENSE-APACHE",
+          "upstream_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/static_assertions/01-LICENSE-MIT",
+          "sha256": "ea084a2373ebc1f0902c09266e7bf25a05ab3814c1805bb017ffa7308f90c061",
+          "upstream_path": "LICENSE-MIT",
+          "upstream_sha256": "ea084a2373ebc1f0902c09266e7bf25a05ab3814c1805bb017ffa7308f90c061"
+        }
+      ],
+      "official_url": "https://github.com/nvzqz/static-assertions-rs",
+      "platforms": [
+        "win32"
+      ],
+      "source": {
+        "archive": "static_assertions-1.1.0.crate",
+        "registry": "registry+https://github.com/rust-lang/crates.io-index",
+        "sha256": "a2eb9349b6444b326872e140eb1cf5e7c522154d69e7a0ffb0fb81c06b37543f"
+      },
+      "version": "1.1.0"
+    },
+    "Rust crate strum (pydantic-core Windows)": {
+      "license": "MIT",
+      "notice_group": "pydantic-core-rust-windows",
+      "notices": [
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/strum/00-LICENSE",
+          "sha256": "8bce3b45e49ecd1461f223b46de133d8f62cd39f745cfdaf81bee554b908bd42",
+          "upstream_path": "LICENSE",
+          "upstream_sha256": "8bce3b45e49ecd1461f223b46de133d8f62cd39f745cfdaf81bee554b908bd42"
+        }
+      ],
+      "official_url": "https://github.com/Peternator7/strum",
+      "platforms": [
+        "win32"
+      ],
+      "source": {
+        "archive": "strum-0.27.2.crate",
+        "registry": "registry+https://github.com/rust-lang/crates.io-index",
+        "sha256": "af23d6f6c1a224baef9d3f61e287d2761385a5b88fdab4eb4c6f11aeb54c4bcf"
+      },
+      "version": "0.27.2"
+    },
+    "Rust crate tap (pydantic-core Windows)": {
+      "license": "MIT",
+      "notice_group": "pydantic-core-rust-windows",
+      "notices": [
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/tap/00-LICENSE.txt",
+          "sha256": "8b4e95f5cf0dc40269c99f7b787203ffe04ded245ca2427422c196efa2b2f42a",
+          "upstream_path": "LICENSE.txt",
+          "upstream_sha256": "8b4e95f5cf0dc40269c99f7b787203ffe04ded245ca2427422c196efa2b2f42a"
+        }
+      ],
+      "official_url": "https://github.com/myrrlyn/tap",
+      "platforms": [
+        "win32"
+      ],
+      "source": {
+        "archive": "tap-1.0.1.crate",
+        "registry": "registry+https://github.com/rust-lang/crates.io-index",
+        "sha256": "55937e1799185b12863d447f42597ed69d9928686b8d88a1df17376a097d8369"
+      },
+      "version": "1.0.1"
+    },
+    "Rust crate tinystr (pydantic-core Windows)": {
+      "license": "Unicode-3.0",
+      "notice_group": "pydantic-core-rust-windows",
+      "notices": [
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/tinystr/00-LICENSE",
+          "sha256": "f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2",
+          "upstream_path": "LICENSE",
+          "upstream_sha256": "f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2"
+        }
+      ],
+      "official_url": "https://github.com/unicode-org/icu4x",
+      "platforms": [
+        "win32"
+      ],
+      "source": {
+        "archive": "tinystr-0.7.6.crate",
+        "registry": "registry+https://github.com/rust-lang/crates.io-index",
+        "sha256": "9117f5d4db391c1cf6927e7bea3db74b9a1c1add8f7eda9ffd5364f40f57b82f"
+      },
+      "version": "0.7.6"
+    },
+    "Rust crate url (pydantic-core Windows)": {
+      "license": "MIT OR Apache-2.0",
+      "notice_group": "pydantic-core-rust-windows",
+      "notices": [
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/url/00-LICENSE-APACHE",
+          "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+          "upstream_path": "LICENSE-APACHE",
+          "upstream_sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+        },
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/url/01-LICENSE-MIT",
+          "sha256": "b38f11f6096706e6de553dabe2a7ed142d59b6fa8c97e290c67496154745cdd5",
+          "upstream_path": "LICENSE-MIT",
+          "upstream_sha256": "b38f11f6096706e6de553dabe2a7ed142d59b6fa8c97e290c67496154745cdd5"
+        }
+      ],
+      "official_url": "https://github.com/servo/rust-url",
+      "platforms": [
+        "win32"
+      ],
+      "source": {
+        "archive": "url-2.5.8.crate",
+        "registry": "registry+https://github.com/rust-lang/crates.io-index",
+        "sha256": "ff67a8a4397373c3ef660812acab3268222035010ab8680ec4215f38ba3d0eed"
+      },
+      "version": "2.5.8"
+    },
+    "Rust crate utf16_iter (pydantic-core Windows)": {
+      "license": "Apache-2.0 OR MIT",
+      "notice_group": "pydantic-core-rust-windows",
+      "notices": [
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/utf16_iter/00-COPYRIGHT",
+          "sha256": "b84efe109a420fa3ca98be33f4227327af7ffa426195812c270feb1268bc2426",
+          "upstream_path": "COPYRIGHT",
+          "upstream_sha256": "b84efe109a420fa3ca98be33f4227327af7ffa426195812c270feb1268bc2426"
+        },
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/utf16_iter/01-LICENSE-APACHE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "upstream_path": "LICENSE-APACHE",
+          "upstream_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/utf16_iter/02-LICENSE-MIT",
+          "sha256": "3fa4ca83dcc9237839b1bdeb2e6d16bdfb5ec0c5ce42b24694d8bbf0dcbef72c",
+          "upstream_path": "LICENSE-MIT",
+          "upstream_sha256": "3fa4ca83dcc9237839b1bdeb2e6d16bdfb5ec0c5ce42b24694d8bbf0dcbef72c"
+        }
+      ],
+      "official_url": "https://github.com/hsivonen/utf16_iter",
+      "platforms": [
+        "win32"
+      ],
+      "source": {
+        "archive": "utf16_iter-1.0.5.crate",
+        "registry": "registry+https://github.com/rust-lang/crates.io-index",
+        "sha256": "c8232dd3cdaed5356e0f716d285e4b40b932ac434100fe9b7e0e8e935b9e6246"
+      },
+      "version": "1.0.5"
+    },
+    "Rust crate utf8_iter (pydantic-core Windows)": {
+      "license": "Apache-2.0 OR MIT",
+      "notice_group": "pydantic-core-rust-windows",
+      "notices": [
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/utf8_iter/00-COPYRIGHT",
+          "sha256": "c30152c94a6d75e021adbc52b3a52470366a46edb917e17deae3259251af244c",
+          "upstream_path": "COPYRIGHT",
+          "upstream_sha256": "c30152c94a6d75e021adbc52b3a52470366a46edb917e17deae3259251af244c"
+        },
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/utf8_iter/01-LICENSE-APACHE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "upstream_path": "LICENSE-APACHE",
+          "upstream_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/utf8_iter/02-LICENSE-MIT",
+          "sha256": "3fa4ca83dcc9237839b1bdeb2e6d16bdfb5ec0c5ce42b24694d8bbf0dcbef72c",
+          "upstream_path": "LICENSE-MIT",
+          "upstream_sha256": "3fa4ca83dcc9237839b1bdeb2e6d16bdfb5ec0c5ce42b24694d8bbf0dcbef72c"
+        }
+      ],
+      "official_url": "https://github.com/hsivonen/utf8_iter",
+      "platforms": [
+        "win32"
+      ],
+      "source": {
+        "archive": "utf8_iter-1.0.4.crate",
+        "registry": "registry+https://github.com/rust-lang/crates.io-index",
+        "sha256": "b6c140620e7ffbb22c2dee59cafe6084a59b5ffc27a8859a5f0d494b5d52b6be"
+      },
+      "version": "1.0.4"
+    },
+    "Rust crate uuid (pydantic-core Windows)": {
+      "license": "Apache-2.0 OR MIT",
+      "notice_group": "pydantic-core-rust-windows",
+      "notices": [
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/uuid/00-LICENSE-APACHE",
+          "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+          "upstream_path": "LICENSE-APACHE",
+          "upstream_sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+        },
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/uuid/01-LICENSE-MIT",
+          "sha256": "436bc5a105d8e57dcd8778730f3754f7bf39c14d2f530e4cde4bd2d17a83ec3d",
+          "upstream_path": "LICENSE-MIT",
+          "upstream_sha256": "436bc5a105d8e57dcd8778730f3754f7bf39c14d2f530e4cde4bd2d17a83ec3d"
+        }
+      ],
+      "official_url": "https://github.com/uuid-rs/uuid",
+      "platforms": [
+        "win32"
+      ],
+      "source": {
+        "archive": "uuid-1.23.0.crate",
+        "registry": "registry+https://github.com/rust-lang/crates.io-index",
+        "sha256": "5ac8b6f42ead25368cf5b098aeb3dc8a1a2c05a3eee8a9a1a68c640edbfc79d9"
+      },
+      "version": "1.23.0"
+    },
+    "Rust crate write16 (pydantic-core Windows)": {
+      "license": "Apache-2.0 OR MIT",
+      "notice_group": "pydantic-core-rust-windows",
+      "notices": [
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/write16/00-COPYRIGHT",
+          "sha256": "3210be7332b5bdf48eb24a945258b9f38616a2cceb0dfc06e3c3c7e9740475a0",
+          "upstream_path": "COPYRIGHT",
+          "upstream_sha256": "3210be7332b5bdf48eb24a945258b9f38616a2cceb0dfc06e3c3c7e9740475a0"
+        },
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/write16/01-LICENSE-APACHE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "upstream_path": "LICENSE-APACHE",
+          "upstream_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/write16/02-LICENSE-MIT",
+          "sha256": "3fa4ca83dcc9237839b1bdeb2e6d16bdfb5ec0c5ce42b24694d8bbf0dcbef72c",
+          "upstream_path": "LICENSE-MIT",
+          "upstream_sha256": "3fa4ca83dcc9237839b1bdeb2e6d16bdfb5ec0c5ce42b24694d8bbf0dcbef72c"
+        }
+      ],
+      "official_url": "https://github.com/hsivonen/write16",
+      "platforms": [
+        "win32"
+      ],
+      "source": {
+        "archive": "write16-1.0.0.crate",
+        "registry": "registry+https://github.com/rust-lang/crates.io-index",
+        "sha256": "d1890f4022759daae28ed4fe62859b1236caebfc61ede2f63ed4e695f3f6d936"
+      },
+      "version": "1.0.0"
+    },
+    "Rust crate writeable (pydantic-core Windows)": {
+      "license": "Unicode-3.0",
+      "notice_group": "pydantic-core-rust-windows",
+      "notices": [
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/writeable/00-LICENSE",
+          "sha256": "f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2",
+          "upstream_path": "LICENSE",
+          "upstream_sha256": "f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2"
+        }
+      ],
+      "official_url": "https://github.com/unicode-org/icu4x",
+      "platforms": [
+        "win32"
+      ],
+      "source": {
+        "archive": "writeable-0.5.5.crate",
+        "registry": "registry+https://github.com/rust-lang/crates.io-index",
+        "sha256": "1e9df38ee2d2c3c5948ea468a8406ff0db0b29ae1ffde1bcf20ef305bcc95c51"
+      },
+      "version": "0.5.5"
+    },
+    "Rust crate wyz (pydantic-core Windows)": {
+      "license": "MIT",
+      "notice_group": "pydantic-core-rust-windows",
+      "notices": [
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/wyz/00-LICENSE.txt",
+          "sha256": "411781fd38700f2357a14126d0ab048164ab881f1dcb335c1bb932e232c9a2f5",
+          "upstream_path": "LICENSE.txt",
+          "upstream_sha256": "411781fd38700f2357a14126d0ab048164ab881f1dcb335c1bb932e232c9a2f5"
+        }
+      ],
+      "official_url": "https://github.com/myrrlyn/wyz",
+      "platforms": [
+        "win32"
+      ],
+      "source": {
+        "archive": "wyz-0.5.1.crate",
+        "registry": "registry+https://github.com/rust-lang/crates.io-index",
+        "sha256": "05f360fc0b24296329c78fda852a1e9ae82de9cf7b27dae4b7f62f118f77b9ed"
+      },
+      "version": "0.5.1"
+    },
+    "Rust crate yoke (pydantic-core Windows)": {
+      "license": "Unicode-3.0",
+      "notice_group": "pydantic-core-rust-windows",
+      "notices": [
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/yoke/00-LICENSE",
+          "sha256": "f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2",
+          "upstream_path": "LICENSE",
+          "upstream_sha256": "f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2"
+        }
+      ],
+      "official_url": "https://github.com/unicode-org/icu4x",
+      "platforms": [
+        "win32"
+      ],
+      "source": {
+        "archive": "yoke-0.7.4.crate",
+        "registry": "registry+https://github.com/rust-lang/crates.io-index",
+        "sha256": "6c5b1314b079b0930c31e3af543d8ee1757b1951ae1e1565ec704403a7240ca5"
+      },
+      "version": "0.7.4"
+    },
+    "Rust crate zerocopy (pydantic-core Windows)": {
+      "license": "BSD-2-Clause OR Apache-2.0 OR MIT",
+      "notice_group": "pydantic-core-rust-windows",
+      "notices": [
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/zerocopy/00-LICENSE-APACHE",
+          "sha256": "9d185ac6703c4b0453974c0d85e9eee43e6941009296bb1f5eb0b54e2329e9f3",
+          "upstream_path": "LICENSE-APACHE",
+          "upstream_sha256": "9d185ac6703c4b0453974c0d85e9eee43e6941009296bb1f5eb0b54e2329e9f3"
+        },
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/zerocopy/01-LICENSE-BSD",
+          "sha256": "83c1763356e822adde0a2cae748d938a73fdc263849ccff6b27776dff213bd32",
+          "upstream_path": "LICENSE-BSD",
+          "upstream_sha256": "83c1763356e822adde0a2cae748d938a73fdc263849ccff6b27776dff213bd32"
+        },
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/zerocopy/02-LICENSE-MIT",
+          "sha256": "1a2f5c12ddc934d58956aa5dbdd3255fe55fd957633ab7d0d39e4f0daa73f7df",
+          "upstream_path": "LICENSE-MIT",
+          "upstream_sha256": "1a2f5c12ddc934d58956aa5dbdd3255fe55fd957633ab7d0d39e4f0daa73f7df"
+        }
+      ],
+      "official_url": "https://github.com/google/zerocopy",
+      "platforms": [
+        "win32"
+      ],
+      "source": {
+        "archive": "zerocopy-0.8.25.crate",
+        "registry": "registry+https://github.com/rust-lang/crates.io-index",
+        "sha256": "a1702d9583232ddb9174e01bb7c15a2ab8fb1bc6f227aa1233858c351a3ba0cb"
+      },
+      "version": "0.8.25"
+    },
+    "Rust crate zerofrom (pydantic-core Windows)": {
+      "license": "Unicode-3.0",
+      "notice_group": "pydantic-core-rust-windows",
+      "notices": [
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/zerofrom/00-LICENSE",
+          "sha256": "f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2",
+          "upstream_path": "LICENSE",
+          "upstream_sha256": "f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2"
+        }
+      ],
+      "official_url": "https://github.com/unicode-org/icu4x",
+      "platforms": [
+        "win32"
+      ],
+      "source": {
+        "archive": "zerofrom-0.1.4.crate",
+        "registry": "registry+https://github.com/rust-lang/crates.io-index",
+        "sha256": "91ec111ce797d0e0784a1116d0ddcdbea84322cd79e5d5ad173daeba4f93ab55"
+      },
+      "version": "0.1.4"
+    },
+    "Rust crate zerovec (pydantic-core Windows)": {
+      "license": "Unicode-3.0",
+      "notice_group": "pydantic-core-rust-windows",
+      "notices": [
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/zerovec/00-LICENSE",
+          "sha256": "f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2",
+          "upstream_path": "LICENSE",
+          "upstream_sha256": "f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2"
+        }
+      ],
+      "official_url": "https://github.com/unicode-org/icu4x",
+      "platforms": [
+        "win32"
+      ],
+      "source": {
+        "archive": "zerovec-0.10.4.crate",
+        "registry": "registry+https://github.com/rust-lang/crates.io-index",
+        "sha256": "aa2b893d79df23bfb12d5461018d408ea19dfafe76c2c7ef6d4eba614f8ff079"
+      },
+      "version": "0.10.4"
+    },
+    "Rust crate zmij (pydantic-core Windows)": {
+      "license": "MIT",
+      "notice_group": "pydantic-core-rust-windows",
+      "notices": [
+        {
+          "extraction": "全文",
+          "path": "runtime/rust-pydantic-core/zmij/00-LICENSE-MIT",
+          "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3",
+          "upstream_path": "LICENSE-MIT",
+          "upstream_sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+        }
+      ],
+      "official_url": "https://github.com/dtolnay/zmij",
+      "platforms": [
+        "win32"
+      ],
+      "source": {
+        "archive": "zmij-1.0.6.crate",
+        "registry": "registry+https://github.com/rust-lang/crates.io-index",
+        "sha256": "aac060176f7020d62c3bcc1cdbcec619d54f48b07ad1963a3f80ce7a0c17755f"
+      },
+      "version": "1.0.6"
+    },
+    "Rust standard library (pydantic-core Windows)": {
+      "license": "MIT OR Apache-2.0 および標準ライブラリ付属通知",
+      "notice_group": "pydantic-core-rust-windows",
+      "notices": [
+        {
+          "extraction": "LICENSE/COPYRIGHTは全文。COPYRIGHT-libraryはHTMLからstyle/scriptを除いたtextを改行区切りで抽出",
+          "path": "runtime/rust-pydantic-core/rust-std/00-COPYRIGHT",
+          "sha256": "172020dbfd5b53a226dfde77616190a48dcff519b0bc0e6deb91a8450782c4af",
+          "upstream_path": "COPYRIGHT",
+          "upstream_sha256": "172020dbfd5b53a226dfde77616190a48dcff519b0bc0e6deb91a8450782c4af"
+        },
+        {
+          "extraction": "LICENSE/COPYRIGHTは全文。COPYRIGHT-libraryはHTMLからstyle/scriptを除いたtextを改行区切りで抽出",
+          "path": "runtime/rust-pydantic-core/rust-std/01-LICENSE-APACHE",
+          "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a",
+          "upstream_path": "LICENSE-APACHE",
+          "upstream_sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+        },
+        {
+          "extraction": "LICENSE/COPYRIGHTは全文。COPYRIGHT-libraryはHTMLからstyle/scriptを除いたtextを改行区切りで抽出",
+          "path": "runtime/rust-pydantic-core/rust-std/02-LICENSE-MIT",
+          "sha256": "b71bd43a069ca0641a9ecfe585ca7b3c53b5cc1608f8b68321168698e28b5ea1",
+          "upstream_path": "LICENSE-MIT",
+          "upstream_sha256": "b71bd43a069ca0641a9ecfe585ca7b3c53b5cc1608f8b68321168698e28b5ea1"
+        },
+        {
+          "extraction": "LICENSE/COPYRIGHTは全文。COPYRIGHT-libraryはHTMLからstyle/scriptを除いたtextを改行区切りで抽出",
+          "path": "runtime/rust-pydantic-core/rust-std/03-COPYRIGHT-library.html.txt",
+          "sha256": "c0a0b66f233b198917ad3c193dad13fd65075a1b0b60bd8374c7b41f01f923a2",
+          "upstream_path": "rustc/share/doc/rust/COPYRIGHT-library.html",
+          "upstream_sha256": "90567e2718bf7fd65a71a3a43c5596488e80e5f51ed02bfea6fec54458b5f3d1"
+        }
+      ],
+      "official_url": "https://github.com/rust-lang/rust",
+      "platforms": [
+        "win32"
+      ],
+      "source": {
+        "filename": "rustc-1.95.0-x86_64-pc-windows-msvc.tar.xz",
+        "id": "rust-standard-library-notices",
+        "sha256": "4cb1f3b578adc6541cbe13a6f85f1fd8c0ce643d90b506a36dee24c680864c67",
+        "url": "https://static.rust-lang.org/dist/2026-04-16/rustc-1.95.0-x86_64-pc-windows-msvc.tar.xz"
+      },
+      "version": "1.95.0"
+    }
+  },
+  "rust_library_html_sha256": "90567e2718bf7fd65a71a3a43c5596488e80e5f51ed02bfea6fec54458b5f3d1",
+  "rustc_commits_embedded_in_wheel": [
+    "59807616e1fa2540724bfbac14d7976d7e4a3860"
+  ],
+  "schema": 1,
+  "scope": "Target dependency graph and preserved notices. Build/proc-macro dependencies are recorded separately. Does not claim all dependency code survives linking or approve distribution.",
+  "target": "x86_64-pc-windows-msvc",
+  "tools": {
+    "cargo": "cargo 1.88.0 (873a06493 2025-05-10)",
+    "method": "Cargo with dev-dependencies removed in temporary workspace only"
+  }
+}

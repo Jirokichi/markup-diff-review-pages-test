@@ -1,0 +1,27 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.pyright/
+.coverage
+coverage.xml
+htmlcov/
+test-results/
+docs/images/mockups/
+build/
+dist/
+work/
+.env
+*.spec
+*.sqlite3
+*.db
+*.log
+build/runtime-cache/
+src/markup_diff_review/runtime/node/
+src/markup_diff_review/runtime/asciidoctor/node_modules/
+.certificates/
+*.pfx
+# 公開用リポジトリの独立したGitと生成物を開発側へ取り込まない。
+/public/

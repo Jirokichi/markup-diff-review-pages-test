@@ -1,0 +1,205 @@
+/** 閲覧専用レビュー用パッケージの差分ナビゲーションを初期化する。 */
+const diffNavigation = document.querySelector("[data-diff-navigation]");
+
+if (diffNavigation instanceof HTMLElement) {
+  const rail = diffNavigation.querySelector("[data-diff-navigation-rail]");
+  const positionOutput = diffNavigation.querySelector(
+    "[data-diff-navigation-position]",
+  );
+  const liveRegion = diffNavigation.querySelector("[data-diff-navigation-live]");
+  const firstButton = diffNavigation.querySelector(
+    '[data-diff-navigation-action="first"]',
+  );
+  const previousButton = diffNavigation.querySelector(
+    '[data-diff-navigation-action="previous"]',
+  );
+  const nextButton = diffNavigation.querySelector(
+    '[data-diff-navigation-action="next"]',
+  );
+  const statusLabels = {
+    added: "追加",
+    deleted: "削除",
+    changed: "変更",
+  };
+  const seenDiffIds = new Set();
+  const targets = [];
+
+  for (const candidate of document.querySelectorAll(
+    "[data-diff-target][data-diff-id]",
+  )) {
+    if (!(candidate instanceof HTMLElement)) {
+      continue;
+    }
+    const diffId = candidate.dataset.diffId;
+    if (!diffId || seenDiffIds.has(diffId)) {
+      continue;
+    }
+    seenDiffIds.add(diffId);
+    const position = targets.length + 1;
+    candidate.id = `diff-target-${position}`;
+    candidate.tabIndex = -1;
+    candidate.dataset.diffPosition = String(position);
+    candidate.setAttribute(
+      "aria-label",
+      `${position}件目の${statusLabels[candidate.dataset.diffStatus] || "変更"}差分、${contextLabel(candidate)}、コメント${commentCount(candidate)}件`,
+    );
+    targets.push(candidate);
+  }
+
+  const markerButtons = [];
+  let currentIndex = -1;
+
+  function statusLabel(target) {
+    return statusLabels[target.dataset.diffStatus] || "変更";
+  }
+
+  function contextLabel(target) {
+    return target.dataset.diffContext || "位置情報なし";
+  }
+
+  // 固定HTMLに埋め込まれた件数だけを受け入れ、不正値は安全な0件表示へ戻す。
+  function commentCount(target) {
+    const value = Number.parseInt(target.dataset.diffCommentCount || "", 10);
+    return Number.isInteger(value) && value >= 0 ? value : 0;
+  }
+
+  function updateFragmentLinks(anchor) {
+    // 元画面で隠したレビュー領域を、詳細との往復でも維持する。
+    const reviewInfo = new URL(window.location.href).searchParams.get("review_info");
+    for (const link of document.querySelectorAll("[data-preserve-diff-fragment]")) {
+      if (link instanceof HTMLAnchorElement) {
+        link.hash = anchor;
+        if (reviewInfo === "hidden") {
+          const nextUrl = new URL(link.href);
+          nextUrl.searchParams.set("review_info", "hidden");
+          link.href = nextUrl.href;
+        }
+      }
+    }
+  }
+
+  function updateNavigationState() {
+    const total = targets.length;
+    if (positionOutput instanceof HTMLOutputElement) {
+      positionOutput.textContent =
+        total === 0
+          ? "0 / 0"
+          : currentIndex < 0
+            ? `未選択 / ${total}`
+            : `${currentIndex + 1} / ${total}`;
+    }
+    if (firstButton instanceof HTMLButtonElement) {
+      firstButton.disabled = total === 0 || currentIndex === 0;
+    }
+    if (previousButton instanceof HTMLButtonElement) {
+      previousButton.disabled = currentIndex <= 0;
+    }
+    if (nextButton instanceof HTMLButtonElement) {
+      nextButton.disabled = total === 0 || currentIndex === total - 1;
+    }
+  }
+
+  function showSelectedLabel(target) {
+    document.querySelectorAll(".diff-navigation-selected-label").forEach((label) => {
+      label.remove();
+    });
+    const label = document.createElement("span");
+    label.className = "diff-navigation-selected-label";
+    label.textContent = "選択中";
+    const host =
+      target instanceof HTMLTableRowElement
+        ? target.querySelector(".content-table-cell")
+        : target.querySelector(".diff-header");
+    if (host instanceof HTMLElement) {
+      host.prepend(label);
+    }
+  }
+
+  function selectTarget(index, options = {}) {
+    if (index < 0 || index >= targets.length) {
+      return;
+    }
+    const target = targets[index];
+    for (const candidate of targets) {
+      candidate.classList.remove("diff-navigation-current");
+      candidate.removeAttribute("aria-current");
+    }
+    for (const [markerIndex, marker] of markerButtons.entries()) {
+      if (markerIndex === index) {
+        marker.setAttribute("aria-current", "location");
+      } else {
+        marker.removeAttribute("aria-current");
+      }
+    }
+    currentIndex = index;
+    target.classList.add("diff-navigation-current");
+    target.setAttribute("aria-current", "location");
+    showSelectedLabel(target);
+    updateNavigationState();
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    target.scrollIntoView({
+      behavior: reducedMotion ? "auto" : "smooth",
+      block: "center",
+    });
+    target.focus({ preventScroll: true });
+    if (options.updateFragment !== false) {
+      window.history.replaceState(null, "", `#${target.id}`);
+    }
+    updateFragmentLinks(target.id);
+    if (liveRegion instanceof HTMLElement) {
+      liveRegion.textContent = `${index + 1} / ${targets.length}、${statusLabel(target)}差分、${contextLabel(target)}、コメント${commentCount(target)}件を選択`;
+    }
+  }
+
+  if (rail instanceof HTMLOListElement) {
+    const fragment = document.createDocumentFragment();
+    for (const [index, target] of targets.entries()) {
+      const item = document.createElement("li");
+      item.className = "diff-navigation-marker-item";
+      const button = document.createElement("button");
+      const position = index + 1;
+      const label = statusLabel(target);
+      const count = commentCount(target);
+      button.type = "button";
+      button.className = `diff-navigation-marker diff-navigation-marker-${target.dataset.diffStatus || "changed"}`;
+      button.setAttribute(
+        "aria-label",
+        `${position} / ${targets.length}、${label}差分、${contextLabel(target)}、コメント${count}件へ移動`,
+      );
+      const symbol = document.createElement("span");
+      symbol.className = "diff-navigation-marker-symbol";
+      symbol.setAttribute("aria-hidden", "true");
+      const text = document.createElement("span");
+      text.className = "diff-navigation-marker-text";
+      text.textContent = `${position} ${label}（${count}）`;
+      const context = document.createElement("span");
+      context.className = "diff-navigation-marker-context";
+      context.textContent = contextLabel(target);
+      button.append(symbol, text, context);
+      button.addEventListener("click", () => selectTarget(index));
+      markerButtons.push(button);
+      item.append(button);
+      fragment.append(item);
+    }
+    rail.replaceChildren(fragment);
+  }
+
+  if (firstButton instanceof HTMLButtonElement) {
+    firstButton.addEventListener("click", () => selectTarget(0));
+  }
+  if (previousButton instanceof HTMLButtonElement) {
+    previousButton.addEventListener("click", () => selectTarget(currentIndex - 1));
+  }
+  if (nextButton instanceof HTMLButtonElement) {
+    nextButton.addEventListener("click", () =>
+      selectTarget(currentIndex < 0 ? 0 : currentIndex + 1),
+    );
+  }
+
+  updateNavigationState();
+  const initialFragment = window.location.hash.slice(1);
+  const initialIndex = targets.findIndex((target) => target.id === initialFragment);
+  if (initialIndex >= 0) {
+    selectTarget(initialIndex, { updateFragment: false });
+  }
+}

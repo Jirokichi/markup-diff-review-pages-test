@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="180" viewBox="0 0 320 180" role="img" aria-label="Status diagram">
+  <rect width="320" height="180" fill="#f6f8fa"/>
+  <rect x="34" y="40" width="92" height="52" rx="6" fill="#0969da"/>
+  <rect x="194" y="40" width="92" height="52" rx="6" fill="#57606a"/>
+  <path d="M126 66h68" stroke="#57606a" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="80" cy="126" r="18" fill="#0969da"/>
+  <circle cx="240" cy="126" r="18" fill="#57606a"/>
+  <text x="80" y="70" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#ffffff">draft</text>
+  <text x="240" y="70" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#ffffff">manual</text>
+  <text x="80" y="132" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#ffffff">1</text>
+  <text x="240" y="132" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#ffffff">2</text>
+</svg>

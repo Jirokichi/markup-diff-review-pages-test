@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Markup Diff Review">
+  <rect width="512" height="512" fill="#123754" />
+  <rect x="48" y="48" width="416" height="416" rx="96" fill="#1c6fa4" />
+  <rect x="120" y="136" width="112" height="240" fill="#ffffff" />
+  <rect x="280" y="136" width="112" height="240" fill="#e0f2fb" />
+  <rect x="152" y="184" width="48" height="32" fill="#1c6fa4" />
+  <rect x="312" y="296" width="48" height="32" fill="#1c6fa4" />
+</svg>

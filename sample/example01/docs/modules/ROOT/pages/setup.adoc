@@ -1,0 +1,14 @@
+= Setup
+
+This page explains the minimal setup for the sample.
+
+== Steps
+
+. Install dependencies.
+. Generate an Antora site.
+. Compare the generated output folders.
+
+[source,bash]
+----
+uv run markup-diff-review old-site new-site
+----
