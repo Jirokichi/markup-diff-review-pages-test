@@ -1,5 +1,9 @@
 {
   "files": {
+    ".gitattributes": {
+      "mode": 420,
+      "sha256": "854a5e1f98a2f5efd0a9eed20a172a2c3125da5149d8cc8e222d720e1e534611"
+    },
     ".github/workflows/macos-builds.yml": {
       "mode": 420,
       "sha256": "0a7c11a03225fea90178cb9c273d8744c3c4241cd4caff14384d408dfd09de1a"
