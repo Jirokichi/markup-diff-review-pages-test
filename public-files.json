@@ -10,7 +10,7 @@
     },
     ".github/workflows/windows-tests.yml": {
       "mode": 420,
-      "sha256": "1e7683ae93a1fcfa095a1196c6239eb11952ae1d1c0bf10b044d063ea11e6856"
+      "sha256": "4ce4a10d3b60219cf20cce1907ceedcb85df93958b9c7658eb84d5cba24154bc"
     },
     ".gitignore": {
       "mode": 420,
@@ -154,7 +154,7 @@
     },
     "docs/distribution/windows-x64.json": {
       "mode": 420,
-      "sha256": "575c9b3394761da4bc425627f228f7bd7466d5d1fca1e27d5e377f01353b4d3c"
+      "sha256": "297805c9ba236dfdbe34f63ebb49874193759d2ce5397e071119bda1c1d56862"
     },
     "docs/history.adoc": {
       "mode": 420,
