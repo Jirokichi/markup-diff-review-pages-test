@@ -2,7 +2,7 @@
 
 配布候補向けの案内である。本体のMIT適用と担当・保持方針は確定している。正式配布前に台帳の未確認事項、公開用ソースと最終成果物を確認する。
 
-開発中は現在のプライベートリポジトリで検証・保管する。公開用リポジトリ名は `markup-diff-review` とし、当面ローカルで準備する。公開用ソースの検査後にGitHubでの公開先のURLと対象commitを確定する。この準備で開発リポジトリの公開範囲は変更しない。
+配布先は [markup-diff-review-pub](https://github.com/jirokichi-dev/markup-diff-review-pub) である。監査中の候補はPrivateで検証・保管し、承認した固定commitから正式配布する。
 
 公開側へ対象版のソースをcommitし、移動するbranch先端ではなく固定commitを記録する。初回はWindows x64 exeと、対応ソース・本体LICENSE・第三者通知・再ビルド資料を含む対応資料ZIPを同じGitHub Releaseから取得できる形にし、Releaseページのリンクを共有する。GitHubの自動生成Source codeだけではリポジトリにないlibiconv等のソースを含まないため、対応資料ZIPも保管する。本体はMIT Licenseを適用し、著作権表示は `Copyright (c) 2026 jirokichi` とする。第三者ソフトウェアには各部品の条件を適用し、最終配布構成での確認結果を記録する。
 
@@ -12,7 +12,7 @@
 
 - `distribution.json`: アプリ版、source commit、配布入力の未コミット変更の有無、添付物のhash。
 - `LICENSE`: 本体のMIT許諾本文。アプリソース内の同名ファイルと同じ正本を格納する。
-- `artifacts/`: 対応exe/MSIXと検証証跡。調査用の資料では添付物が不足する場合がある。
+- `artifacts/`: 対応exe、構成証跡、再リンクの報告とpatch。調査用の資料では添付物が不足する場合がある。
 - `application/markup-diff-review-source.tar`: 再ビルドに使う対象commitのアプリソース、ビルド定義とlockfile。
 - `sources/`: lxmlと内包ライブラリの固定ソース、静的ライブラリ、原版wheel。
 - `notices/`: ライセンス本文、著作権表示、付随通知。

@@ -10,7 +10,7 @@
     },
     ".github/workflows/windows-tests.yml": {
       "mode": 420,
-      "sha256": "ba058297836b0b717eb3420f6d3d3b3bfe2885f228b2fbd728f9c7eab0e7c5a9"
+      "sha256": "1e7683ae93a1fcfa095a1196c6239eb11952ae1d1c0bf10b044d063ea11e6856"
     },
     ".gitignore": {
       "mode": 420,
@@ -22,7 +22,7 @@
     },
     "README.adoc": {
       "mode": 420,
-      "sha256": "8c10a445e055dd3062fbe9130f8000888e86eb01942f2b71373a5024f2c37f22"
+      "sha256": "89813189bd282053f7b9216fb9eabf61c757a4fadfe104121f8212d77735b65b"
     },
     "antora/antora-playbook.yml": {
       "mode": 420,
@@ -146,15 +146,15 @@
     },
     "docs/distribution/recipient-guide.md": {
       "mode": 420,
-      "sha256": "6154fd766d562c9cb29152342fde01e4478ea53c2a9ee9753cabbbfbb59394bf"
+      "sha256": "c0256dafa5ac8e118142ddf0372188526275aabae09d09966743b4c9648237fa"
     },
     "docs/distribution/recipient-terms.md": {
       "mode": 420,
-      "sha256": "b56365c33cc85bc21e0e5817849b34f727ef56e30a8d02340a18df5bd8e4d889"
+      "sha256": "69b26d24ffc0d18c913f461d8bb57b119229301746b33ff06ca39cc70a72de85"
     },
     "docs/distribution/windows-x64.json": {
       "mode": 420,
-      "sha256": "76b5cfa4e2d4dd75a982254ad28109ec19c627edc0272d9001d9663d2da0bf30"
+      "sha256": "575c9b3394761da4bc425627f228f7bd7466d5d1fca1e27d5e377f01353b4d3c"
     },
     "docs/history.adoc": {
       "mode": 420,
@@ -162,11 +162,11 @@
     },
     "docs/oss-inventory.adoc": {
       "mode": 420,
-      "sha256": "35ad0aea934f4d4b92701c4a3ff1d5bf2bfb724fb0b3bc6b2b8a297185ad291c"
+      "sha256": "ac920a0b33195f23b32175b20ff865111949607ff8177186a39fedf89805ef81"
     },
     "docs/oss-metadata.json": {
       "mode": 420,
-      "sha256": "f78c2753bac8dfdbfabc1baf141edacf803d2087afc9443d650868a0442c1b5e"
+      "sha256": "678a3587504d4045d3967f529dcb347fd6775c28c65ae1867720688fbe25cf2f"
     },
     "docs/specs.adoc": {
       "mode": 420,

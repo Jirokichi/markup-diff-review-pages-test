@@ -1776,6 +1776,10 @@ OS条件付き依存と開発用依存を含む。各OSで全件が導入され�
 |.github/workflows/windows-tests.yml
 |https://github.com/actions/setup-python[公式情報]
 
+|actions/upload-artifact@v7
+|.github/workflows/windows-tests.yml
+|https://github.com/actions/upload-artifact[公式情報]
+
 |===
 
 == 生成元

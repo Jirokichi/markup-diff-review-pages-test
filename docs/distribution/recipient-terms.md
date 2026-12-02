@@ -20,7 +20,7 @@ GNU libiconvその他の第三者ソフトウェアには、同梱した各ラ�
 
 ## 資料の同時提供と保管
 
-公開用リポジトリ名は `markup-diff-review` とし、当面ローカルで準備する。公開用ソースの検査後にGitHubでの公開先を設定する。初回はWindows x64 exeと、対応ソース・本体LICENSE・第三者通知・再ビルド資料を含む対応資料ZIPを同じGitHub Releaseから取得できるようにし、対象版の固定commitを記録する。
+公開用リポジトリは [markup-diff-review-pub](https://github.com/jirokichi-dev/markup-diff-review-pub) である。初回はWindows x64 exeと、対応ソース・本体LICENSE・第三者通知・再ビルド資料を含む対応資料ZIPを同じGitHub Releaseから取得できるようにし、対象版の固定commitを記録する。
 
 更新・問い合わせ・配布判断は `jirokichi` が担当する。正式配布した各版のexe・対応資料ZIP・対応記録を原則削除・上書きせず保持し、対象版のhashと資料IDを配布時の記録へ残す。受領者には資料ZIPの保存を案内する。公開時の問い合わせ先は公開先リポジトリのGitHub Issuesとし、ローカル準備中は公開窓口未設置である。具体的なURLはGitHub公開先の設定後に記載する。
 

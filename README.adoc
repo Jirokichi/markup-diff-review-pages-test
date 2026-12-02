@@ -65,3 +65,5 @@ uv build
 公開用のソース集合・hash・Git metadataは``uv run python bin/public_source_checks.py``で確認する。GitHubのcheckoutでは``--repository-url https://github.com/<owner>/<repository>``へ実際の公開先を指定する。公開用Gitには実際の公開アカウントから取得したnoreplyメールを設定する。
 
 手動CIはWindows/macOSで依存同期・lint・pytest・ビルドを行う。認証が必要な内部管理サービスを前提としない。配布用成果物の提供は、対象commit・対応資料と条件を確認したうえで行う。
+
+PrivateリポジトリでWindowsの手動CIを実行するとき、``collect_distribution_candidate``を指定すると、監査用のexe、構成証跡、再リンク証跡、対応資料を1つのZIPとして1日間保管する。取得後は候補のmanifestでhashを照合する。

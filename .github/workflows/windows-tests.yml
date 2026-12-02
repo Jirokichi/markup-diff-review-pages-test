@@ -2,6 +2,11 @@ name: Windows source verification
 
 on:
   workflow_dispatch:
+    inputs:
+      collect_distribution_candidate:
+        description: Windows x64配布候補と監査資料を短期保存する
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -29,3 +34,45 @@ jobs:
       - run: .\bin\check-exe-version.ps1
       - run: .\bin\check-bundled-runtime.ps1
       - run: uv build
+
+      - name: Generate Windows distribution candidate
+        if: ${{ inputs.collect_distribution_candidate && github.event.repository.private }}
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          uv run --locked python bin/distribution_materials.py --compare-bundle dist/oss-bundle-audit.json
+          uv run --locked python bin/distribution_materials.py --fetch
+
+          # Use the runner's x64 MSVC and SDK for the pinned-source relink.
+          $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
+          $installPath = & $vswhere -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          if (-not $installPath) { throw 'Visual Studio C++ x64 tools were not found' }
+          Import-Module (Join-Path $installPath 'Common7\Tools\Microsoft.VisualStudio.DevShell.dll')
+          Enter-VsDevShell -VsInstallPath $installPath -SkipAutomaticLocation -DevCmdArguments '-arch=x64 -host_arch=x64'
+          $sdk = $env:WindowsSDKVersion.TrimEnd('\')
+          uv run --locked python bin/relink_windows.py --sdk $sdk
+
+          $version = uv run --locked python -c "import tomllib; print(tomllib.load(open('pyproject.toml', 'rb'))['project']['version'])"
+          $recordId = "v${version}-${env:GITHUB_SHA}-${env:GITHUB_RUN_ID}-${env:GITHUB_RUN_ATTEMPT}"
+          $record = "dist/distribution/records/$recordId"
+          # Retain the exact original executable and keep the modified build as evidence.
+          uv run --locked python bin/distribution_materials.py --materials $recordId `
+            --attach dist/markup-diff-review-windows-x64.exe `
+            --attach dist/oss-bundle-audit.json `
+            --attach build/relink-windows/report.json `
+            --attach build/relink-windows/iconv-probe.patch `
+            --attach build/relink-windows/lxml-pinned-inputs.patch
+          uv run --locked python bin/distribution_materials.py --verify-record $record
+          uv run --locked python bin/distribution_materials.py --export-record $record `
+            --output dist/markup-diff-review-windows-x64-candidate-materials.zip
+
+      - name: Retain Windows distribution candidate
+        if: ${{ inputs.collect_distribution_candidate && github.event.repository.private }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: windows-x64-distribution-candidate-${{ github.run_id }}-${{ github.run_attempt }}
+          path: dist/markup-diff-review-windows-x64-candidate-materials.zip
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1
