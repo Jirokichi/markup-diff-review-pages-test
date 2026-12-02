@@ -138,7 +138,7 @@ jobs:
           New-Item -Path $sourceRoot -ItemType Directory | Out-Null
           python -c 'import sys, tarfile; tarfile.open(sys.argv[1]).extractall(sys.argv[2], filter="data")' `
             (Join-Path $record 'application/markup-diff-review-source.tar') $sourceRoot
-          Set-Location $sourceRoot
+          Set-Location (Join-Path $sourceRoot 'markup-diff-review')
           if (Test-Path -LiteralPath '.git') { throw '受領者のソースはGit checkoutを必要としない' }
           uv sync --locked --dev
           uv run --locked python bin/distribution_materials.py --verify-record $record

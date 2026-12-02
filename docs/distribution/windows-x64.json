@@ -74,7 +74,7 @@
       "pyinstaller>=6.0.0"
     ],
     "files": {
-      ".github/workflows/windows-tests.yml": "4ce4a10d3b60219cf20cce1907ceedcb85df93958b9c7658eb84d5cba24154bc",
+      ".github/workflows/windows-tests.yml": "bd9e2956a928620ae466fc14d29b95b5707d676f19ecf33883b98a53c418a729",
       "bin/build-exe.ps1": "d1df28bff5a12635cf42909b698463700d58d03d840c1c6e9acd98d2498ba169",
       "bin/build-msix.ps1": "013c5c2c15ae89a86a61041585f2a7ab4f6574852b8e8dfee005b1a078dade7a",
       "bin/prepare-asciidoctor-runtime.ps1": "5443791884c779d9f035a02dfc3bf0918046a06daf969bfaed3c42f88bbe382d",
