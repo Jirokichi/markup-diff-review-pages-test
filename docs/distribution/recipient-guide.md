@@ -8,6 +8,10 @@
 
 更新・問い合わせ・配布判断の担当は `jirokichi` である。公開時の問い合わせ先は公開先リポジトリのGitHub Issuesとし、ローカル準備中は公開窓口未設置である。後からソースを請求する書面による申出には依存しない。正式配布した各版のexe・対応資料ZIP・対応記録を原則削除・上書きせず保持し、受領者にも資料ZIPの保存を案内する。
 
+## exeを使用・再配布する前に
+
+Windows x64版の単体exeと対応資料ZIP内のexeには、同じMicrosoft製ランタイムが含まれる。[受領者向け条件](recipient-terms.md)を開き、「Windows版に同梱するMicrosoftコードの条件」を確認する。CPythonの追加条件の原文は、展開したZIPの `notices/runtime/cpython/LICENSE.txt` でも参照できる。
+
 ## 内容と照合
 
 - `distribution.json`: アプリ版、source commit、配布入力の未コミット変更の有無、添付物のhash。

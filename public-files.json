@@ -146,15 +146,15 @@
     },
     "docs/distribution/recipient-guide.md": {
       "mode": 420,
-      "sha256": "c0256dafa5ac8e118142ddf0372188526275aabae09d09966743b4c9648237fa"
+      "sha256": "da704491b4c8d116b6c8efd7341f62e048ffeef9c2143a6315ea0b7eed37716c"
     },
     "docs/distribution/recipient-terms.md": {
       "mode": 420,
-      "sha256": "69b26d24ffc0d18c913f461d8bb57b119229301746b33ff06ca39cc70a72de85"
+      "sha256": "df2a4b5405e4ffa489873fe4cdb15c0d14e327d750f05a1f3fde20d9d098705a"
     },
     "docs/distribution/windows-x64.json": {
       "mode": 420,
-      "sha256": "cd8766b61e0c48db836ca063524fbc28973d16f23d069577627e077df295395a"
+      "sha256": "219eb37622bef1c52e537adb6f68b20e0da9129f03567f0c9cc0f5dabbb24c7a"
     },
     "docs/history.adoc": {
       "mode": 420,

@@ -6,6 +6,14 @@
 
 GNU libiconvその他の第三者ソフトウェアには、同梱した各ライセンスが適用される。それらが認める複製・改変・再配布等の権利を、アプリ独自部分の条件によって制限しない。対応するソース、patchと再ビルド資料は同じ配布一式へ添付する。
 
+## Windows版に同梱するMicrosoftコードの条件
+
+Windows x64版のexeには、CPython 3.12.10の公式Windows配布物に含まれるMicrosoft Visual C++ランタイム（`VCRUNTIME140.dll`と`VCRUNTIME140_1.dll`）を同梱する。対応資料ZIP内のexeにも同じ条件が適用される。
+
+同梱のMicrosoftコードは、[CPythonのWindows向け追加条件](https://github.com/python/cpython/blob/v3.12.10/PC/crtlicense.txt)と、適用される[Microsoft Visual C++ランタイムの利用条件](https://visualstudio.microsoft.com/license-terms/vs2022-cruntime/)を確認し、これらに同意の上で使用する。CPythonのライセンス本文は、展開した対応資料の `notices/runtime/cpython/LICENSE.txt` と、アプリの「OSSライセンス」画面からも確認できる。
+
+このMicrosoftコードを含むプログラムを再配布する場合は、Microsoftの再配布条件に従い、外部の利用者と再配布者に、Microsoftの条件と同等以上に当該コードを保護する条件への同意を求める。これらの条件の適用範囲は、同梱するMicrosoftコードである。
+
 ## アプリ独自部分の条件（MIT）
 
 アプリ独自部分にはMIT Licenseを適用する。著作権表示は `Copyright (c) 2026 jirokichi` であり、許諾本文は [LICENSE](../../LICENSE) を参照する。同じ本文を対応資料に含め、Python配布物にも同梱する。
