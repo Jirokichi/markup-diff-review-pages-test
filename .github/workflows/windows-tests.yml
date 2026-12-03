@@ -2,24 +2,12 @@ name: Windows source verification
 
 on:
   workflow_dispatch:
-    inputs:
-      collect_distribution_candidate:
-        description: Windows x64配布候補と監査資料を短期保存する
-        type: boolean
-        default: false
-      verify_candidate_run_id:
-        description: 再構築を検証する候補ZIPを作成した実行ID
-        type: string
-      verify_candidate_sha256:
-        description: 検証対象の候補ZIPのSHA-256
-        type: string
 
 permissions:
   contents: read
 
 jobs:
   verify:
-    if: ${{ !inputs.verify_candidate_run_id }}
     runs-on: windows-latest
     timeout-minutes: 60
     env:
@@ -28,9 +16,50 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        with: &windows-python
+        with:
           python-version: "3.12.10"
       - run: python -m pip install uv
+      - name: Run the extracted source on Windows
+        run: |
+          $archive = Join-Path $env:RUNNER_TEMP 'source-release.zip'
+          $extracted = Join-Path $env:RUNNER_TEMP 'source release'
+          git archive --format=zip --prefix=markup-diff-review/ -o $archive HEAD
+          Expand-Archive -LiteralPath $archive -DestinationPath $extracted
+          Set-Location (Join-Path $extracted 'markup-diff-review')
+          $binaries = Get-ChildItem -File -Recurse |
+            Where-Object { $_.Extension -in '.exe', '.dll', '.pyd', '.msix', '.whl' }
+          if ($binaries) {
+            throw "The source archive contains binary distributions: $($binaries.Name -join ', ')"
+          }
+
+          uv sync --locked --no-dev
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          .\bin\prepare-asciidoctor-runtime.ps1
+          uv run --locked --no-dev markup-diff-review --check-runtime
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+          $app = Start-Process (Get-Command uv).Source -PassThru -ArgumentList @(
+            'run', '--locked', '--no-dev', 'markup-diff-review', '--no-open-browser'
+          )
+          try {
+            for ($attempt = 0; $attempt -lt 30; $attempt++) {
+              if ($app.HasExited) { throw 'The app exited before serving the home page.' }
+              try {
+                $page = Invoke-WebRequest 'http://127.0.0.1:8765/' -TimeoutSec 2
+              } catch {
+                Start-Sleep -Seconds 1
+                continue
+              }
+              if ($page.StatusCode -eq 200 -and $page.Content -match 'Markup Diff Review') {
+                Write-Output 'The extracted source served the home page.'
+                break
+              }
+              throw 'The home page did not identify Markup Diff Review.'
+            }
+            if ($attempt -eq 30) { throw 'The home page did not respond.' }
+          } finally {
+            if (-not $app.HasExited) { $app.Kill($true) }
+          }
       - run: uv sync --locked --dev
       - run: uv run python bin/public_source_checks.py --repository-url '${{ github.server_url }}/${{ github.repository }}'
       - run: uv run playwright install chromium
@@ -41,124 +70,3 @@ jobs:
       - run: .\bin\check-exe-version.ps1
       - run: .\bin\check-bundled-runtime.ps1
       - run: uv build
-
-      - name: Generate Windows distribution candidate
-        if: ${{ inputs.collect_distribution_candidate && github.event.repository.private }}
-        shell: pwsh
-        run: |
-          $ErrorActionPreference = 'Stop'
-          $PSNativeCommandUseErrorActionPreference = $true
-          uv run --locked python bin/distribution_materials.py --compare-bundle dist/oss-bundle-audit.json
-          uv run --locked python bin/distribution_materials.py --fetch
-
-          # Use the runner's x64 MSVC and SDK for the pinned-source relink.
-          $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
-          $installPath = & $vswhere -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
-          if (-not $installPath) { throw 'Visual Studio C++ x64 tools were not found' }
-          Import-Module (Join-Path $installPath 'Common7\Tools\Microsoft.VisualStudio.DevShell.dll')
-          Enter-VsDevShell -VsInstallPath $installPath -SkipAutomaticLocation -DevCmdArguments '-arch=x64 -host_arch=x64'
-          $sdk = $env:WindowsSDKVersion.TrimEnd('\')
-          uv run --locked python bin/relink_windows.py --sdk $sdk
-
-          $version = uv run --locked python -c "import tomllib; print(tomllib.load(open('pyproject.toml', 'rb'))['project']['version'])"
-          $recordId = "v${version}-${env:GITHUB_SHA}-${env:GITHUB_RUN_ID}-${env:GITHUB_RUN_ATTEMPT}"
-          $record = "dist/distribution/records/$recordId"
-          # Retain the exact original executable and keep the modified build as evidence.
-          uv run --locked python bin/distribution_materials.py --materials $recordId `
-            --attach dist/markup-diff-review-windows-x64.exe `
-            --attach dist/oss-bundle-audit.json `
-            --attach build/relink-windows/report.json `
-            --attach build/relink-windows/iconv-probe.patch `
-            --attach build/relink-windows/lxml-pinned-inputs.patch
-          uv run --locked python bin/distribution_materials.py --verify-record $record
-          uv run --locked python bin/distribution_materials.py --export-record $record `
-            --output dist/markup-diff-review-windows-x64-candidate-materials.zip
-
-      - name: Retain Windows distribution candidate
-        if: ${{ inputs.collect_distribution_candidate && github.event.repository.private }}
-        uses: actions/upload-artifact@v7
-        with:
-          name: windows-x64-distribution-candidate-${{ github.run_id }}-${{ github.run_attempt }}
-          path: dist/markup-diff-review-windows-x64-candidate-materials.zip
-          if-no-files-found: error
-          compression-level: 0
-          retention-days: 1
-
-  verify-recipient:
-    if: ${{ inputs.verify_candidate_run_id }}
-    runs-on: windows-latest
-    timeout-minutes: 60
-    permissions:
-      actions: read
-      contents: read
-    env:
-      PYTHONUTF8: "1"
-      UV_LINK_MODE: copy
-    steps:
-      - name: Retrieve the selected candidate ZIP
-        shell: pwsh
-        env:
-          GH_TOKEN: ${{ github.token }}
-          PRIVATE_REPOSITORY: ${{ github.event.repository.private }}
-          CANDIDATE_RUN_ID: ${{ inputs.verify_candidate_run_id }}
-          CANDIDATE_SHA256: ${{ inputs.verify_candidate_sha256 }}
-        run: |
-          $ErrorActionPreference = 'Stop'
-          $PSNativeCommandUseErrorActionPreference = $true
-          if ($env:PRIVATE_REPOSITORY -ne 'true') { throw '候補の再構築検証は非公開環境で実行する' }
-          if ($env:CANDIDATE_RUN_ID -notmatch '^[1-9][0-9]{0,19}$' -or
-              $env:CANDIDATE_SHA256 -notmatch '^[0-9a-f]{64}$') {
-            throw '候補の実行IDとZIPのSHA-256を指定する'
-          }
-          $downloads = Join-Path $env:RUNNER_TEMP 'candidate-downloads'
-          gh run download $env:CANDIDATE_RUN_ID --repo $env:GITHUB_REPOSITORY `
-            --pattern "windows-x64-distribution-candidate-$env:CANDIDATE_RUN_ID-*" --dir $downloads
-          $archives = @(Get-ChildItem -LiteralPath $downloads -Recurse -File -Filter 'markup-diff-review-windows-x64-candidate-materials.zip')
-          $candidate = @($archives | Where-Object { (Get-FileHash -LiteralPath $_.FullName).Hash -eq $env:CANDIDATE_SHA256 })
-          if ($candidate.Count -ne 1) { throw '指定したSHA-256に一致する候補ZIPを1件取得できなかった' }
-          $verifiedZip = Join-Path $env:RUNNER_TEMP 'candidate-materials.zip'
-          Copy-Item -LiteralPath $candidate[0].FullName -Destination $verifiedZip
-          Write-Host "Candidate ZIP SHA-256: $env:CANDIDATE_SHA256"
-
-      - uses: actions/setup-python@v5
-        with: *windows-python
-      - run: python -m pip install uv
-
-      - name: Rebuild and run from the received materials
-        shell: pwsh
-        run: |
-          $ErrorActionPreference = 'Stop'
-          $PSNativeCommandUseErrorActionPreference = $true
-          $recordRoot = Join-Path $env:RUNNER_TEMP 'recipient-record'
-          $sourceRoot = Join-Path $env:RUNNER_TEMP 'recipient-src'
-          Expand-Archive -LiteralPath (Join-Path $env:RUNNER_TEMP 'candidate-materials.zip') -DestinationPath $recordRoot
-          $records = @(Get-ChildItem -LiteralPath $recordRoot -Directory)
-          if ($records.Count -ne 1) { throw '候補ZIPに単一のrecordが必要である' }
-          $record = $records[0].FullName
-          New-Item -Path $sourceRoot -ItemType Directory | Out-Null
-          python -c 'import sys, tarfile; tarfile.open(sys.argv[1]).extractall(sys.argv[2], filter="data")' `
-            (Join-Path $record 'application/markup-diff-review-source.tar') $sourceRoot
-          Set-Location (Join-Path $sourceRoot 'markup-diff-review')
-          if (Test-Path -LiteralPath '.git') { throw '受領者のソースはGit checkoutを必要としない' }
-          uv sync --locked --dev
-          uv run --locked python bin/distribution_materials.py --verify-record $record
-
-          # Restore the pinned-source cache using only the verified materials.
-          $ledger = Get-Content -LiteralPath (Join-Path $record 'ledger.json') -Raw | ConvertFrom-Json
-          foreach ($asset in $ledger.assets) {
-            $destination = Join-Path 'build/distribution-cache' $asset.sha256
-            New-Item -Path $destination -ItemType Directory -Force | Out-Null
-            Copy-Item -LiteralPath (Join-Path $record "sources/$($asset.filename)") -Destination $destination
-          }
-          uv run --locked python bin/distribution_materials.py --verify-assets
-          .\bin\prepare-asciidoctor-runtime.ps1
-          .\bin\check-bundled-runtime.ps1 (Join-Path $record 'artifacts/markup-diff-review-windows-x64.exe')
-
-          $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
-          $installPath = & $vswhere -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
-          if (-not $installPath) { throw 'Visual Studio C++ x64 tools were not found' }
-          Import-Module (Join-Path $installPath 'Common7\Tools\Microsoft.VisualStudio.DevShell.dll')
-          Enter-VsDevShell -VsInstallPath $installPath -SkipAutomaticLocation -DevCmdArguments '-arch=x64 -host_arch=x64'
-          $sdk = $env:WindowsSDKVersion.TrimEnd('\')
-          uv run --locked python bin/relink_windows.py --sdk $sdk
-          Get-Content -LiteralPath 'build/relink-windows/report.json' -Raw

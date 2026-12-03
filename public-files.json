@@ -10,7 +10,7 @@
     },
     ".github/workflows/windows-tests.yml": {
       "mode": 420,
-      "sha256": "bd9e2956a928620ae466fc14d29b95b5707d676f19ecf33883b98a53c418a729"
+      "sha256": "d2c979737b44e873965e24e99ce9c774d0bc9372c79e69a537fd51940913d1d5"
     },
     ".gitignore": {
       "mode": 420,
@@ -22,7 +22,7 @@
     },
     "README.adoc": {
       "mode": 420,
-      "sha256": "89813189bd282053f7b9216fb9eabf61c757a4fadfe104121f8212d77735b65b"
+      "sha256": "397cd3fe27d10ef0a1f32ec5536130df2bedf429aced3c60e7a9ae4d9fe74fb3"
     },
     "antora/antora-playbook.yml": {
       "mode": 420,
@@ -146,31 +146,31 @@
     },
     "docs/distribution/recipient-guide.md": {
       "mode": 420,
-      "sha256": "da704491b4c8d116b6c8efd7341f62e048ffeef9c2143a6315ea0b7eed37716c"
+      "sha256": "2a91bcdc702bf063bfa4cbc5377b550a9509e6aa5a798feda1ccc7f38b7b89a7"
     },
     "docs/distribution/recipient-terms.md": {
       "mode": 420,
-      "sha256": "df2a4b5405e4ffa489873fe4cdb15c0d14e327d750f05a1f3fde20d9d098705a"
+      "sha256": "4e997c90f5634242e7ed5f5e38987a5386483ddd35bc81b6d511492ec5ea0b77"
     },
     "docs/distribution/windows-x64.json": {
       "mode": 420,
-      "sha256": "219eb37622bef1c52e537adb6f68b20e0da9129f03567f0c9cc0f5dabbb24c7a"
+      "sha256": "372161704997f10e63d3cce2a86f89f015cc0bb7996d902f790feebafe100f58"
     },
     "docs/history.adoc": {
       "mode": 420,
-      "sha256": "c0633aa4b3468fc4d840085623dc974605e106d4862d7441e92a0a9cece3cf15"
+      "sha256": "aa6058ba5d74d1bda855e2457b1172879edebdbff948ce26a4e13d99707d55b9"
     },
     "docs/oss-inventory.adoc": {
       "mode": 420,
-      "sha256": "ac920a0b33195f23b32175b20ff865111949607ff8177186a39fedf89805ef81"
+      "sha256": "35ad0aea934f4d4b92701c4a3ff1d5bf2bfb724fb0b3bc6b2b8a297185ad291c"
     },
     "docs/oss-metadata.json": {
       "mode": 420,
-      "sha256": "678a3587504d4045d3967f529dcb347fd6775c28c65ae1867720688fbe25cf2f"
+      "sha256": "f78c2753bac8dfdbfabc1baf141edacf803d2087afc9443d650868a0442c1b5e"
     },
     "docs/specs.adoc": {
       "mode": 420,
-      "sha256": "1ad2803695abc93920c73cc98549f36e2a2fb786a1c1c22e745799471c25891c"
+      "sha256": "8d5c6f83686dd78ff631e7753052a1f35da0e4265704a925be64af15984381f3"
     },
     "msix/AppxManifest.template.xml": {
       "mode": 420,

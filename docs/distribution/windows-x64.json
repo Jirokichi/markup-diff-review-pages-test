@@ -74,7 +74,7 @@
       "pyinstaller>=6.0.0"
     ],
     "files": {
-      ".github/workflows/windows-tests.yml": "bd9e2956a928620ae466fc14d29b95b5707d676f19ecf33883b98a53c418a729",
+      ".github/workflows/windows-tests.yml": "d2c979737b44e873965e24e99ce9c774d0bc9372c79e69a537fd51940913d1d5",
       "bin/build-exe.ps1": "d1df28bff5a12635cf42909b698463700d58d03d840c1c6e9acd98d2498ba169",
       "bin/build-msix.ps1": "013c5c2c15ae89a86a61041585f2a7ab4f6574852b8e8dfee005b1a078dade7a",
       "bin/prepare-asciidoctor-runtime.ps1": "5443791884c779d9f035a02dfc3bf0918046a06daf969bfaed3c42f88bbe382d",
@@ -96,8 +96,8 @@
       "docs/distribution/pydantic-core-Cargo.lock": "c3c27fc600d7dafd149229c6501271dbc5f6b4f7b1bfa116b32e77217c2b5038",
       "docs/distribution/pydantic-core-rust-policy.json": "f806bc824fd5ec4ca2ceaa4b3b2295e45c9c0f2bfe17a5c352631667c120ab29",
       "docs/distribution/rebuild-windows.md": "805c24253db41e300a9cc5b4713365afad3ddd2390d6d4089924582671bd16e3",
-      "docs/distribution/recipient-guide.md": "da704491b4c8d116b6c8efd7341f62e048ffeef9c2143a6315ea0b7eed37716c",
-      "docs/distribution/recipient-terms.md": "df2a4b5405e4ffa489873fe4cdb15c0d14e327d750f05a1f3fde20d9d098705a"
+      "docs/distribution/recipient-guide.md": "2a91bcdc702bf063bfa4cbc5377b550a9509e6aa5a798feda1ccc7f38b7b89a7",
+      "docs/distribution/recipient-terms.md": "4e997c90f5634242e7ed5f5e38987a5386483ddd35bc81b6d511492ec5ea0b77"
     },
     "notices": {
       "src/markup_diff_review/licenses/annotated-doc/00-LICENSE": "fff170779a6acbf65abdb405c087f1cee1786691e4a96a4034517e4a504a0cdf",

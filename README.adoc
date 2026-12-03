@@ -6,19 +6,18 @@
 
 == 状態と問い合わせ
 
-v1.0.0の配布準備中である。初回の対象はWindows x64 exeと対応資料ZIPとし、最終構成・配布条件を確認してから同じReleaseで提供する。公開時の問い合わせ窓口はこのリポジトリのGitHub Issuesとする。ローカル準備中は公開窓口未設置である。更新・問い合わせ・配布判断は``jirokichi``が担当し、配布済み各版のexe・対応資料ZIP・対応記録は原則削除・上書きせず保持する。
+v1.0.0はGitHub Releaseでソースを配布する。公開時の問い合わせ窓口はこのリポジトリのGitHub Issuesとする。ローカル準備中は公開窓口未設置である。更新・問い合わせ・配布判断は``jirokichi``が担当し、配布済み各版のソースと対応記録は原則削除・上書きせず保持する。
 
 == 起動
 
-Python 3.12以上とuvを用意し、リポジトリルートで実行する。
+GitHub ReleaseからSource code (zip)を取得し、展開する。Python 3.12以上とuvを用意し、``pyproject.toml``のあるフォルダーで実行する。
 
 [source,bash]
 ----
-uv sync --locked --dev
-uv run markup-diff-review
+uv run --locked --no-dev markup-diff-review
 ----
 
-ブラウザで``http://localhost:8765``を開く。文書・コメントDB・利用者のローカルパスを外部サービスへ送信せず、同一端末・同一OSユーザーにつき1つだけ起動する。ソース実行はCtrl+C、Windows exeはタスクトレイの「終了」で停止する。
+ブラウザで``http://localhost:8765``を開く。文書・コメントDB・利用者のローカルパスを外部サービスへ送信せず、同一端末・同一OSユーザーにつき1つだけ起動する。起動した端末でCtrl+Cを押すと停止する。
 
 == 比較とレビュー
 
@@ -26,7 +25,7 @@ uv run markup-diff-review
 * Git管理の文書: ``.adoc``、``.md``、``.markdown``の未コミット変更をHEADと比較する。
 * Gitの2リビジョン: branch・tag・commit間で直接変更された文書を比較する。
 
-Gitを使う方式はGit 2.30.0以上とローカルに存在する対象commitを前提とする。Gitがなくても生成済みHTMLは比較できる。AsciiDocの比較は文書変換ランタイムも準備する。
+Gitを使う方式はGit 2.30.0以上とローカルに存在する対象commitを前提とする。Gitがなくても生成済みHTMLは比較できる。AsciiDocを比較する場合は、Node.jsとnpmを用意し、起動前に文書変換ランタイムを準備する。
 
 [source,bash]
 ----
@@ -41,16 +40,19 @@ Gitを使う方式はGit 2.30.0以上とローカルに存在する対象commit�
 AsciiDoc単体変換はAntoraのUI・resource ID参照を再現しない。2リビジョン比較ではinclude先や画像だけの変更による参照元文書の自動検出を行わない。変換エラーを変更なしと扱わない。仕様の概要は link:docs/specs.adoc[比較対象と制約] を参照する。
 
 [[bundled-content]]
-== 同梱内容
+== ライセンスと通知
 
-配布用実行ファイルはPython・Node.js・Asciidoctor.jsと必要なアプリ依存を含み、利用者によるそれらの導入を必要としない。Gitは別途用意する。画面右上の「OSSライセンス」から、ローカルに含めた名称・版・原文通知を確認できる。
+ソースには、本体のMIT許諾本文と第三者ソフトウェアの通知を含める。Pythonと依存パッケージは利用者の端末で各配布元から取得する。画面右上の「OSSライセンス」から、ローカルに含めた名称・版・原文通知を確認できる。
 
-対応ソース、追加patch、通知、再ビルド・再リンク手順は対応資料ZIPへ含める。案内は link:docs/distribution/recipient-guide.md[配布資料の案内] と link:docs/distribution/recipient-terms.md[利用条件]、再構築は link:docs/distribution/rebuild-windows.md[Windows再ビルド手順] を参照する。候補台帳の整合性検査だけで正式配布承認済みとは扱わない。
+ソースの取得方法とライセンスは link:docs/distribution/recipient-guide.md[配布案内] と link:docs/distribution/recipient-terms.md[利用条件] を参照する。WindowsでEXEを自分で作る場合の詳細は link:docs/distribution/rebuild-windows.md[Windows再ビルド手順] を参照する。
 
-== 検証とビルド
+== 開発用の検証と任意のビルド
+
+ソースの実行環境を設定済みの場合も、この節のテストやビルドには開発用の依存を用意する。Windowsで作成したEXEはタスクトレイの「終了」で停止する。
 
 [source,bash]
 ----
+uv sync --locked --dev
 uv run playwright install chromium
 ./bin/lint.sh
 # Windowsでは .\bin\lint.ps1
@@ -64,6 +66,6 @@ uv build
 
 公開用のソース集合・hash・Git metadataは``uv run python bin/public_source_checks.py``で確認する。GitHubのcheckoutでは``--repository-url https://github.com/<owner>/<repository>``へ実際の公開先を指定する。公開用Gitには実際の公開アカウントから取得したnoreplyメールを設定する。
 
-手動CIはWindows/macOSで依存同期・lint・pytest・ビルドを行う。認証が必要な内部管理サービスを前提としない。配布用成果物の提供は、対象commit・対応資料と条件を確認したうえで行う。
+手動CIはWindows/macOSで依存同期・lint・pytest・ビルドを行う。Windowsでは対象commitのソースをZIPとして展開し、開発用依存を入れる前の起動も検証する。ビルド結果はCIの中で検証する。
 
 PrivateリポジトリでWindowsの手動CIを実行するとき、``collect_distribution_candidate``を指定すると、監査用のexe、構成証跡、再リンク証跡、対応資料を1つのZIPとして1日間保管する。取得後は候補のmanifestでhashを照合する。

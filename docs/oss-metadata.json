@@ -11,12 +11,6 @@
         "official_url": "https://github.com/actions/setup-python",
         "source": "https://github.com/actions/setup-python/tree/v5"
       }
-    },
-    "actions/upload-artifact": {
-      "v7": {
-        "official_url": "https://github.com/actions/upload-artifact",
-        "source": "https://github.com/actions/upload-artifact/tree/v7"
-      }
     }
   },
   "build_backends": {
