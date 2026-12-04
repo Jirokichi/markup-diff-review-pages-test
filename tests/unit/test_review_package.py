@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 from pathlib import Path
 import zipfile
 
@@ -143,3 +144,33 @@ def test_adr_sc_036_rejects_unsafe_entries_without_partial_archive(
             files={"index.html": b"replacement"},
         )
     assert destination.read_bytes() == b"existing archive"
+
+
+@pytest.mark.scenario("ADR-SC-052")
+def test_adr_sc_052_preserves_destination_created_during_export(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """ADR-SC-052: ZIPの完成直前に出力先を取得した別の書き込みを保護する。"""
+    destination = tmp_path / "review.zip"
+    link = os.link
+
+    def create_competing_file(temporary_path: Path, target: Path) -> None:
+        """一時ZIPの確定時に出力先を作成して実際のリンク作成を呼ぶ。"""
+        with zipfile.ZipFile(temporary_path) as archive:
+            assert archive.testzip() is None
+        target.write_bytes(b"concurrent output")
+        link(temporary_path, target)
+
+    monkeypatch.setattr(os, "link", create_competing_file)
+    with pytest.raises(ReviewPackageError, match="destination already exists"):
+        write_review_package(
+            destination,
+            comparison_id="cmp_race",
+            created_at="2026-09-12T01:02:03Z",
+            comparison_mode="generated_sites",
+            comparison_metadata={},
+            pages=(),
+            files={"index.html": b"review"},
+        )
+    assert destination.read_bytes() == b"concurrent output"
+    assert list(tmp_path.iterdir()) == [destination]

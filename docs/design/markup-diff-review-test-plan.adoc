@@ -56,6 +56,12 @@ ADR-SC-048: 元HTMLが変更されてもOSS画面から同じ比較結果へ戻�
 
 実装: link:../../tests/e2e/test_oss_license_ui.py[tests/e2e/test_oss_license_ui.py] `test_adr_sc_048_e2e_returns_to_existing_result`
 
+== ADR-SC-053: test_adr_sc_053_e2e_preview_uses_actual_base_and_head
+
+ADR-SC-053: 分岐した実コミットを比較し、サブパスの表示・操作・画像を確認する。
+
+実装: link:../../tests/e2e/test_pr_pages_preview.py[tests/e2e/test_pr_pages_preview.py] `test_adr_sc_053_e2e_preview_uses_actual_base_and_head`
+
 == ADR-SC-051: test_adr_sc_051_e2e_settings_navigation_and_persistence
 
 ADR-SC-051: 比較前の入力・形式4通り・保存と狭い画面を確認する。
@@ -392,6 +398,12 @@ ADR-SC-037: 展開したZIPで元画面3種と差分詳細を往復できる。
 
 実装: link:../../tests/e2e/test_web_ui.py[tests/e2e/test_web_ui.py] `test_adr_sc_037_e2e_navigates_exported_original_views_offline`
 
+== ADR-SC-052: test_adr_sc_052_e2e_opens_cli_export_offline
+
+ADR-SC-052: 起動中のWeb UIと同じ差分・保存済みコメントをCLI版で操作する。
+
+実装: link:../../tests/e2e/test_web_ui.py[tests/e2e/test_web_ui.py] `test_adr_sc_052_e2e_opens_cli_export_offline`
+
 == ADR-SC-024: test_adr_sc_024_packaged_native_tray
 
 ADR-SC-024: 実配布物のShell UI、関連付け起動、描画、復元と正常終了を確認する。
@@ -649,6 +661,24 @@ ADR-SC-008: GUI exeで標準出力が無い場合は起動メッセージ表示�
 ADR-SC-008: GUI exeの未処理起動失敗をログファイルへ記録することを検証する。
 
 実装: link:../../tests/unit/test_cli.py[tests/unit/test_cli.py] `test_adr_sc_008_logs_unhandled_startup_error`
+
+== ADR-SC-052: test_adr_sc_052_cli_exports_all_comparison_modes
+
+ADR-SC-052: 3比較方式と正常な空結果をサーバーなしでZIPへ保存する。
+
+実装: link:../../tests/unit/test_cli.py[tests/unit/test_cli.py] `test_adr_sc_052_cli_exports_all_comparison_modes`
+
+== ADR-SC-052: test_adr_sc_052_cli_rejects_invalid_export_arguments
+
+ADR-SC-052: 比較引数の不足・競合を標準エラーへ報告する。
+
+実装: link:../../tests/unit/test_cli.py[tests/unit/test_cli.py] `test_adr_sc_052_cli_rejects_invalid_export_arguments`
+
+== ADR-SC-052: test_adr_sc_052_cli_reports_failed_exports
+
+ADR-SC-052: 既存ファイルを保持し、書き込み途中の失敗で一時ZIPを消す。
+
+実装: link:../../tests/unit/test_cli.py[tests/unit/test_cli.py] `test_adr_sc_052_cli_reports_failed_exports`
 
 == ADR-SC-038: test_adr_sc_038_structures_unknown_failure_without_private_message
 
@@ -1256,6 +1286,24 @@ ADR-SC-048: 同梱通知の整合性、比較なしの表示、HTML非実行を�
 
 実装: link:../../tests/unit/test_oss_licenses.py[tests/unit/test_oss_licenses.py] `test_adr_sc_048_licenses_are_current_and_safe`
 
+== ADR-SC-053: test_adr_sc_053_checks_public_settings
+
+ADR-SC-053: リポジトリ・Pages・既定ブランチの公開条件が揃う場合だけ進む。
+
+実装: link:../../tests/unit/test_pr_document_previews.py[tests/unit/test_pr_document_previews.py] `test_adr_sc_053_checks_public_settings`
+
+== ADR-SC-053: test_adr_sc_053_reconciles_all_live_previews
+
+ADR-SC-053: fork、競合する更新、クローズ、古い実行と既存サイトを照合する。
+
+実装: link:../../tests/unit/test_pr_document_previews.py[tests/unit/test_pr_document_previews.py] `test_adr_sc_053_reconciles_all_live_previews`
+
+== ADR-SC-053: test_adr_sc_053_rejects_unpublishable_package
+
+ADR-SC-053: 予期しないファイル、異なるSHA、能動SVGを公開しない。
+
+実装: link:../../tests/unit/test_pr_document_previews.py[tests/unit/test_pr_document_previews.py] `test_adr_sc_053_rejects_unpublishable_package`
+
 == ADR-SC-005: test_adr_sc_005_saves_lists_and_resolves_comments
 
 ADR-SC-005: コメント保存、再取得、resolved切り替えを検証する。
@@ -1297,6 +1345,12 @@ ADR-SC-036: 保存形式と各ファイル・全体ハッシュを検証でき�
 ADR-SC-036: 危険な内部パスを拒否し不完全なZIPを残さない。
 
 実装: link:../../tests/unit/test_review_package.py[tests/unit/test_review_package.py] `test_adr_sc_036_rejects_unsafe_entries_without_partial_archive`
+
+== ADR-SC-052: test_adr_sc_052_preserves_destination_created_during_export
+
+ADR-SC-052: ZIPの完成直前に出力先を取得した別の書き込みを保護する。
+
+実装: link:../../tests/unit/test_review_package.py[tests/unit/test_review_package.py] `test_adr_sc_052_preserves_destination_created_during_export`
 
 == ADR-SC-037: test_adr_sc_037_sanitizes_original_html_and_copies_local_assets
 

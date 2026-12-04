@@ -4,8 +4,9 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 from pathlib import Path, PurePosixPath
-import secrets
+from tempfile import NamedTemporaryFile
 from typing import Mapping, Sequence
 import zipfile
 
@@ -15,6 +16,14 @@ MANIFEST_PATH = "manifest.json"
 
 class ReviewPackageError(ValueError):
     """レビュー用パッケージの入力または書き出しエラーを表す。"""
+
+
+def check_review_package_destination(destination: Path) -> None:
+    """destinationのファイル、ディレクトリ、シンボリックリンクを上書きから守る。"""
+    if os.path.lexists(destination):
+        raise ReviewPackageError(
+            f"review package destination already exists: {destination}"
+        )
 
 
 def write_review_package(
@@ -53,8 +62,7 @@ def write_review_package(
         raise ReviewPackageError("comparison_mode must not be empty")
     if not files:
         raise ReviewPackageError("review package files must not be empty")
-    if destination.exists():
-        raise ReviewPackageError("review package destination already exists")
+    check_review_package_destination(destination)
 
     normalized_files = _validated_files(files)
     manifest = _build_manifest(
@@ -76,23 +84,32 @@ def write_review_package(
     )
 
     destination.parent.mkdir(parents=True, exist_ok=True)
-    temporary_path = destination.with_name(
-        f".{destination.name}.{secrets.token_hex(8)}.tmp"
+    temporary_file = NamedTemporaryFile(
+        dir=destination.parent, prefix=".review-package-", suffix=".tmp", delete=False
     )
+    temporary_path = Path(temporary_file.name)
     try:
-        with zipfile.ZipFile(
-            temporary_path,
-            mode="w",
-            compression=zipfile.ZIP_DEFLATED,
-            compresslevel=9,
-        ) as archive:
+        with (
+            temporary_file,
+            zipfile.ZipFile(
+                temporary_file,
+                mode="w",
+                compression=zipfile.ZIP_DEFLATED,
+                compresslevel=9,
+            ) as archive,
+        ):
             for path, content in normalized_files.items():
                 archive.writestr(_zip_info(path), content)
             archive.writestr(_zip_info(MANIFEST_PATH), manifest_bytes)
-        temporary_path.replace(destination)
-    except Exception:
+        # 完成名の作成を原子的に行い、同時出力が先に作ったZIPを上書きしない。
+        try:
+            os.link(temporary_path, destination)
+        except FileExistsError as exc:
+            raise ReviewPackageError(
+                f"review package destination already exists: {destination}"
+            ) from exc
+    finally:
         temporary_path.unlink(missing_ok=True)
-        raise
     return manifest
 
 

@@ -1,5 +1,6 @@
 """Markup Diff ReviewのCLI起動を検証するテストである。"""
 
+import json
 import logging
 import os
 from pathlib import Path
@@ -7,6 +8,7 @@ import shutil
 import subprocess
 from types import SimpleNamespace
 from typing import Any
+import zipfile
 
 import pytest
 import typer
@@ -753,6 +755,186 @@ def test_adr_sc_008_logs_unhandled_startup_error(
     log_text = (tmp_path / "markup-diff-review.log").read_text(encoding="utf-8")
     assert "Markup Diff Review startup failed" in log_text
     assert "RuntimeError: startup boom" in log_text
+
+
+@pytest.mark.scenario("ADR-SC-052")
+@pytest.mark.parametrize(
+    ("mode", "empty"),
+    [
+        ("generated_sites", False),
+        ("git_asciidoc", False),
+        ("git_revisions", False),
+        ("git_revisions", True),
+    ],
+)
+def test_adr_sc_052_cli_exports_all_comparison_modes(
+    mode: str, empty: bool, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """ADR-SC-052: 3比較方式と正常な空結果をサーバーなしでZIPへ保存する。"""
+
+    def unexpected_web_start(*_args: object, **_kwargs: object) -> None:
+        """Webサービスの起動や排他ロック取得を検出したら失敗させる。"""
+        pytest.fail("ZIP export attempted to start the web service")
+
+    monkeypatch.setattr(cli_module, "run_server", unexpected_web_start)
+    monkeypatch.setattr(cli_module, "WebServiceInstanceLock", unexpected_web_start)
+    if mode == "generated_sites":
+        expected_page = "guide.html"
+        old_site, new_site = tmp_path / "old", tmp_path / "new"
+        for root, body in ((old_site, "Before"), (new_site, "After")):
+            root.mkdir()
+            (root / "guide.html").write_text(
+                f'<article class="doc"><p>{body}</p></article>', encoding="utf-8"
+            )
+        inputs = [str(old_site), str(new_site)]
+    else:
+        expected_page = "guide.md.html"
+        if shutil.which("git") is None:
+            pytest.skip("Git比較の検証にはgitが必要である。")
+
+        def git(*args: str) -> None:
+            """argsで指定された操作を合成リポジトリ内で実行する。"""
+            subprocess.run(
+                [
+                    "git",
+                    "-C",
+                    str(tmp_path),
+                    "-c",
+                    "user.name=Reviewer",
+                    "-c",
+                    "user.email=reviewer@example.invalid",
+                    *args,
+                ],
+                check=True,
+                capture_output=True,
+            )
+
+        git("init")
+        document = tmp_path / "guide.md"
+        document.write_text("# Guide\n\nBefore\n", encoding="utf-8")
+        git("add", document.name)
+        git("commit", "-m", "Before")
+        git("tag", "before-review")
+        document.write_text("# Guide\n\nAfter\n", encoding="utf-8")
+        if mode == "git_asciidoc":
+            inputs = ["--document-file", str(document)]
+        else:
+            git("add", document.name)
+            git("commit", "-m", "After")
+            inputs = [
+                "--git-repository",
+                str(tmp_path),
+                "--before-ref",
+                "HEAD" if empty else "before-review",
+                "--after-ref",
+                "HEAD",
+            ]
+
+    destination = tmp_path / "output" / "review.zip"
+    result = CliRunner().invoke(
+        _cli_app(),
+        [
+            *inputs,
+            "--db",
+            str(tmp_path / "review.sqlite3"),
+            "--log-file",
+            str(tmp_path / "review.log"),
+            "--export-zip",
+            str(destination),
+        ],
+    )
+    assert result.exit_code == 0, result.output
+    assert result.stderr == ""
+    assert str(destination) in result.stdout
+    with zipfile.ZipFile(destination) as archive:
+        assert archive.testzip() is None
+        assert "index.html" in archive.namelist()
+        manifest = json.loads(archive.read("manifest.json"))
+        assert manifest["comparison"]["mode"] == mode
+        assert [row["page_path"] for row in manifest["pages"]] == (
+            [] if empty else [expected_page]
+        )
+        if not empty:
+            assert manifest["pages"][0]["status"] == "modified"
+            assert (
+                manifest["pages"][0]["original_pages"]["compare"] in archive.namelist()
+            )
+
+
+@pytest.mark.scenario("ADR-SC-052")
+@pytest.mark.parametrize(
+    ("inputs", "message"),
+    [
+        ([], "requires one comparison input"),
+        (["old"], "must be specified together"),
+        (
+            ["--git-repository", "repository", "--before-ref", "HEAD"],
+            "must be specified together",
+        ),
+        (["old", "new", "--document-file", "guide.md"], "cannot be combined"),
+        (["old", "new", "--host", "127.0.0.1"], "cannot be combined"),
+        (["old", "new", "--port", "8765"], "cannot be combined"),
+        (["old", "new", "--no-open-browser"], "cannot be combined"),
+        (["old", "new", "--check-runtime"], "cannot be combined with diagnostics"),
+    ],
+)
+def test_adr_sc_052_cli_rejects_invalid_export_arguments(
+    inputs: list[str], message: str, tmp_path: Path
+) -> None:
+    """ADR-SC-052: 比較引数の不足・競合を標準エラーへ報告する。"""
+    destination = tmp_path / "review.zip"
+    result = CliRunner().invoke(_cli_app(), [*inputs, "--export-zip", str(destination)])
+    assert result.exit_code != 0
+    assert message in " ".join(unstyle(result.stderr).replace("│", " ").split())
+    assert not destination.exists()
+
+
+@pytest.mark.scenario("ADR-SC-052")
+def test_adr_sc_052_cli_reports_failed_exports(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """ADR-SC-052: 既存ファイルを保持し、書き込み途中の失敗で一時ZIPを消す。"""
+    old_site, new_site = tmp_path / "old", tmp_path / "new"
+    for root, body in ((old_site, "Before"), (new_site, "After")):
+        root.mkdir()
+        (root / "guide.html").write_text(
+            f'<article class="doc"><p>{body}</p></article>', encoding="utf-8"
+        )
+    destination = tmp_path / "review.zip"
+    db_path = tmp_path / "review.sqlite3"
+    args = [
+        str(old_site),
+        str(new_site),
+        "--db",
+        str(db_path),
+        "--log-file",
+        str(tmp_path / "review.log"),
+    ]
+    runner = CliRunner()
+    destination.write_bytes(b"existing archive")
+    existing = runner.invoke(_cli_app(), [*args, "--export-zip", str(destination)])
+    assert existing.exit_code == 1
+    assert "destination already exists" in existing.stderr
+    assert destination.read_bytes() == b"existing archive"
+
+    database_conflict = runner.invoke(_cli_app(), [*args, "--export-zip", str(db_path)])
+    assert database_conflict.exit_code == 1
+    assert "ログとDBとは別のパス" in database_conflict.stderr
+    assert not db_path.exists()
+
+    def fail_to_write(*_args: object, **_kwargs: object) -> None:
+        """一時ZIPを開いた後の書き込み失敗を再現する。"""
+        raise OSError("simulated write failure")
+
+    monkeypatch.setattr(zipfile.ZipFile, "writestr", fail_to_write)
+    failed_destination = tmp_path / "failed.zip"
+    failure = runner.invoke(
+        _cli_app(), [*args, "--export-zip", str(failed_destination)]
+    )
+    assert failure.exit_code == 1
+    assert "simulated write failure" in failure.stderr
+    assert not failed_destination.exists()
+    assert not list(tmp_path.glob(".review-package-*.tmp"))
 
 
 def _cli_app() -> typer.Typer:

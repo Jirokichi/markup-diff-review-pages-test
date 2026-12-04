@@ -11,7 +11,7 @@ import webbrowser
 import typer
 import uvicorn
 
-from markup_diff_review import __version__
+from markup_diff_review import __version__, settings_repository
 from markup_diff_review.asciidoctor_runtime import inspect_runtime
 from markup_diff_review.comparison_session import ComparisonSessionStore
 from markup_diff_review.git_comparison import prepare_git_comparison
@@ -27,12 +27,18 @@ from markup_diff_review.logging_config import (
     configure_file_logging,
     get_logger,
 )
+from markup_diff_review.review_package import (
+    ReviewPackageError,
+    check_review_package_destination,
+)
 from markup_diff_review.server import (
     DEFAULT_DB_PATH,
     DEFAULT_USER,
+    ComparisonMode,
     ReviewState,
     build_page_summaries,
     create_app,
+    export_comparison_to_path,
 )
 from markup_diff_review.single_instance import (
     WebServiceAlreadyRunningError,
@@ -70,6 +76,7 @@ def cli() -> None:
 
 
 def main(
+    context: typer.Context,
     old_site: Annotated[
         Path | None, typer.Argument(help="比較元のAntora出力フォルダー")
     ] = None,
@@ -155,10 +162,17 @@ def main(
             hidden=True,
         ),
     ] = False,
+    export_zip: Annotated[
+        Path | None,
+        typer.Option(
+            "--export-zip", help="ブラウザを起動せず閲覧専用ZIPを保存して終了"
+        ),
+    ] = None,
 ) -> None:
-    """ローカルWeb UI起動に必要な引数を受け取る。
+    """CLI引数を検証し、ローカルWeb UI起動、自己診断、またはZIP出力を実行する。
 
     Args:
+        context: 明示指定されたCLIオプションを判定するTyperコンテキスト。
         old_site: 比較元のAntora出力フォルダー。
         new_site: 比較先のAntora出力フォルダー。
         host: Web UIをbindするホスト。
@@ -175,7 +189,24 @@ def main(
         check_git: システムGitを自己診断して終了する場合はTrue。
         smoke_adoc: 配布成果物のGit比較smokeに使うAsciiDocファイル。
         smoke_revisions: 配布成果物の2リビジョン比較smokeを実行する場合はTrue。
+        export_zip: Webサービスを起動せず保存する閲覧専用ZIPの出力先。
     """
+    if export_zip is not None:
+        if check_runtime or check_git or smoke_adoc is not None or smoke_revisions:
+            raise typer.BadParameter(
+                "--export-zip cannot be combined with diagnostics."
+            )
+        if any(
+            source is not None and source.name == "COMMANDLINE"
+            for source in (
+                context.get_parameter_source(name)
+                for name in ("host", "port", "open_browser")
+            )
+        ):
+            raise typer.BadParameter(
+                "--export-zip cannot be combined with --host, --port "
+                "or --open-browser/--no-open-browser."
+            )
     if check_runtime:
         runtime = inspect_runtime()
         if should_use_windows_tray():
@@ -230,8 +261,33 @@ def main(
         raise typer.BadParameter(
             "old_site/new_site, --adoc-file and Git revision options cannot be combined."
         )
-    if adoc_file is not None or all(value is not None for value in revision_values):
+    if export_zip is not None and selected_sources == 0:
+        raise typer.BadParameter("--export-zip requires one comparison input.")
+    comparison_mode: ComparisonMode = "generated_sites"
+    if adoc_file is not None:
+        comparison_mode = "git_asciidoc"
+    elif git_repository is not None:
+        comparison_mode = "git_revisions"
+    if comparison_mode != "generated_sites":
         _require_git_for_cli()
+    # ZIP出力はWebサービスの単一起動ロックを取得する前に完了する。
+    if export_zip is not None:
+        _run_review_package_export(
+            export_zip,
+            state=ReviewState(
+                old_site=old_site,
+                new_site=new_site,
+                db_path=db_path,
+                user=user,
+                comparison_mode=comparison_mode,
+                adoc_file=adoc_file,
+                git_repository=git_repository,
+                before_ref=before_ref,
+                after_ref=after_ref,
+            ),
+            log_file=log_file,
+        )
+        return
     try:
         run_server(
             old_site=old_site,
@@ -267,6 +323,34 @@ def _require_git_for_cli() -> GitCapability:
     except RuntimeError as exc:
         raise typer.BadParameter(str(exc)) from exc
     return capability
+
+
+def _run_review_package_export(
+    destination: Path, *, state: ReviewState, log_file: Path
+) -> None:
+    """ZIP出力の実行結果をCLIの終了コードとメッセージへ変換する。
+
+    Args:
+        destination: --export-zipで指定された完成ZIPのパス。
+        state: 比較入力とコメントDBを含む条件。
+        log_file: 実行ログの保存先。
+    """
+    try:
+        destination = destination.expanduser()
+        check_review_package_destination(destination)
+        # ZIPと同じ名前をログやDBの初期化で先に作成しない。
+        if destination.resolve() in {
+            state.db_path.resolve(),
+            settings_repository.default_settings_path().resolve(),
+            log_file.expanduser().resolve(),
+        }:
+            raise ReviewPackageError("出力先にはログとDBとは別のパスを指定する。")
+        configure_file_logging(log_file)
+        export_comparison_to_path(destination, state)
+    except Exception as exc:
+        typer.echo(f"閲覧専用ZIPを作成できない: {exc}", err=True)
+        raise typer.Exit(code=1) from exc
+    _echo_if_console(f"Review package saved: {destination}")
 
 
 def run_server(

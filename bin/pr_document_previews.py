@@ -1,0 +1,460 @@
+"""公開PRの閲覧専用ZIPを検証し、Pagesへ渡す静的サイトを組み立てる。"""
+
+import hashlib
+import json
+import os
+import re
+import shutil
+import stat
+import subprocess
+import sys
+from dataclasses import dataclass
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from typing import Any
+from urllib.parse import quote
+from xml.etree import ElementTree
+from zipfile import BadZipFile, ZipFile
+
+_SHA = re.compile(r"[0-9a-f]{40}")
+_HASH = r"[0-9a-f]{64}"
+_PAGE = r"page-\d{4,}-[0-9a-f]{12}"
+_IMAGE = r"avif|gif|ico|jpe?g|png|svg|webp|apng|bmp"
+_RESOURCE = _IMAGE + r"|css|eot|mp3|mp4|ogg|otf|ttf|wav|webm|woff2?"
+_PACKAGE_PATH = re.compile(
+    rf"pages/{_PAGE}-(?:side-by-side|unified|original-compare)\.html"
+    rf"|original/(?:old|new)/{_PAGE}(?:-overlay)?\.html"
+    rf"|assets/images/{_HASH}\.(?:{_IMAGE})"
+    rf"|assets/original/{_HASH}\.(?:{_RESOURCE})"
+)
+_REQUIRED = {
+    "index.html",
+    "assets/favicon.png",
+    "assets/app.css",
+    "assets/original-overlay.css",
+    "assets/review-package.js",
+    "assets/review-package-original.js",
+}
+_PACKAGE_SIZE_LIMIT = 128 * 1024 * 1024
+_SVG_TAGS = set("""
+    svg g defs title desc metadata symbol use switch a view style image
+    path rect circle ellipse line polyline polygon text tspan textPath
+    linearGradient radialGradient stop pattern clipPath mask marker filter
+    feBlend feColorMatrix feComponentTransfer feComposite feConvolveMatrix
+    feDiffuseLighting feDisplacementMap feDistantLight feDropShadow feFlood
+    feFuncA feFuncB feFuncG feFuncR feGaussianBlur feImage feMerge feMergeNode
+    feMorphology feOffset fePointLight feSpecularLighting feSpotLight feTile
+    feTurbulence
+    """.split())
+_SVG_NAMESPACE = "{http://www.w3.org/2000/svg}"
+_SVG_LOCAL_REFERENCE = re.compile(rf"#[A-Za-z0-9_.:-]+|{_HASH}\.(?:{_IMAGE})")
+_CSS_URL = re.compile(r"url\(\s*(['\"]?)([^'\")]*?)\1\s*\)", re.IGNORECASE)
+
+
+@dataclass(frozen=True)
+class Pull:
+    """公開リポジトリのPR番号と比較する2つの実コミット。"""
+
+    number: int
+    base: str
+    head: str
+
+
+@dataclass(frozen=True)
+class Site:
+    """GitHub APIで公開を確認したリポジトリのPages配置先。"""
+
+    repository: str
+    revision: str
+    url: str
+
+
+def github(endpoint: str, *, paginate: bool = False) -> Any:
+    """固定ホストのAPIからendpointを取得し、必要に応じて全ページを返す。"""
+    pagination = ["--paginate", "--slurp"] if paginate else []
+    response = subprocess.run(
+        ["gh", "api", "--hostname", "github.com", *pagination, endpoint],
+        check=True,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        timeout=60,
+    )
+    return json.loads(response.stdout)
+
+
+def public_site(repository: str, revision: str) -> Site | None:
+    """repository、既定ブランチのrevision、Pages設定の公開条件を照合する。"""
+    if not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", repository):
+        return None
+    if not _SHA.fullmatch(revision):
+        return None
+    endpoint = f"repos/{repository}"
+    try:
+        repo = github(endpoint)
+        if repo["visibility"] != "public":
+            return None
+        branch = quote(repo["default_branch"], safe="")
+        if github(f"{endpoint}/branches/{branch}")["commit"]["sha"] != revision:
+            return None
+        pages = github(f"{endpoint}/pages")
+        url = pages["html_url"]
+        if (
+            pages.get("public") is not True
+            or pages.get("build_type") != "workflow"
+            or not re.fullmatch(r"https://[A-Za-z0-9.-]+(?:/[A-Za-z0-9._~/-]*)?", url)
+        ):
+            return None
+    except (subprocess.SubprocessError, KeyError, TypeError, ValueError):
+        return None
+    return Site(repository, revision, url.rstrip("/"))
+
+
+def public_pull(record: dict[str, Any], site: Site) -> Pull | None:
+    """recordから公開済みGitリポジトリの開いたPRとそのSHAを取り出す。"""
+    if record.get("state") != "open":
+        return None
+    base = record["base"]
+    head = record["head"]
+    base_repo = base.get("repo") or {}
+    head_repo = head.get("repo") or {}
+    if (
+        base_repo.get("full_name", "").casefold() != site.repository.casefold()
+        or base_repo.get("private") is not False
+        or head_repo.get("private") is not False
+        or head_repo.get("visibility", "public") != "public"
+    ):
+        return None
+    number = record["number"]
+    if (
+        type(number) is not int
+        or number < 1
+        or not _SHA.fullmatch(base["sha"])
+        or not _SHA.fullmatch(head["sha"])
+    ):
+        raise ValueError("Invalid PR number or commit returned by GitHub")
+    return Pull(number, base["sha"], head["sha"])
+
+
+def open_pulls(site: Site) -> dict[int, Pull]:
+    """siteの開いたPRをページ送りして、公開対象を番号で索引化する。"""
+    pages = github(
+        f"repos/{site.repository}/pulls?state=open&sort=created&direction=asc&per_page=100",
+        paginate=True,
+    )
+    return {
+        pull.number: pull
+        for page in pages
+        for row in page
+        if (pull := public_pull(row, site)) is not None
+    }
+
+
+def current_event_pull(
+    event: dict[str, Any], site: Site, live: dict[int, Pull]
+) -> Pull | None:
+    """eventの比較SHAを、siteのlive状態と一致するときだけ採用する。"""
+    row = event.get("pull_request")
+    if row is None:
+        return None
+    pull = public_pull(row, site)
+    return pull if pull and live.get(pull.number) == pull else None
+
+
+def snapshot(site: Site, pulls: dict[int, Pull]) -> str:
+    """siteとpullsの組を比較可能なSHA-256へ変換する。"""
+    rows = [(pr.number, pr.base, pr.head) for _, pr in sorted(pulls.items())]
+    return hashlib.sha256(
+        json.dumps([site.repository, site.revision, site.url, rows]).encode()
+    ).hexdigest()
+
+
+class _SvgTreeBuilder(ElementTree.TreeBuilder):
+    """外部スタイル指示、DTD、エンティティ定義を持つSVGを拒否する。"""
+
+    def pi(self, target: str, text: str | None) -> None:
+        """処理指示targetとtextの利用を拒否する。"""
+        raise ValueError("SVG processing instructions are not publishable")
+
+    def doctype(self, name: str, pubid: str | None, system: str | None) -> None:
+        """DOCTYPEのname、pubid、systemを指定したSVGを拒否する。"""
+        raise ValueError("SVG document types are not publishable")
+
+
+def validate_svg(content: bytes) -> None:
+    """直接表示できるSVGのcontentから能動要素と外部参照を拒否する。"""
+    parser = ElementTree.XMLParser(target=_SvgTreeBuilder())
+    root = ElementTree.fromstring(content, parser=parser)
+    if root.tag != _SVG_NAMESPACE + "svg":
+        raise ValueError("Invalid SVG document")
+    for element in root.iter():
+        name = element.tag.removeprefix(_SVG_NAMESPACE)
+        if name not in _SVG_TAGS:
+            raise ValueError("Unsupported SVG element")
+        values = list(element.attrib.values())
+        for attribute, value in element.attrib.items():
+            local = attribute.rsplit("}", 1)[-1].lower()
+            if local.startswith("on") or local in {"base", "src", "srcset"}:
+                raise ValueError("Active SVG attribute")
+            if local == "href" and not _SVG_LOCAL_REFERENCE.fullmatch(value.strip()):
+                raise ValueError("Nonlocal SVG reference")
+        if name == "style":
+            values.append("".join(element.itertext()))
+        for value in values:
+            # Local SVG paint servers and packaged image names are sufficient.
+            remainder = _CSS_URL.sub(
+                lambda match: "" if _SVG_LOCAL_REFERENCE.fullmatch(match[2]) else "@",
+                value,
+            )
+            if re.search(r"@|\\|url\s*\(", remainder, re.IGNORECASE):
+                raise ValueError("Unsupported SVG style or reference")
+
+
+def extract_package(bundle: Path, destination: Path, pull: Pull) -> None:
+    """bundleの比較元・比較先とファイルを検証し、隔離先destinationへ展開する。"""
+    manifest_path = "manifest.json"
+    with ZipFile(bundle) as archive:
+        entries = archive.infolist()
+        names = {entry.filename for entry in entries}
+        if (
+            len(entries) != len(names)
+            or not (_REQUIRED | {manifest_path}) <= names
+            or sum(entry.file_size for entry in entries) > _PACKAGE_SIZE_LIMIT
+        ):
+            raise ValueError("Invalid review ZIP file set or size")
+        for entry in entries:
+            if (
+                entry.orig_filename != entry.filename
+                or stat.S_IFMT(entry.external_attr >> 16) != stat.S_IFREG
+                or (
+                    entry.filename not in (_REQUIRED | {manifest_path})
+                    and not _PACKAGE_PATH.fullmatch(entry.filename)
+                )
+            ):
+                raise ValueError("Unexpected review ZIP entry")
+        manifest_content = archive.read(manifest_path)
+        manifest = json.loads(manifest_content)
+        comparison = manifest["comparison"]
+        if (
+            manifest["format_version"] != "1.0"
+            or comparison["mode"] != "git_revisions"
+            or comparison["before_ref"] != pull.base
+            or comparison["before_commit"] != pull.base
+            or comparison["after_ref"] != pull.head
+            or comparison["after_commit"] != pull.head
+            or any(page["comments"] != [] for page in manifest["pages"])
+        ):
+            raise ValueError("Review ZIP has unexpected comparison metadata")
+        records = manifest["files"]
+        files = {record["path"]: record for record in records}
+        if len(files) != len(records) or files.keys() != names - {manifest_path}:
+            raise ValueError("Review ZIP manifest has a different file set")
+        destination.mkdir()
+        for name, record in files.items():
+            content = archive.read(name)
+            digest = hashlib.sha256(content).hexdigest()
+            if record["size"] != len(content) or record["sha256"] != digest:
+                raise ValueError("Review ZIP entry does not match the manifest")
+            if name.startswith(("assets/images/", "assets/original/")):
+                if Path(name).stem != digest:
+                    raise ValueError("Asset name does not match its content hash")
+                if name.endswith(".svg"):
+                    validate_svg(content)
+            path = destination / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(content)
+        (destination / manifest_path).write_bytes(manifest_content)
+
+
+def make_package(cli: Path, remote: str, pull: Pull, scratch: Path) -> Path:
+    """固定cliでremoteのpullを比較し、scratchへ閲覧専用ZIPを生成する。"""
+    git_data = scratch / "git-data"
+    git_data.mkdir()
+    home = scratch / "home"
+    home.mkdir()
+    env = {
+        "PATH": os.environ["PATH"],
+        "HOME": str(home),
+        "XDG_CONFIG_HOME": str(home),
+        "LOCALAPPDATA": str(home),
+        "TMPDIR": str(scratch),
+        "TMP": str(scratch),
+        "TEMP": str(scratch),
+        "GIT_CONFIG_NOSYSTEM": "1",
+        "GIT_CONFIG_GLOBAL": os.devnull,
+        "GIT_TERMINAL_PROMPT": "0",
+    }
+    if os.name == "nt":
+        env["SYSTEMROOT"] = os.environ["SYSTEMROOT"]
+    subprocess.run(
+        ["git", "init", "--quiet", str(git_data)],
+        env=env,
+        check=True,
+        capture_output=True,
+    )
+    for kind, ref, expected in (
+        ("base", pull.base, pull.base),
+        ("head", f"refs/pull/{pull.number}/head", pull.head),
+    ):
+        target = f"refs/preview/{kind}"
+        subprocess.run(
+            [
+                "git",
+                "-C",
+                str(git_data),
+                "fetch",
+                "--quiet",
+                "--no-tags",
+                "--no-recurse-submodules",
+                "--depth=1",
+                remote,
+                f"{ref}:{target}",
+            ],
+            env=env,
+            check=True,
+            capture_output=True,
+            timeout=90,
+        )
+        resolved = subprocess.check_output(
+            ["git", "-C", str(git_data), "rev-parse", f"{target}^{{commit}}"],
+            env=env,
+            text=True,
+            stderr=subprocess.PIPE,
+            timeout=20,
+        ).strip()
+        if resolved != expected:
+            raise ValueError("Fetched PR commit no longer matches the snapshot")
+    bundle = scratch / "review.zip"
+    subprocess.run(
+        [
+            str(cli),
+            "--git-repository",
+            str(git_data),
+            "--before-ref",
+            pull.base,
+            "--after-ref",
+            pull.head,
+            "--db",
+            str(scratch / "empty.sqlite3"),
+            "--export-zip",
+            str(bundle),
+        ],
+        cwd=scratch,
+        env=env,
+        check=True,
+        capture_output=True,
+        timeout=180,
+    )
+    return bundle
+
+
+def assemble(
+    site: Site, pulls: dict[int, Pull], source: Path, destination: Path, cli: Path
+) -> list[str]:
+    """siteの信頼済みsourceとpullsを、固定cliでdestinationへ組み立てる。"""
+    if source.is_symlink() or (
+        source.exists()
+        and (not source.is_dir() or any(p.is_symlink() for p in source.rglob("*")))
+    ):
+        raise ValueError("Existing Pages source must be a directory of regular files")
+    if source.exists():
+        shutil.copytree(source, destination)
+    else:
+        destination.mkdir()
+    preview_root = destination / "pr"
+    preview_root.mkdir()
+    if not (destination / "index.html").exists():
+        (destination / "index.html").write_text(
+            '<!doctype html><html lang="en"><meta charset="utf-8">'
+            "<title>PR document previews</title><h1>PR document previews</h1></html>\n",
+            encoding="utf-8",
+        )
+
+    lines = []
+    for pull in sorted(pulls.values(), key=lambda pr: pr.number):
+        shas = f"base: {pull.base}, head: {pull.head}"
+        try:
+            with TemporaryDirectory(dir=destination.parent) as tmp:
+                scratch = Path(tmp)
+                bundle = make_package(
+                    cli, f"https://github.com/{site.repository}.git", pull, scratch
+                )
+                preview = scratch / "validated"
+                extract_package(bundle, preview, pull)
+                preview.rename(preview_root / str(pull.number))
+        except (
+            BadZipFile,
+            ElementTree.ParseError,
+            KeyError,
+            OSError,
+            subprocess.SubprocessError,
+            TypeError,
+            ValueError,
+        ) as exc:
+            print(
+                f"PR #{pull.number}: preview rejected ({type(exc).__name__})",
+                file=sys.stderr,
+            )
+            lines.append(f"- PR #{pull.number} validation failed ({shas})")
+        else:
+            url = f"{site.url}/pr/{pull.number}/"
+            lines.append(f"- PR #{pull.number} <{url}> ({shas})")
+    return lines
+
+
+def output(key: str, value: str) -> None:
+    """値valueをActions出力keyへ追加する。"""
+    with Path(os.environ["GITHUB_OUTPUT"]).open("a", encoding="utf-8") as stream:
+        stream.write(f"{key}={value}\n")
+
+
+def summary(*lines: str) -> None:
+    """Actionsサマリーへlinesを追記する。"""
+    with Path(os.environ["GITHUB_STEP_SUMMARY"]).open("a", encoding="utf-8") as stream:
+        stream.write("\n".join([*lines, ""]))
+
+
+def main(command: str) -> None:
+    """Actions用のcommandに従い、公開確認、サイト生成または再照合を実行する。"""
+    if command not in {"inspect", "build", "verify"}:
+        raise ValueError("Expected inspect, build or verify")
+    site = public_site(os.environ["GITHUB_REPOSITORY"], os.environ["WORKFLOW_COMMIT"])
+    if site is None:
+        summary(
+            "Skipped. Verify repository visibility, public Actions-based Pages and the default-branch revision."
+        )
+        return
+    if command == "inspect":
+        output("allowed", "true")
+        return
+
+    pulls = open_pulls(site)
+    state = snapshot(site, pulls)
+    if command == "verify":
+        if state == os.environ["EXPECTED_SNAPSHOT"]:
+            output("allowed", "true")
+        else:
+            summary(
+                "Skipped. Pages configuration or open PR revisions changed during the build."
+            )
+        return
+
+    event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_bytes())
+    pull = current_event_pull(event, site, pulls)
+    if pull is not None:
+        pulls[pull.number] = pull
+    workspace = Path(os.environ["GITHUB_WORKSPACE"])
+    site_dir = Path(os.environ["RUNNER_TEMP"]) / "document-preview-site"
+    lines = assemble(
+        site,
+        pulls,
+        workspace / "pages-site",
+        site_dir,
+        workspace / ".venv/bin/markup-diff-review",
+    )
+    summary("### PR previews for this Pages deployment", "", *lines)
+    output("snapshot", state)
+    output("artifact", f"github-pages-{int(os.environ['GITHUB_RUN_ATTEMPT'])}")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1])

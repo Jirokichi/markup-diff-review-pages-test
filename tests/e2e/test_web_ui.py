@@ -3,9 +3,13 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+import json
+import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
+import sys
 import threading
 from typing import Any, Literal, Protocol
 from urllib.parse import urlparse
@@ -22,6 +26,12 @@ from markup_diff_review.asciidoctor_runtime import (
     convert_asciidoc,
 )
 from markup_diff_review.comparison_session import ComparisonSession
+from markup_diff_review.models import ReviewSettings
+from markup_diff_review.repository import CommentRepository
+from markup_diff_review.single_instance import (
+    WebServiceInstanceLock,
+    default_web_service_lock_path,
+)
 
 SAMPLE_DIR = Path("sample") / "many-diffs"
 EDGE_CASE_FIXTURE_DIR = Path("tests") / "fixtures" / "asciidoc-edge-cases"
@@ -4932,6 +4942,130 @@ def test_adr_sc_037_e2e_navigates_exported_original_views_offline(
     expect(page.get_by_role("heading", name="元画面比較: review.html")).to_be_visible()
     expect(page.locator("[data-original-navigation-position]")).to_have_text("2 / 2")
     assert network_requests == []
+
+
+@pytest.mark.e2e
+@pytest.mark.scenario("ADR-SC-052")
+def test_adr_sc_052_e2e_opens_cli_export_offline(
+    page: Page, live_server: _LiveServer, tmp_path: Path
+) -> None:
+    """ADR-SC-052: 起動中のWeb UIと同じ差分・保存済みコメントをCLI版で操作する。"""
+    old_site, new_site = tmp_path / "old", tmp_path / "new"
+    for root, text in ((old_site, "従来"), (new_site, "更新")):
+        root.mkdir()
+        (root / "guide.html").write_text(
+            '<script>document.body.dataset.executed = "true";</script>'
+            '<article class="doc"><h1>手順</h1>'
+            f"<p>{text}の開始手順</p><p>変更なしの区切り</p>"
+            f"<p>{text}の終了手順</p></article>",
+            encoding="utf-8",
+        )
+    db_path = tmp_path / "review.sqlite3"
+    CommentRepository(db_path).save_review_settings(
+        ReviewSettings(detect_heading_number_changes=True)
+    )
+
+    page.goto(live_server.url)
+    page.get_by_label("変更前サイト").fill(str(old_site))
+    page.get_by_label("変更後サイト").fill(str(new_site))
+    page.get_by_label("コメントDB").fill(str(db_path))
+    page.get_by_role("button", name="比較").click()
+    expect(page.get_by_role("heading", name="ページ一覧")).to_be_visible(
+        timeout=COMPARISON_JOB_COMPLETION_TIMEOUT_MS
+    )
+    _page_link(page, "guide.html").click()
+    page.get_by_text("コメントを書く", exact=True).first.click()
+    page.get_by_placeholder("コメント").first.fill("CLIで閲覧する保存済みコメント")
+    page.get_by_role("button", name="保存").first.click()
+    comment = "CLIで閲覧する保存済みコメント"
+    expect(page.locator(".comment-body", has_text=comment)).to_be_visible()
+    page.get_by_role("link", name="ページ一覧").click()
+    with page.expect_download() as download_info:
+        page.get_by_role("button", name="閲覧専用ZIPを出力").click()
+    web_archive = tmp_path / "web.zip"
+    download_info.value.save_as(web_archive)
+
+    # 子プロセスの全体設定と単一起動ロックをテスト用の領域へ向ける。
+    runtime = tmp_path / "cli-runtime"
+    runtime.mkdir()
+    env = {
+        **os.environ,
+        "HOME": str(runtime),
+        "LOCALAPPDATA": str(runtime),
+        "XDG_CONFIG_HOME": str(runtime),
+        "TMPDIR": str(runtime),
+        "TMP": str(runtime),
+        "TEMP": str(runtime),
+    }
+    lock_directory = (
+        runtime / "Markup Diff Review" if sys.platform == "win32" else runtime
+    )
+    lock_path = lock_directory / default_web_service_lock_path().name
+    command = shutil.which("markup-diff-review")
+    assert command is not None
+    cli_archive = tmp_path / "cli.zip"
+    with WebServiceInstanceLock(lock_path):
+        result = subprocess.run(
+            [
+                command,
+                str(old_site),
+                str(new_site),
+                "--db",
+                str(db_path),
+                "--log-file",
+                str(tmp_path / "cli.log"),
+                "--export-zip",
+                str(cli_archive),
+            ],
+            env=env,
+            capture_output=True,
+            check=False,
+            encoding="utf-8",
+            timeout=30,
+        )
+    assert result.returncode == 0, result.stderr
+    expect(page.get_by_role("heading", name="ページ一覧")).to_be_visible()
+
+    extracted = tmp_path / "extracted"
+    with (
+        zipfile.ZipFile(web_archive) as web_zip,
+        zipfile.ZipFile(cli_archive) as cli_zip,
+    ):
+        web_manifest = json.loads(web_zip.read("manifest.json"))
+        cli_manifest = json.loads(cli_zip.read("manifest.json"))
+        for key in ("format_version", "comparison", "pages"):
+            assert cli_manifest[key] == web_manifest[key]
+        assert cli_manifest["comparison"]["review_settings"][
+            "detect_heading_number_changes"
+        ]
+        cli_zip.extractall(extracted)
+
+    remote_requests: list[str] = []
+
+    def record_remote_request(url: str) -> None:
+        """file URLでの閲覧中に発生したHTTP・HTTPS要求を記録する。"""
+        if url.startswith(("http://", "https://")):
+            remote_requests.append(url)
+
+    page.on("request", lambda request: record_remote_request(request.url))
+    page.goto((extracted / "index.html").resolve().as_uri())
+    expect(page.get_by_role("heading", name="閲覧専用レビュー")).to_be_visible()
+    _page_link(page, "guide.html").click()
+    expect(page.get_by_text(comment, exact=False)).to_be_visible()
+    page.get_by_role("link", name="統合表示", exact=True).click()
+    expect(page.locator(".diff-view-unified")).to_be_visible()
+    page.get_by_role("link", name="元画面比較", exact=True).click()
+    expect(page.get_by_text(comment, exact=False)).to_be_visible()
+    page.get_by_role("button", name="次へ", exact=True).click()
+    expect(page.locator("[data-original-navigation-position]")).to_have_text("2 / 2")
+    current_original = page.frame_locator('iframe[title="変更後の元画面"]')
+    expect(current_original.locator('[data-adr-diff-selected="true"]')).to_contain_text(
+        "更新の終了手順"
+    )
+    expect(current_original.locator("script")).to_have_count(0)
+    page.get_by_role("link", name="この差分の詳細を開く").click()
+    assert page.url.endswith("#diff-target-2")
+    assert remote_requests == []
 
 
 def _open_page_list(

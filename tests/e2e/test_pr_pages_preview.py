@@ -1,0 +1,109 @@
+"""公開用の閲覧専用ZIPをプロジェクトPages相当のサブパスで操作する。"""
+
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+import shutil
+import subprocess
+from threading import Thread
+
+from playwright.sync_api import Page, expect
+import pytest
+
+import pr_document_previews as preview
+
+
+def _git(repository: Path, *args: str) -> str:
+    """repositoryでテスト用のGit操作argsを実行する。"""
+    return subprocess.check_output(
+        ["git", "-C", str(repository), *args],
+        text=True,
+        stderr=subprocess.PIPE,
+        timeout=20,
+    ).strip()
+
+
+@pytest.mark.e2e
+@pytest.mark.scenario("ADR-SC-053")
+@pytest.mark.screen("ADR-UI-004")
+def test_adr_sc_053_e2e_preview_uses_actual_base_and_head(
+    page: Page, tmp_path: Path, e2e_artifact_dir: Path, browser_name: str
+) -> None:
+    """ADR-SC-053: 分岐した実コミットを比較し、サブパスの表示・操作・画像を確認する。"""
+    repository = tmp_path / "data"
+    repository.mkdir()
+    _git(repository, "init")
+    _git(repository, "config", "user.name", "Fixture Author")
+    _git(repository, "config", "user.email", "fixture@example.com")
+    doc = repository / "guide.md"
+
+    def commit(body: str, message: str) -> str:
+        """文書のbodyを画像付きで保存し、messageによるコミットのSHAを返す。"""
+        doc.write_text(
+            f"# Installation\n\n{body}\n\n![Diagram](figure.svg)\n",
+            encoding="utf-8",
+        )
+        _git(repository, "add", ".")
+        _git(repository, "commit", "-m", message)
+        return _git(repository, "rev-parse", "HEAD")
+
+    (repository / "figure.svg").write_text(
+        '<svg xmlns="http://www.w3.org/2000/svg" width="32" height="16">'
+        '<rect width="32" height="16" fill="#097"/></svg>',
+        encoding="utf-8",
+    )
+    ancestor = commit("Common introduction.", "common")
+    base = commit("Base branch prerequisites.", "base")
+    _git(repository, "switch", "--detach", ancestor)
+    head = commit("Fork branch procedure.", "fork")
+    _git(repository, "update-ref", "refs/pull/7/head", head)
+    pull = preview.Pull(7, base, head)
+    command = shutil.which("markup-diff-review")
+    assert command
+    scratch = tmp_path / "scratch"
+    scratch.mkdir()
+    bundle = preview.make_package(Path(command), repository.as_uri(), pull, scratch)
+    destination = tmp_path / "project" / "pr" / "7"
+    destination.parent.mkdir(parents=True)
+    preview.extract_package(bundle, destination, pull)
+
+    handler = partial(SimpleHTTPRequestHandler, directory=tmp_path)
+    with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
+        worker = Thread(target=server.serve_forever, daemon=True)
+        worker.start()
+        try:
+            origin = f"http://127.0.0.1:{server.server_port}"
+            url = f"{origin}/project/pr/7/"
+            response = page.goto(url)
+            assert response and response.ok
+            expect(page.get_by_role("heading", name="ページ一覧")).to_be_visible()
+            expect(page.get_by_text(base, exact=True).first).to_be_visible()
+            expect(page.get_by_text(head, exact=True).first).to_be_visible()
+            assert page.evaluate(
+                "Array.from(document.styleSheets).some(sheet => sheet.href?.endsWith('/assets/app.css'))"
+            )
+            page.get_by_role("link", name="guide.md.html", exact=True).click()
+            page.get_by_role("link", name="統合表示", exact=True).click()
+            expect(page.locator(".diff-view-unified")).to_be_visible()
+            page.get_by_role("link", name="元画面比較", exact=True).click()
+            old = page.frame_locator('iframe[title="変更前の元画面"]')
+            new = page.frame_locator('iframe[title="変更後の元画面"]')
+            expect(old.get_by_text("Base branch prerequisites.")).to_be_visible()
+            expect(new.get_by_text("Fork branch procedure.")).to_be_visible()
+            expect(new.get_by_role("img", name="Diagram")).to_have_js_property(
+                "naturalWidth", 32
+            )
+            page.get_by_role("button", name="先頭", exact=True).click()
+            expect(page.locator("[data-original-navigation-position]")).to_have_text(
+                "1 / 1"
+            )
+            assert page.url.startswith(url)
+            evidence = e2e_artifact_dir / "screenshots"
+            evidence.mkdir(exist_ok=True)
+            page.screenshot(
+                path=evidence
+                / f"adr-sc-053-adr-ui-004-pages-{browser_name}-1366x900.png"
+            )
+        finally:
+            server.shutdown()
+            worker.join(timeout=5)

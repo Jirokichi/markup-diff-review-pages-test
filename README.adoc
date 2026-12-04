@@ -37,7 +37,26 @@ Gitを使う方式はGit 2.30.0以上とローカルに存在する対象commit�
 
 画面で比較対象とコメントDBを指定して比較し、一覧から差分を開いてコメントする。全体設定で対象形式と差分検出設定を選択できる。「閲覧専用ZIPを出力」で出力したZIPは、展開して``index.html``を開くとアプリなしで閲覧できる。閲覧専用ZIPはコメントの編集と外部通信を提供しない。
 
+=== CLIから閲覧専用ZIPを保存する
+
+[source,bash]
+----
+uv run markup-diff-review old-site new-site --db review.sqlite3 --export-zip sites.zip
+uv run markup-diff-review --document-file docs/guide.adoc --export-zip document.zip
+uv run markup-diff-review --git-repository . --before-ref before-review --after-ref HEAD --export-zip revisions.zip
+----
+
+Webサーバーやブラウザを起動せず、比較から保存まで実行する。保存済みコメントを含めるには画面と同じ``--db``を指定する。出力先が既に存在する場合はエラーとなる。
+
 AsciiDoc単体変換はAntoraのUI・resource ID参照を再現しない。2リビジョン比較ではinclude先や画像だけの変更による参照元文書の自動検出を行わない。変換エラーを変更なしと扱わない。仕様の概要は link:docs/specs.adoc[比較対象と制約] を参照する。
+
+=== 公開PRの文書差分をGitHub Pagesで確認する
+
+公開用ソースに含まれる ``PR document previews`` workflowを公開リポジトリの既定ブランチへ反映し、Settings → Pages → Build and deploymentでSourceを ``GitHub Actions`` に設定し、HTTPSを有効にする。``github-pages`` environmentのデプロイ元には既定ブランチを許可する。既存サイトがある場合は、従来の信頼済みビルド出力をworkflowの組み立て処理へ渡し、このworkflowがまとめて配信する。静的サイトの既定入力は既定ブランチの ``pages-site/`` であり、``pr/`` はプレビュー用に予約する。
+
+PR作成・更新後、Actionsの実行サマリーに比較したbase/head SHAとプレビューのHTTPS URLが表示される。``pr/<PR番号>/`` で差分一覧・差分詳細・元画面比較を開ける。PRを閉じると次の正常なデプロイでそのURLが撤去される。``PR document previews`` の手動実行でも、開いているPRとサイトを再照合できる。
+
+実環境では、既存サイトを用意してから、base側にも独自変更があるPRとforkのPRを開く。ログインしていないブラウザで既存サイトと両プレビューを開き、SHA、画面切替、画像を確認する。一方のPRを更新・クローズした後に同じURLを再取得し、もう一方のプレビューと既存サイトが残ることを確認する。非公開環境では、Actionsの実行結果で生成とデプロイがスキップされたことを確認する。
 
 [[bundled-content]]
 == ライセンスと通知

@@ -6930,10 +6930,7 @@ def test_adr_sc_036_exports_in_worker_threads_with_one_site_scan(
 
     assert response.status_code == 200
     assert scan_count == 1
-    assert threadpool_functions == [
-        "_review_package_site_pages_and_summaries",
-        "_write_review_package_archive",
-    ]
+    assert threadpool_functions == ["export_review_package_to_path"]
 
 
 @pytest.mark.scenario("ADR-SC-036")

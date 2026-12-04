@@ -470,6 +470,10 @@ class PageSummary:
     git_change: GitChangeStatus | None = None
 
 
+class ReviewPackageInputError(ValueError):
+    """ZIPを生成できる比較結果が得られなかったことを表す。"""
+
+
 @dataclass(frozen=True, slots=True)
 class ReviewPackagePageView:
     """閲覧専用パッケージのページ一覧へ渡す表示情報である。"""
@@ -1972,30 +1976,7 @@ def create_app(
             git_capability=resolved_git_capability,
             settings_path=settings_repository.db_path,
         )
-        try:
-            export_review_settings = _application_settings(
-                state, migrate=True
-            ).review_settings
-            site_pages, pages = await run_in_threadpool(
-                _review_package_site_pages_and_summaries,
-                state,
-                review_settings=export_review_settings,
-            )
-        except (FileNotFoundError, NotADirectoryError, OSError) as exc:
-            raise HTTPException(
-                status_code=400,
-                detail=f"比較結果を読み取れません: {exc}",
-            ) from exc
-        if not pages:
-            raise HTTPException(
-                status_code=400,
-                detail="出力できる比較結果がありません。",
-            )
-
         comparison_id = f"cmp_{secrets.token_hex(16)}"
-        created_at = (
-            datetime.now(UTC).isoformat(timespec="seconds").replace("+00:00", "Z")
-        )
         temporary_directory = tempfile.TemporaryDirectory(
             prefix="markup-diff-review-package-"
         )
@@ -2004,15 +1985,14 @@ def create_app(
         )
         try:
             await run_in_threadpool(
-                _write_review_package_archive,
+                export_review_package_to_path,
                 archive_path,
-                state=state,
-                pages=pages,
-                site_pages=site_pages,
+                state,
                 comparison_id=comparison_id,
-                created_at=created_at,
-                review_settings=export_review_settings,
             )
+        except ReviewPackageInputError as exc:
+            temporary_directory.cleanup()
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
         except Exception as exc:
             temporary_directory.cleanup()
             LOGGER.exception(
@@ -2023,12 +2003,6 @@ def create_app(
                 detail="閲覧専用ZIPを作成できませんでした。",
             ) from exc
 
-        LOGGER.info(
-            "Review package export completed mode=%s pages=%d comparison=%s",
-            state.comparison_mode,
-            len(pages),
-            comparison_id,
-        )
         return FileResponse(
             archive_path,
             media_type="application/zip",
@@ -3077,6 +3051,73 @@ def build_page_detail(
     )
 
 
+def export_comparison_to_path(destination: Path, state: ReviewState) -> None:
+    """CLIの比較入力から閲覧専用ZIPを同期的に生成する。
+
+    Args:
+        destination: 完成ZIPの出力先。
+        state: CLI引数で指定された比較条件。
+    """
+    # Web UIと同じ形式設定を適用し、CLIが作ったセッションだけを閉じる。
+    settings = _application_settings(state)
+    state = replace(state, document_suffixes=settings.document_suffixes)
+    if error := _comparison_job_input_error(state):
+        raise ReviewPackageInputError(error)
+    session_store = ComparisonSessionStore(max_sessions=1)
+    try:
+        if state.comparison_mode != "generated_sites":
+            state = _git_comparison_state(state, session_store)
+        export_review_package_to_path(
+            destination, state, allow_empty=state.comparison_mode == "git_revisions"
+        )
+    finally:
+        session_store.close()
+
+
+def export_review_package_to_path(
+    destination: Path,
+    state: ReviewState,
+    *,
+    comparison_id: str | None = None,
+    allow_empty: bool = False,
+) -> None:
+    """Web UIとCLIで共通する比較結果の読み込みとZIP生成を行う。
+
+    Args:
+        destination: 完成ZIPの出力先。
+        state: サイトルートとコメントDBを含む比較条件。
+        comparison_id: HTTPのダウンロード名と共有する任意の比較識別子。
+        allow_empty: 正常な空結果もZIPへ出力する場合はTrue。
+    """
+    try:
+        review_settings = _application_settings(state, migrate=True).review_settings
+        site_pages, pages = _review_package_site_pages_and_summaries(
+            state, review_settings=review_settings
+        )
+    except OSError as exc:
+        raise ReviewPackageInputError(f"比較結果を読み取れません: {exc}") from exc
+    if not pages and not allow_empty:
+        raise ReviewPackageInputError("出力できる比較結果がありません。")
+
+    comparison_id = comparison_id or f"cmp_{secrets.token_hex(16)}"
+    created_at = datetime.now(UTC).isoformat(timespec="seconds").replace("+00:00", "Z")
+    _write_review_package_archive(
+        destination,
+        state=state,
+        pages=pages,
+        site_pages=site_pages,
+        comparison_id=comparison_id,
+        created_at=created_at,
+        review_settings=review_settings,
+    )
+    LOGGER.info(
+        "Review package export completed mode=%s pages=%d comparison=%s",
+        state.comparison_mode,
+        len(pages),
+        comparison_id,
+    )
+
+
 def _write_review_package_archive(
     destination: Path,
     *,
@@ -3090,7 +3131,7 @@ def _write_review_package_archive(
     """比較状態から閲覧専用HTML、画像、manifestを持つZIPを作る。
 
     Args:
-        destination: 完成ZIPの一時領域内出力先。
+        destination: 完成ZIPの出力先。
         state: 既存の検証済み比較状態。
         pages: 状態フィルター適用前の全ページ要約。
         site_pages: ページ要約作成時に一度だけ走査したサイトページ列。
