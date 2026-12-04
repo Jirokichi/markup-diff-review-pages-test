@@ -42,6 +42,6 @@ uv run markup-diff-review sample/example01/old-site sample/example01/new-site
 
 ## Pages preview fixture A
 
-Public preview revision A1.
+Public preview revision A2.
 
 ![Fixture image](pages-preview-fixture.svg)
