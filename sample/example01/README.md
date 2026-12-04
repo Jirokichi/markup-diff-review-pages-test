@@ -38,3 +38,10 @@ uv run markup-diff-review sample/example01/old-site sample/example01/new-site
 ```
 
 現時点ではCLI起動確認のみでWeb UIは未実装である。差分処理の単体テストや手動確認では、この2フォルダーを入力サンプルとして利用する。
+
+
+## Pages preview fixture A
+
+Public preview revision A1.
+
+![Fixture image](pages-preview-fixture.svg)
